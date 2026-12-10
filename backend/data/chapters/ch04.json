@@ -1,0 +1,460 @@
+{
+  "number": "04",
+  "slug": "hachage-authentification",
+  "title": "Fonctions de hachage et authentification",
+  "description": "SHA, MD5, intégrité, HMAC, salage, poivrage et gestion des mots de passe.",
+  "quizzes": [
+    {
+      "code": "04-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Que produit une fonction de hachage appliquée à un texte ?",
+          "options": [
+            "Un condensé court qui représente le texte d'origine",
+            "Une copie chiffrée du texte, de même longueur",
+            "Une clé secrète permettant de déchiffrer le texte",
+            "Un texte plus long qui conserve toutes les informations d'origine"
+          ],
+          "correctIndex": 0,
+          "explanation": "Une fonction de hachage transforme un texte de longueur quelconque en un condensé court qui le représente. Ce condensé n'est pas une copie chiffrée et ne permet pas de reconstruire le message. Les autres propositions confondent le hachage avec le chiffrement ou avec la création d'une clé."
+        },
+        {
+          "prompt": "Quelle affirmation décrit correctement une fonction de hachage cryptographique ?",
+          "options": [
+            "Elle accepte uniquement des données de taille fixe et produit une sortie de taille variable",
+            "Elle associe à une donnée de taille arbitraire une image de taille fixe",
+            "Elle associe à une donnée de taille arbitraire une image de même taille",
+            "Elle accepte uniquement des textes et produit une image de 128 bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "Une fonction de hachage cryptographique accepte une donnée de taille arbitraire et renvoie une image de taille fixe, par exemple 160 bits dans de nombreux usages. Elle ne conserve donc pas la taille de l'entrée et ne se limite pas aux textes. La sortie fixe facilite le stockage et la comparaison des empreintes."
+        },
+        {
+          "prompt": "Une fonction de hachage est dite déterministe lorsque...",
+          "options": [
+            "elle produit une sortie différente à chaque appel, même pour une entrée identique",
+            "elle produit la même sortie pour toutes les entrées",
+            "la même entrée produit toujours la même empreinte",
+            "elle ne peut être calculée qu'une seule fois par utilisateur"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le déterminisme signifie que le calcul est reproductible: la même entrée donne toujours la même empreinte. C'est ce qui permet de vérifier un mot de passe ou l'intégrité d'un fichier en recalculant l'empreinte. Une sortie qui varierait à chaque appel rendrait toute comparaison impossible."
+        },
+        {
+          "prompt": "Que signifie le caractère à sens unique d'une fonction de hachage ?",
+          "options": [
+            "L'empreinte ne peut être calculée qu'une seule fois",
+            "Seul le propriétaire du message peut calculer l'empreinte",
+            "Le message ne peut être haché qu'avec un seul algorithme",
+            "Il est pratiquement impossible de retrouver le message d'origine à partir de l'empreinte"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le sens unique signifie qu'il est pratiquement impossible de retrouver le message d'origine à partir de son empreinte. Cette propriété protège notamment les mots de passe stockés sous forme de haché. Elle n'implique ni restriction d'accès ni unicité d'algorithme."
+        },
+        {
+          "prompt": "Que provoque la modification d'un seul bit dans un message avant son hachage ?",
+          "options": [
+            "Une empreinte complètement différente, sans lien apparent avec l'empreinte initiale",
+            "Une empreinte identique, car la taille de sortie est fixe",
+            "Une empreinte qui diffère d'un seul bit",
+            "Une empreinte plus courte d'un bit"
+          ],
+          "correctIndex": 0,
+          "explanation": "Une fonction de hachage sécurisée produit un effet avalanche: la moindre modification de l'entrée change profondément la sortie. Le nouveau condensé n'a aucun lien visible avec l'ancien, même si un seul bit a changé. C'est pourquoi une empreinte erronée signale presque toujours une altération des données."
+        },
+        {
+          "prompt": "On parle de collision lorsqu...",
+          "options": [
+            "deux entrées identiques produisent la même empreinte",
+            "deux entrées différentes produisent la même empreinte",
+            "l'empreinte est plus longue que le message",
+            "une empreinte est calculée deux fois de suite"
+          ],
+          "correctIndex": 1,
+          "explanation": "Une collision désigne deux entrées différentes qui produisent la même empreinte. Le cas de deux entrées identiques donnant la même sortie relève du déterminisme et non d'une collision. La résistance aux collisions est une propriété essentielle d'une fonction de hachage cryptographique."
+        },
+        {
+          "prompt": "Deux empreintes calculées avec la même fonction de hachage sont différentes. Que peut-on en déduire avec certitude ?",
+          "options": [
+            "L'une des deux données a été corrompue pendant le calcul",
+            "Les deux données ont été saisies à des moments différents",
+            "Les deux données d'entrée sont nécessairement différentes",
+            "Aucune conclusion n'est possible sans connaître les messages"
+          ],
+          "correctIndex": 2,
+          "explanation": "Si les entrées étaient identiques, le déterminisme imposerait des empreintes identiques. Comme les empreintes diffèrent, les entrées diffèrent nécessairement. Ce raisonnement ne dit rien sur la nature de l'écart entre les deux messages."
+        },
+        {
+          "prompt": "Une empreinte affichée par un système comporte 32 caractères hexadécimaux. Quel algorithme a pu la produire ?",
+          "options": [
+            "SHA-256",
+            "SHA-1",
+            "SHA-512",
+            "MD5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Un caractère hexadécimal code 4 bits, donc 32 caractères représentent 128 bits. C'est exactement la taille du condensé MD5. SHA-1 produirait 40 caractères, SHA-256 en produirait 64 et SHA-512 en produirait 128."
+        },
+        {
+          "prompt": "Quelle faiblesse majeure de MD5 a été démontrée en 2004 ?",
+          "options": [
+            "La possibilité de produire des collisions entre deux messages",
+            "La possibilité de retrouver toute clé secrète de chiffrement",
+            "La possibilité de calculer une empreinte sans lire le message",
+            "La possibilité de rendre l'empreinte réversible en une opération"
+          ],
+          "correctIndex": 0,
+          "explanation": "En 2004, des chercheurs chinois ont montré qu'il était possible de construire deux messages différents ayant la même empreinte MD5. Cette découverte a retiré à MD5 le statut de fonction de hachage sûre. MD5 reste employé pour des usages non sensibles, mais plus pour la sécurité."
+        },
+        {
+          "prompt": "Pourquoi MD5 peut-il encore être employé pour vérifier l'intégrité d'un fichier téléchargé ?",
+          "options": [
+            "Parce qu'il est redevenu résistant aux collisions depuis 2004",
+            "Parce que cet usage non sensible se contente de détecter une altération accidentelle",
+            "Parce que la vérification d'un téléchargement exige une clé secrète",
+            "Parce que MD5 produit une empreinte de 256 bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pour un téléchargement, l'empreinte sert surtout à détecter une altération accidentelle du fichier. MD5 reste rapide et suffisant pour cet usage non sensible. En revanche, face à un attaquant capable de fabriquer des collisions, MD5 ne procure pas de garantie de sécurité."
+        },
+        {
+          "prompt": "Quelle est la longueur de l'empreinte produite par SHA-1 ?",
+          "options": [
+            "128 bits",
+            "256 bits",
+            "160 bits",
+            "512 bits"
+          ],
+          "correctIndex": 2,
+          "explanation": "SHA-1 produit une empreinte de 160 bits, soit 20 octets. Cette taille est supérieure à celle de MD5 (128 bits) mais inférieure à celle de SHA-256. La longueur seule ne suffit pas à garantir la sécurité, comme l'a montré la cassure de SHA-1."
+        },
+        {
+          "prompt": "Quel algorithme appartient à la famille SHA-2 ?",
+          "options": [
+            "MD5",
+            "SHA-1",
+            "Keccak",
+            "SHA-256"
+          ],
+          "correctIndex": 3,
+          "explanation": "SHA-256 appartient à la famille SHA-2, qui comprend aussi SHA-224, SHA-384 et SHA-512. SHA-1 est l'ancêtre de cette famille et Keccak est à l'origine de SHA-3. MD5 est un algorithme distinct, plus ancien et aujourd'hui déconseillé pour la sécurité."
+        },
+        {
+          "prompt": "Sous quel autre nom la fonction SHA-3 est-elle également connue ?",
+          "options": [
+            "Keccak",
+            "Rijndael",
+            "Blowfish",
+            "Whirlpool"
+          ],
+          "correctIndex": 0,
+          "explanation": "SHA-3 est issue de la fonction Keccak, retenue à l'issue d'une compétition internationale organisée par le NIST. Rijndael est le nom de l'algorithme devenu AES, et Blowfish est un chiffrement symétrique. SHA-3 constitue une famille distincte de SHA-2."
+        },
+        {
+          "prompt": "En quoi consiste le salage d'un mot de passe ?",
+          "options": [
+            "Chiffrer le mot de passe avec la clé secrète du serveur",
+            "Ajouter automatiquement des caractères supplémentaires au mot de passe avant son hachage",
+            "Supprimer les caractères spéciaux du mot de passe avant son stockage",
+            "Stocker le mot de passe en clair dans un fichier séparé de la base"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le salage ajoute automatiquement des caractères supplémentaires au mot de passe avant le hachage. L'utilisateur n'a pas à saisir ce sel, qui est généré par le système. Le but est que deux mots de passe identiques produisent des empreintes différentes."
+        },
+        {
+          "prompt": "Lorsqu'un serveur gère l'authentification par mot de passe, que conserve-t-il dans sa base ?",
+          "options": [
+            "Le mot de passe en clair, protégé par les droits d'accès",
+            "Une copie du mot de passe chiffrée avec la clé publique de l'utilisateur",
+            "L'empreinte du mot de passe calculée par une fonction de hachage",
+            "La clé de session associée au compte de l'utilisateur"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le serveur stocke l'empreinte du mot de passe et non le mot de passe lui-même. Lors d'une connexion, il recalcule l'empreinte du mot de passe saisi et la compare à celle de la base. Ainsi, un vol de base ne livre pas directement les mots de passe en clair."
+        },
+        {
+          "prompt": "Un code MAC se calcule à partir de quels éléments ?",
+          "options": [
+            "Du message seul, sans aucun secret",
+            "De la clé publique de l'émetteur et du message",
+            "Du mot de passe de l'utilisateur et de son identifiant",
+            "Du message et d'une clé secrète partagée"
+          ],
+          "correctIndex": 3,
+          "explanation": "Un code MAC se calcule à partir du message et d'une clé secrète partagée entre l'expéditeur et le destinataire. La clé distingue le MAC d'un simple haché, que n'importe qui peut recalculer. Sans la clé, un attaquant ne peut pas produire un code valide pour un message modifié."
+        },
+        {
+          "prompt": "Quelle expression correspond à la construction simplifiée de HMAC ?",
+          "options": [
+            "hash(k || hash(k || m))",
+            "hash(m || k)",
+            "hash(k) || hash(m)",
+            "k || hash(m)"
+          ],
+          "correctIndex": 0,
+          "explanation": "La construction simplifiée de HMAC applique deux fois la fonction de hachage avec la clé: hash(k || hash(k || m)). Cette double application empêche l'attaque par extension de message qui affecte hash(k || m). HMAC reste ainsi sûr même avec une fonction de hachage résistante aux collisions."
+        },
+        {
+          "prompt": "Pourquoi la construction hash(k || m) est-elle vulnérable comme code d'authentification ?",
+          "options": [
+            "Elle révèle immédiatement la clé secrète k à un observateur",
+            "Elle permet à un attaquant de calculer hash(k || m || m') sans connaître k",
+            "Elle rend le calcul du haché non déterministe",
+            "Elle oblige à chiffrer le message avant de le hacher"
+          ],
+          "correctIndex": 1,
+          "explanation": "La construction hash(k || m) souffre d'une attaque par extension de message. À partir de m et de hash(k || m), un attaquant peut calculer hash(k || m || m') sans connaître k, et donc produire un code valide pour un message allongé. HMAC évite ce défaut en appliquant la clé deux fois."
+        },
+        {
+          "prompt": "Quelle association est la plus couramment utilisée pour construire un code HMAC ?",
+          "options": [
+            "MD5 associé à un sel public",
+            "AES associé à une clé publique",
+            "SHA-256 associé à une clé secrète",
+            "SHA-3 associé à un mot de passe en clair"
+          ],
+          "correctIndex": 2,
+          "explanation": "HMAC-SHA256 associe la fonction SHA-256, de la famille SHA-2, à une clé secrète. C'est la variante la plus répandue en raison de sa sécurité, de sa rapidité et de sa simplicité. Un sel public ou une clé publique ne remplacent pas la clé secrète exigée par HMAC."
+        },
+        {
+          "prompt": "Quelle différence essentielle sépare le poivrage du salage ?",
+          "options": [
+            "Le poivre est public alors que le sel reste secret",
+            "Le poivre s'ajoute après le calcul de l'empreinte",
+            "Le poivre remplace la clé secrète partagée",
+            "Le poivre n'est pas stocké dans la base, contrairement au sel"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le sel est stocké par le site pour pouvoir recalculer l'empreinte lors d'une connexion. Le poivre, lui, n'est pas stocké dans la base: le serveur doit essayer les combinaisons possibles pour retrouver l'empreinte. Un attaquant qui vole la base ne dispose donc pas du poivre."
+        }
+      ]
+    },
+    {
+      "code": "04-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Quel inconvénient découle du stockage des mots de passe sous forme d'empreinte ?",
+          "options": [
+            "L'empreinte occupe plus de place que le mot de passe d'origine",
+            "Le serveur doit connaître le mot de passe pour vérifier l'utilisateur",
+            "L'utilisateur est obligé de choisir un mot de passe plus court",
+            "Le serveur ne peut pas restituer un mot de passe oublié à l'utilisateur"
+          ],
+          "correctIndex": 3,
+          "explanation": "Comme le serveur ne conserve que l'empreinte, il ne connaît pas le mot de passe en clair. Il ne peut donc pas le communiquer à un utilisateur qui l'a oublié. La procédure de réinitialisation devient la seule issue, ce qui constitue la contrepartie de cette protection."
+        },
+        {
+          "prompt": "Pourquoi l'empreinte d'un fichier peut-elle servir d'identifiant unique ?",
+          "options": [
+            "Parce qu'elle contient le nom et la taille du fichier",
+            "Parce qu'elle est toujours plus longue que le fichier",
+            "Parce que deux fichiers différents ont une probabilité pratiquement nulle de produire la même empreinte",
+            "Parce qu'elle peut être déchiffrée pour retrouver le fichier"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'empreinte joue le rôle d'identifiant car une collision entre deux fichiers différents est pratiquement improbable avec une fonction sûre. Deux contenus identiques donnent la même empreinte, ce qui permet aussi de repérer des doublons. L'empreinte ne contient ni le nom ni le contenu du fichier."
+        },
+        {
+          "prompt": "Dans la preuve de travail des blockchains, que recherchent les serveurs en calcul ?",
+          "options": [
+            "Une clé privée dont l'empreinte est nulle",
+            "Une donnée dont l'empreinte est supérieure à une valeur fixée par le challenge",
+            "Un bloc dont l'empreinte est identique à celle du bloc précédent",
+            "Un mot de passe dont l'empreinte est plus courte que 128 bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "La preuve de travail demande de trouver une donnée dont l'empreinte dépasse une valeur fixée par le challenge. Les serveurs calculent des hachés en série jusqu'à satisfaire cette condition. Le premier à réussir ajoute un bloc à la blockchain et reçoit une récompense, ce qui constitue le minage."
+        },
+        {
+          "prompt": "Dans la première étape de MD5, la complétion amène la longueur du message à être congruente à quelle valeur ?",
+          "options": [
+            "448 modulo 512",
+            "128 modulo 256",
+            "256 modulo 512",
+            "512 modulo 1024"
+          ],
+          "correctIndex": 0,
+          "explanation": "MD5 complète le message par un 1 puis des 0 afin que la longueur soit congruente à 448 modulo 512. On ajoute ensuite la longueur initiale b codée sur 64 bits. La longueur totale devient ainsi un multiple de 512 bits, ce qui permet de traiter le message par blocs."
+        },
+        {
+          "prompt": "Comment le résumé MD5 de 128 bits est-il obtenu à la fin de l'algorithme ?",
+          "options": [
+            "En concaténant deux buffers de 64 bits",
+            "En hachant une seconde fois le message complété",
+            "En extrayant les 128 premiers bits du message",
+            "En concaténant quatre buffers de 32 bits notés A, B, C et D"
+          ],
+          "correctIndex": 3,
+          "explanation": "À la fin de MD5, les quatre buffers de 32 bits A, B, C et D sont mis bout à bout. Leur concaténation forme le résumé de 128 bits, soit 4 fois 32 bits. Les buffers sont initialisés avec des constantes hexadécimales avant le calcul itératif sur les blocs."
+        },
+        {
+          "prompt": "Quel problème affecte SHA-1 dans les applications de sécurité modernes ?",
+          "options": [
+            "Sa sortie de 128 bits est trop courte",
+            "Il est beaucoup plus lent que MD5",
+            "Des collisions ont été réalisées, ce qui le rend obsolète pour les usages sensibles",
+            "Il exige une clé publique pour calculer l'empreinte"
+          ],
+          "correctIndex": 2,
+          "explanation": "SHA-1 produit une empreinte de 160 bits, mais des collisions ont été réalisées, ce qui l'a rendu obsolète pour les usages sensibles. Sa longueur n'est donc pas le seul critère à considérer. Les concepteurs de systèmes nouveaux lui préfèrent SHA-2 ou SHA-3."
+        },
+        {
+          "prompt": "Quel avantage principal SHA-256 présente-t-il face à MD5 ?",
+          "options": [
+            "Il est réversible, ce qui permet de retrouver le message",
+            "Son empreinte de 256 bits rend les collisions beaucoup plus difficiles à trouver",
+            "Il ne demande aucun calcul et s'exécute instantanément",
+            "Il produit une empreinte de 128 bits plus facile à stocker"
+          ],
+          "correctIndex": 1,
+          "explanation": "SHA-256 produit une empreinte de 256 bits, deux fois plus longue que celle de MD5. Cet espace de sortie bien plus vaste rend la recherche de collisions hors de portée des moyens actuels. Une empreinte plus longue ne rend pas la fonction réversible pour autant."
+        },
+        {
+          "prompt": "Pourquoi envoyer un message accompagné de son simple haché ne garantit-il pas son intégrité face à un attaquant actif ?",
+          "options": [
+            "Parce que l'attaquant peut modifier le message et recalculer son empreinte",
+            "Parce que l'empreinte est trop longue à transmettre",
+            "Parce que l'empreinte révèle la clé secrète utilisée",
+            "Parce que le destinataire ne sait pas calculer une empreinte"
+          ],
+          "correctIndex": 0,
+          "explanation": "Un haché transmis sans protection peut être recalculé par un attaquant qui modifie le message. Le destinataire comparerait alors deux valeurs cohérentes et ne verrait pas l'altération. Il faut donc un secret partagé, apporté par un code MAC, pour empêcher cette falsification."
+        },
+        {
+          "prompt": "Pourquoi la technique Hash-then-Encrypt reste-t-elle insuffisante avec un chiffrement de flux ?",
+          "options": [
+            "Parce que le haché détruit la confidentialité du message",
+            "Parce que le chiffrement de flux exige une clé publique",
+            "Parce qu'un haché ne peut jamais être chiffré",
+            "Parce qu'un chiffrement de flux est malléable, si bien qu'une altération du chiffré modifie le clair sans être détectée"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le chiffrement de flux est malléable: une modification du texte chiffré se traduit par une modification contrôlée du texte en clair. Un attaquant qui connaît le message peut donc altérer celui-ci sans que le haché chiffré le révèle. Un code d'authentification lié au message et à une clé est nécessaire."
+        },
+        {
+          "prompt": "Que renvoie la fonction de vérification V d'un système MAC ?",
+          "options": [
+            "L'identité certifiée de l'expéditeur du message",
+            "La clé secrète utilisée pour calculer le code",
+            "VRAI si le code reçu est correct pour le message et la clé, FAUX sinon",
+            "Une mesure de la robustesse du mot de passe"
+          ],
+          "correctIndex": 2,
+          "explanation": "La fonction V prend en entrée le message, la clé secrète et le code reçu. Elle renvoie VRAI si le code correspond bien au message et à la clé, et FAUX sinon. Elle ne fournit ni identité certifiée ni clé, et ne garantit pas la confidentialité."
+        },
+        {
+          "prompt": "Quel inconvénient pratique accompagne l'envoi d'un code MAC avec chaque message ?",
+          "options": [
+            "Le message lui-même devient illisible pour le destinataire",
+            "La quantité d'informations à transmettre ou à stocker augmente",
+            "La clé secrète doit être rendue publique",
+            "L'empreinte change à chaque lecture du message"
+          ],
+          "correctIndex": 1,
+          "explanation": "Un code MAC accompagne chaque message, ce qui augmente la quantité d'informations à transmettre ou à stocker. Cette surcharge nuit à la performance du système. Elle est néanmoins acceptée car elle apporte une vérification d'intégrité impossible à obtenir avec un simple haché."
+        },
+        {
+          "prompt": "Comment le serveur vérifie-t-il un mot de passe salé lors d'une connexion ?",
+          "options": [
+            "Il relit le sel stocké, l'ajoute au mot de passe saisi et compare les empreintes",
+            "Il demande à l'utilisateur de saisir le sel en plus du mot de passe",
+            "Il déchiffre l'empreinte enregistrée pour retrouver le mot de passe",
+            "Il compare directement le mot de passe saisi au sel enregistré"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le sel est enregistré avec l'empreinte du mot de passe. À la connexion, le serveur récupère ce sel, l'ajoute au mot de passe saisi, hache le tout et compare le résultat à l'empreinte stockée. L'utilisateur n'a jamais à saisir le sel lui-même."
+        },
+        {
+          "prompt": "Le salage empêche-t-il de retrouver un mot de passe faible ?",
+          "options": [
+            "Oui, il rend tout mot de passe incassable",
+            "Oui, il dispense l'utilisateur de choisir un mot de passe long",
+            "Non, il n'a aucun effet sur les attaques par dictionnaire",
+            "Non, il complique l'attaque mais ne protège pas un mot de passe devinable"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le sel rend inutilisables les tables précalculées et différencie les empreintes de mots de passe identiques. Il ne protège pas un mot de passe faible, qui reste devinable si l'attaquant peut tester des candidats avec le sel. Un mot de passe long et imprévisible demeure indispensable."
+        },
+        {
+          "prompt": "Pourquoi la vérification d'un mot de passe poivré peut-elle coûter cher au serveur ?",
+          "options": [
+            "Il doit recalculer toutes les empreintes de la base à chaque connexion",
+            "Il doit déchiffrer chaque mot de passe stocké",
+            "Il doit essayer les combinaisons du mot de passe avec le poivre jusqu'à retrouver l'empreinte",
+            "Il doit générer un nouveau sel à chaque tentative"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le serveur ne stocke pas le poivre, il doit donc retrouver l'empreinte en essayant les combinaisons du mot de passe avec les valeurs possibles du poivre. Ce coût augmente avec la longueur du poivre et la complexité du mot de passe. C'est précisément ce qui ralentit un attaquant qui aurait volé la base."
+        },
+        {
+          "prompt": "Pourquoi le sel rend-il les tables précalculées de type rainbow tables beaucoup moins efficaces ?",
+          "options": [
+            "Parce que le sel allonge le mot de passe au-delà de 128 bits",
+            "Parce que chaque empreinte dépend d'un sel différent, ce qui interdit une table unique",
+            "Parce que le sel chiffre l'empreinte avec une clé publique",
+            "Parce que le sel supprime toutes les collisions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Une rainbow table est une table de correspondances précalculées entre empreintes et mots de passe. Avec un sel différent par utilisateur, une même empreinte ne correspond plus à un mot de passe unique dans la table. L'attaquant doit donc recalculer les empreintes pour chaque sel, ce qui rend l'approche beaucoup plus coûteuse."
+        },
+        {
+          "prompt": "Un attaquant dispose d'une base d'empreintes non salées et d'une liste de dix mille mots de passe courants. Quelle méthode applique-t-il directement ?",
+          "options": [
+            "Une attaque par dictionnaire, en comparant les empreintes des candidats",
+            "Une attaque par extension de message sur chaque empreinte",
+            "Une recherche de collision dans SHA-256",
+            "Une attaque sur la clé publique du serveur"
+          ],
+          "correctIndex": 0,
+          "explanation": "Il calcule l'empreinte de chaque mot de passe de sa liste et la compare aux empreintes volées. C'est le principe d'une attaque par dictionnaire. L'absence de sel rend cette comparaison directe et donc particulièrement efficace."
+        },
+        {
+          "prompt": "Quel principe caractérise PBKDF2 ?",
+          "options": [
+            "Chiffrer le mot de passe avec AES avant de le stocker",
+            "Stocker le mot de passe en clair dans un espace protégé",
+            "Utiliser une fonction de hachage réversible",
+            "Répéter de nombreuses fois une fonction de hachage avec un sel pour ralentir les essais"
+          ],
+          "correctIndex": 3,
+          "explanation": "PBKDF2 applique de manière répétée une fonction de hachage à un mot de passe combiné à un sel. Le grand nombre d'itérations augmente le coût de chaque tentative, donc ralentit les attaques par force brute. Le sel empêche en plus l'usage de tables précalculées."
+        },
+        {
+          "prompt": "Pourquoi bcrypt est-il adapté au stockage des mots de passe ?",
+          "options": [
+            "Il produit des empreintes de 128 bits faciles à comparer",
+            "Il est plus rapide que MD5, ce qui accélère les connexions",
+            "Il est volontairement lent et son coût peut être augmenté avec la puissance du matériel",
+            "Il remplace le sel par une clé publique"
+          ],
+          "correctIndex": 2,
+          "explanation": "bcrypt est conçu pour être lent et pour que ce ralentissement soit ajustable par un facteur de coût. Cette lenteur volontaire pénalise fortement les essais massifs d'un attaquant. Il intègre également un sel et ne se contente pas d'un hachage rapide comme MD5."
+        },
+        {
+          "prompt": "Quelle caractéristique distingue Argon2 des fonctions de hachage classiques pour les mots de passe ?",
+          "options": [
+            "Il produit une empreinte réversible",
+            "Il peut consommer une grande quantité de mémoire pour rendre les attaques coûteuses",
+            "Il est plus rapide que SHA-256",
+            "Il ne nécessite ni sel ni poivre"
+          ],
+          "correctIndex": 1,
+          "explanation": "Argon2 est une fonction de dérivation conçue pour consommer beaucoup de mémoire en plus du temps de calcul. Cette exigence rend les attaques par force brute coûteuses, car la mémoire est une ressource difficile à multiplier. Elle a remporté la compétition Password Hashing Competition et intègre un sel."
+        },
+        {
+          "prompt": "Que signifie exactement l'affirmation selon laquelle une donnée est authentifiée par un code MAC ?",
+          "options": [
+            "La donnée n'a pas été modifiée pendant le transport",
+            "L'utilisateur qui envoie le message est authentifié auprès du serveur",
+            "Le message est resté confidentiel pendant le transport",
+            "La clé secrète partagée a été renouvelée"
+          ],
+          "correctIndex": 0,
+          "explanation": "Authentifier une donnée avec un MAC signifie vérifier qu'elle n'a pas été modifiée, car le code dépend du message et de la clé partagée. Cela ne dit rien de l'identité de l'utilisateur qui se connecte, ni de la confidentialité du contenu. Il ne faut pas confondre donnée authentifiée et authentification d'utilisateur."
+        }
+      ]
+    }
+  ]
+}

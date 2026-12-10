@@ -1,0 +1,460 @@
+{
+  "number": "03",
+  "slug": "chiffrement-asymetrique",
+  "title": "Algorithmes de chiffrement asymétrique",
+  "description": "RSA, Diffie-Hellman, théorie des nombres, gestion des clés et signatures numériques.",
+  "quizzes": [
+    {
+      "code": "03-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Dans un cryptosystème à clé publique, quelle clé un utilisateur peut-il diffuser librement ?",
+          "options": [
+            "Sa clé publique",
+            "Sa clé privée",
+            "La clé privée de son correspondant",
+            "Le secret partagé par Diffie-Hellman"
+          ],
+          "correctIndex": 0,
+          "explanation": "La clé publique est précisément conçue pour être diffusée : elle sert aux correspondants à chiffrer un message ou à vérifier une signature. La clé privée, elle, doit rester secrète, car sa divulgation permettrait de déchiffrer les messages ou de forger des signatures. Publier la clé privée d'autrui ou un secret partagé n'a donc aucun sens dans ce modèle."
+        },
+        {
+          "prompt": "Pour envoyer un message confidentiel à Alice, Bob le chiffre avec :",
+          "options": [
+            "La clé privée de Bob",
+            "La clé publique d'Alice",
+            "La clé publique de Bob",
+            "La clé privée d'Alice"
+          ],
+          "correctIndex": 1,
+          "explanation": "Seule la clé privée d'Alice, mathématiquement liée à sa clé publique, permet de déchiffrer ce que cette clé publique a chiffré. Bob n'a donc besoin que de la clé publique d'Alice, qu'il peut obtenir dans un annuaire ou un certificat. Utiliser la clé privée de Bob ou la clé publique de Bob ne produirait pas un message lisible par Alice."
+        },
+        {
+          "prompt": "Pour authentifier un message qu'elle envoie, Alice le signe avec :",
+          "options": [
+            "La clé publique de Bob",
+            "La clé publique d'Alice",
+            "La clé privée d'Alice",
+            "Une clé de session tirée au hasard"
+          ],
+          "correctIndex": 2,
+          "explanation": "La signature est produite avec la clé privée du signataire, que lui seul détient, puis elle se vérifie avec la clé publique correspondante. C'est ce couple qui garantit l'origine du message et empêche Alice de nier l'avoir signé. Chiffrer avec la clé publique du destinataire répond à un autre besoin, la confidentialité."
+        },
+        {
+          "prompt": "Combien vaut 29 mod 4 ?",
+          "options": [
+            "7",
+            "4",
+            "2",
+            "1"
+          ],
+          "correctIndex": 3,
+          "explanation": "La division entière de 29 par 4 donne un quotient de 7 et un reste de 1, puisque 4 fois 7 plus 1 égale 29. Le résultat de 29 mod 4 est donc 1. La valeur 7 correspond au quotient et non au reste, ce qui explique l'erreur fréquente."
+        },
+        {
+          "prompt": "Que représente l'expression a mod n ?",
+          "options": [
+            "Le reste de la division entière de a par n",
+            "Le quotient de la division entière de a par n",
+            "Le plus grand commun diviseur de a et n",
+            "Le nombre de diviseurs de a inférieurs à n"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le calcul modulo n renvoie le reste de la division entière de a par n, toujours compris entre 0 et n - 1. Il ne faut pas le confondre avec le quotient, qui indique combien de fois n tient dans a. Cette opération est au cœur de RSA et de Diffie-Hellman, où toutes les opérations se font modulo n ou modulo p."
+        },
+        {
+          "prompt": "Parmi ces entiers, lequel est un nombre premier ?",
+          "options": [
+            "21",
+            "17",
+            "27",
+            "33"
+          ],
+          "correctIndex": 1,
+          "explanation": "17 n'a que deux diviseurs positifs, 1 et lui-même, ce qui en fait un nombre premier. Les autres propositions sont composées : 21 égale 3 fois 7, 27 égale 3 puissance 3 et 33 égale 3 fois 11. Un test rapide consiste à vérifier qu'aucun diviseur premier inférieur à sa racine carrée ne le divise."
+        },
+        {
+          "prompt": "Pourquoi l'entier 1 n'est-il pas considéré comme un nombre premier ?",
+          "options": [
+            "Parce qu'il est impair",
+            "Parce qu'il ne possède aucun diviseur",
+            "Parce qu'il n'a qu'un seul diviseur positif, alors qu'un nombre premier en admet exactement deux",
+            "Parce qu'il est le plus petit entier naturel"
+          ],
+          "correctIndex": 2,
+          "explanation": "Un nombre premier possède exactement deux diviseurs positifs distincts, 1 et lui-même. Or 1 n'a qu'un seul diviseur positif, lui-même, et il n'est donc pas premier. La parité ou la taille du nombre n'entre pas en compte dans cette définition."
+        },
+        {
+          "prompt": "Que vaut pgcd(120, 45) ?",
+          "options": [
+            "15",
+            "5",
+            "45",
+            "60"
+          ],
+          "correctIndex": 0,
+          "explanation": "En appliquant l'algorithme d'Euclide, 120 mod 45 vaut 30, puis 45 mod 30 vaut 15 et 30 mod 15 vaut 0 : le dernier reste non nul est 15. On peut aussi décomposer 120 en 2 puissance 3 fois 3 fois 5 et 45 en 3 puissance 2 fois 5, le facteur commun le plus grand étant 3 fois 5. La valeur 5 est un diviseur commun mais pas le plus grand ; 60 divise 120 mais pas 45, et 45 ne divise pas 120."
+        },
+        {
+          "prompt": "Dans l'algorithme d'Euclide, si r est le reste de la division entière de a par b (avec a supérieur à b), alors :",
+          "options": [
+            "pgcd(a, b) = pgcd(a, r)",
+            "pgcd(a, b) = pgcd(b, r)",
+            "pgcd(a, b) = pgcd(a fois b, r)",
+            "pgcd(a, b) = pgcd(a - b, r)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le théorème d'Euclide affirme que tout diviseur commun de a et b divise aussi r, donc l'ensemble des diviseurs communs de a et b est identique à celui de b et r. Les deux pgcd sont donc égaux, ce qui permet de remplacer le couple (a, b) par (b, r) et de répéter l'opération jusqu'à un reste nul. Écrire pgcd(a, r) est incorrect car le reste n'a pas la même position dans la division."
+        },
+        {
+          "prompt": "Que vaut pgcd(19, 17) ?",
+          "options": [
+            "17",
+            "19",
+            "1",
+            "323"
+          ],
+          "correctIndex": 2,
+          "explanation": "19 et 17 sont deux nombres premiers distincts, donc aucun entier supérieur à 1 ne divise les deux à la fois. Leur seul diviseur commun est 1, et pgcd(19, 17) vaut donc 1. Le produit 323 est leur ppcm, pas leur pgcd."
+        },
+        {
+          "prompt": "Que désigne l'indicatrice d'Euler phi(n) ?",
+          "options": [
+            "La somme des entiers inférieurs à n et premiers avec n",
+            "Le nombre de diviseurs premiers de n",
+            "Le plus petit entier supérieur à 1 et premier avec n",
+            "Le nombre d'entiers m de 1 à n tels que pgcd(m, n) = 1"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'indicatrice d'Euler phi(n) compte les entiers m de 1 à n qui sont premiers avec n, c'est-à-dire tels que pgcd(m, n) = 1. Par exemple, phi(8) vaut 4 car les entiers 1, 3, 5 et 7 sont premiers avec 8. Il ne s'agit ni d'une somme ni du nombre de diviseurs de n."
+        },
+        {
+          "prompt": "Que vaut phi(8) ?",
+          "options": [
+            "4",
+            "8",
+            "6",
+            "2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Les entiers de 1 à 8 premiers avec 8 sont 1, 3, 5 et 7, car 2, 4, 6 et 8 partagent un facteur 2 avec 8. L'indicatrice phi(8) vaut donc 4. On peut aussi utiliser la formule phi(2 puissance 3) égale 2 puissance 3 moins 2 puissance 2, soit 8 moins 4."
+        },
+        {
+          "prompt": "Si p est un nombre premier, que vaut phi(p) ?",
+          "options": [
+            "p",
+            "p - 1",
+            "p + 1",
+            "p divisé par 2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pour un nombre premier p, tous les entiers de 1 à p - 1 sont premiers avec p, puisque p n'a pas d'autre diviseur que 1 et lui-même. Le seul entier non retenu est p lui-même, d'où phi(p) = p - 1. Cette propriété est utilisée dans le calcul de phi(n) pour RSA."
+        },
+        {
+          "prompt": "Sachant que 15 = 3 fois 5, que vaut phi(15) ?",
+          "options": [
+            "15",
+            "2",
+            "8",
+            "12"
+          ],
+          "correctIndex": 2,
+          "explanation": "Comme 3 et 5 sont premiers entre eux, phi(15) se calcule en multipliant phi(3) par phi(5), soit 2 fois 4, ce qui donne 8. Les entiers premiers avec 15 sont effectivement 1, 2, 4, 7, 8, 11, 13 et 14. Répondre 2 revient à ne compter que les facteurs premiers, et non les entiers premiers avec 15."
+        },
+        {
+          "prompt": "Dans RSA, le module n est calculé par :",
+          "options": [
+            "n = p + q",
+            "n = phi(p) fois phi(q)",
+            "n = p - q",
+            "n = p fois q"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le module RSA est le produit des deux grands nombres premiers p et q, soit n = p fois q. C'est ce produit, rendu public avec l'exposant e, qui sert de base à toutes les opérations. Sa sécurité vient du fait que retrouver p et q à partir de n est difficile lorsque n est très grand. Une somme ou une différence ne fournirait pas la structure mathématique nécessaire."
+        },
+        {
+          "prompt": "Dans RSA, si n = p fois q avec p et q premiers, alors phi(n) vaut :",
+          "options": [
+            "(p - 1) fois (q - 1)",
+            "p fois q - 1",
+            "p + q - 1",
+            "(p + 1) fois (q + 1)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Parmi les entiers de 1 à n, ceux qui ne sont pas premiers avec n sont les multiples de p et les multiples de q. Un comptage par inclusion et exclusion donne phi(n) = n - n/p - n/q + 1, qui se simplifie en (p - 1) fois (q - 1). Cette valeur, gardée secrète, sert à calculer l'exposant privé d."
+        },
+        {
+          "prompt": "Quelle condition l'exposant public e doit-il respecter dans RSA ?",
+          "options": [
+            "e doit être supérieur à n",
+            "e doit être strictement supérieur à 1, inférieur à phi(n), et premier avec phi(n)",
+            "e doit être égal au produit p fois q",
+            "e doit diviser phi(n)"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'exposant e doit être strictement supérieur à 1, inférieur à phi(n) et premier avec phi(n), afin de posséder un inverse modulo phi(n). C'est cet inverse qui devient l'exposant privé d. Un e qui diviserait phi(n) ou qui serait égal à n ne permettrait pas ce calcul."
+        },
+        {
+          "prompt": "Comment l'exposant privé d est-il déterminé dans RSA ?",
+          "options": [
+            "d est égal à phi(n)",
+            "d est le plus grand diviseur de n",
+            "d est l'inverse de e modulo phi(n), c'est-à-dire que e fois d congru à 1 modulo phi(n)",
+            "d est la racine carrée de n"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'exposant privé d est l'inverse multiplicatif de e modulo phi(n), ce qui s'écrit e fois d congru à 1 modulo phi(n). Il se calcule avec l'algorithme d'Euclide étendu, sans jamais rendre phi(n) public. Sa connaissance permet de déchiffrer, car elle inverse l'effet de l'exposant e."
+        },
+        {
+          "prompt": "Dans RSA, le chiffrement d'un message M avec la clé publique (n, e) s'écrit :",
+          "options": [
+            "C = M fois e mod n",
+            "C = M + e mod n",
+            "C = M^d mod n",
+            "C = M^e mod n"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le chiffrement RSA élève le message M à la puissance e, puis réduit le résultat modulo n, ce qui donne C = M^e mod n. Le destinataire retrouve M en élevant C à la puissance d modulo n. L'exposant d est privé, alors que n et e constituent la clé publique."
+        },
+        {
+          "prompt": "Sur quelle difficulté calculatoire repose la sécurité de RSA ?",
+          "options": [
+            "La recherche du pgcd de deux grands entiers",
+            "Le calcul du reste d'une division entière",
+            "La comparaison de deux exposants de même taille",
+            "La factorisation d'un grand nombre n en ses deux facteurs premiers"
+          ],
+          "correctIndex": 3,
+          "explanation": "La sécurité de RSA repose sur la difficulté de factoriser un très grand entier n en ses deux facteurs premiers p et q. Si un attaquant y parvenait, il pourrait calculer phi(n) puis retrouver d et déchiffrer les messages. Le pgcd, le reste d'une division et la comparaison d'exposants sont des opérations faciles, qui ne protègent donc pas le système."
+        }
+      ]
+    },
+    {
+      "code": "03-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "L'algorithme de Diffie-Hellman permet à deux parties de :",
+          "options": [
+            "Chiffrer directement un fichier volumineux avec leur clé privée",
+            "Établir un secret partagé sur un canal non sécurisé sans jamais transmettre ce secret",
+            "Signer électroniquement un contrat à distance",
+            "Factoriser un grand nombre en deux nombres premiers"
+          ],
+          "correctIndex": 1,
+          "explanation": "Diffie-Hellman permet à deux parties de construire un secret commun en échangeant des valeurs publiques, sans jamais transmettre le secret lui-même. Chacune combine sa valeur privée avec la valeur publique reçue pour obtenir le même résultat. Il ne sert ni à chiffrer directement un fichier, ni à signer un document, ni à factoriser un entier."
+        },
+        {
+          "prompt": "Sur quelle difficulté mathématique repose la sécurité de l'échange Diffie-Hellman ?",
+          "options": [
+            "La factorisation de grands entiers en nombres premiers",
+            "Le calcul du pgcd de deux grands nombres",
+            "La résolution du problème du logarithme discret dans un corps fini",
+            "La recherche du plus petit commun multiple de deux entiers"
+          ],
+          "correctIndex": 2,
+          "explanation": "La sécurité de Diffie-Hellman repose sur la difficulté du logarithme discret : retrouver l'exposant a à partir de g^a mod p est considéré comme irréalisable pour de grands nombres premiers. La factorisation est le fondement de RSA, pas celui de l'échange de clés. Le pgcd et le ppcm se calculent facilement et n'offrent aucune protection."
+        },
+        {
+          "prompt": "Quelle attaque est spécifiquement possible contre Diffie-Hellman lorsque les parties ne s'authentifient pas ?",
+          "options": [
+            "L'attaque de l'homme du milieu",
+            "L'attaque par force brute sur la clé privée RSA",
+            "L'attaque par collision sur une fonction de hachage",
+            "L'attaque par saturation de la mémoire du serveur"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sans authentification des participants, un attaquant peut s'interposer, mener deux échanges distincts avec Alice et Bob, puis relayer et lire les messages : c'est l'attaque de l'homme du milieu. Diffie-Hellman seul ne prouve pas l'identité des interlocuteurs, d'où l'usage de signatures ou de certificats. Les autres propositions visent des mécanismes sans rapport direct avec cet échange."
+        },
+        {
+          "prompt": "Dans un échange Diffie-Hellman, le secret partagé est calculé :",
+          "options": [
+            "à partir de la clé publique de l'autorité de certification",
+            "en multipliant les deux exposants privés, qui sont transmis en clair",
+            "en élevant le module n de RSA à la puissance des deux exposants",
+            "en élevant la valeur publique reçue à son propre exposant privé, modulo le nombre premier convenu"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chaque partie élève la valeur publique reçue à la puissance de son propre exposant privé, modulo le nombre premier convenu. Alice calcule (g^b)^a et Bob calcule (g^a)^b, deux expressions égales à g^(a fois b) modulo p. Les exposants privés ne sont jamais transmis, et le module n de RSA n'intervient pas ici."
+        },
+        {
+          "prompt": "Avec p = 23, g = 5 et a = 6, quelle valeur publique A = g^a mod p Alice transmet-elle ?",
+          "options": [
+            "8",
+            "12",
+            "30",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alice calcule 5 puissance 6 modulo 23. Or 5 puissance 6 vaut 15625, et 15625 divisé par 23 donne 679 avec un reste de 8. Sa valeur publique est donc 8, que Bob utilisera pour construire le secret partagé. Les autres valeurs ne correspondent pas au reste de cette division."
+        },
+        {
+          "prompt": "Pour vérifier la signature d'Alice, Bob utilise :",
+          "options": [
+            "La clé privée d'Alice",
+            "La clé publique d'Alice",
+            "Sa propre clé privée",
+            "La clé publique de Bob"
+          ],
+          "correctIndex": 1,
+          "explanation": "La vérification d'une signature utilise la clé publique du signataire, car c'est la clé privée correspondante qui a servi à la produire. Bob n'a donc pas besoin de connaître le secret d'Alice. Utiliser la clé privée d'Alice reviendrait à exiger son secret, ce qui détruirait l'intérêt du procédé."
+        },
+        {
+          "prompt": "Que garantit principalement une signature numérique ?",
+          "options": [
+            "La confidentialité du message et l'anonymat de l'émetteur",
+            "La compression du message avant sa transmission",
+            "L'intégrité du message, l'authentification de l'émetteur et la non-répudiation",
+            "La disponibilité permanente du serveur de messagerie"
+          ],
+          "correctIndex": 2,
+          "explanation": "Une signature numérique atteste l'origine du message, détecte toute modification de son contenu et empêche le signataire de contester son engagement, ce qu'on appelle la non-répudiation. Elle ne rend pas le message confidentiel par elle-même. La compression et la disponibilité du serveur relèvent d'autres mécanismes."
+        },
+        {
+          "prompt": "Une signature numérique assure-t-elle à elle seule la confidentialité du message ?",
+          "options": [
+            "Oui, car elle chiffre le message avec la clé privée du signataire",
+            "Oui, car le certificat du signataire chiffre automatiquement le contenu",
+            "Oui, car l'empreinte du message est illisible sans la clé publique",
+            "Non, elle protège l'intégrité et l'origine, mais le message doit être chiffré séparément"
+          ],
+          "correctIndex": 3,
+          "explanation": "La signature protège l'intégrité et l'authenticité, mais le message peut circuler en clair et être lu par un tiers. Pour obtenir la confidentialité, il faut chiffrer le message, par exemple avec la clé publique du destinataire, en plus de le signer. Une empreinte n'est pas un chiffrement et ne cache pas le contenu."
+        },
+        {
+          "prompt": "Pourquoi signe-t-on généralement l'empreinte du message plutôt que le message entier ?",
+          "options": [
+            "Parce que le hachage rend le message confidentiel",
+            "Parce que l'empreinte est courte, ce qui rend le calcul de signature plus rapide",
+            "Parce qu'une empreinte ne peut jamais être recalculée par un tiers",
+            "Parce que le hachage remplace la clé privée du signataire"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le hachage produit une empreinte de taille fixe et courte, quelle que soit la longueur du message. Signer cette empreinte avec la clé privée coûte donc beaucoup moins cher que signer le message entier, tout en conservant la garantie d'intégrité. Le hachage ne chiffre pas le message et ne remplace jamais la clé privée."
+        },
+        {
+          "prompt": "Dans une signature RSA fondée sur l'empreinte h, avec la clé privée (n, d), la signature s vaut :",
+          "options": [
+            "s = h^d mod n",
+            "s = h^e mod n",
+            "s = h fois d mod n",
+            "s = d^h mod n"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dans une signature RSA, on élève l'empreinte h à la puissance de l'exposant privé d, modulo n, ce qui donne s = h^d mod n. Le vérificateur recalcule l'empreinte du message et la compare à s^e mod n. Utiliser e pour signer serait incorrect, car e est public et ne prouverait pas la possession de la clé privée."
+        },
+        {
+          "prompt": "Quelle règle de base s'applique à la clé privée d'un utilisateur ?",
+          "options": [
+            "Elle peut être publiée dans un annuaire dès lors qu'elle est chiffrée",
+            "Elle doit être plus courte que la clé publique pour rester maniable",
+            "Elle doit rester strictement secrète et n'être confiée à personne",
+            "Elle doit être transmise à l'autorité de certification pour être signée"
+          ],
+          "correctIndex": 2,
+          "explanation": "La clé privée est le secret dont dépend toute la sécurité de l'utilisateur : elle ne doit être ni publiée, ni transmise, ni confiée à l'autorité de certification. Seule la clé publique est diffusée, éventuellement dans un certificat signé. Une clé privée plus courte que la clé publique n'apporterait aucune garantie et affaiblirait le système."
+        },
+        {
+          "prompt": "Quel est le rôle d'un certificat de clé publique ?",
+          "options": [
+            "Stocker la clé privée de son titulaire",
+            "Chiffrer automatiquement tous les messages électroniques",
+            "Remplacer la clé publique par un mot de passe partagé",
+            "Lier une clé publique à l'identité de son titulaire, avec la signature d'une autorité de certification"
+          ],
+          "correctIndex": 3,
+          "explanation": "Un certificat lie une clé publique à l'identité de son titulaire et porte la signature d'une autorité de certification, ce qui permet à un tiers de vérifier cette association. Il ne contient jamais la clé privée et ne chiffre pas les messages à lui seul. Sans certificat ou annuaire fiable, rien n'empêcherait un attaquant de publier une fausse clé au nom d'autrui."
+        },
+        {
+          "prompt": "Dans une infrastructure à clé publique, l'autorité de certification :",
+          "options": [
+            "délivre et signe les certificats qui attestent de l'identité des détenteurs de clés",
+            "conserve une copie de toutes les clés privées des utilisateurs",
+            "génère les nombres premiers p et q de chaque utilisateur",
+            "chiffre les messages échangés entre les utilisateurs"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'autorité de certification délivre les certificats, les signe avec sa clé privée et permet ainsi de vérifier l'identité des titulaires. Elle ne conserve pas les clés privées des utilisateurs et ne participe pas au chiffrement de leurs messages. La génération des nombres premiers p et q reste de la responsabilité de l'utilisateur qui crée sa paire de clés."
+        },
+        {
+          "prompt": "Que signifie la révocation d'un certificat ?",
+          "options": [
+            "Le titulaire change de mot de passe de messagerie",
+            "La clé publique certifiée est déclarée non fiable avant même sa date d'expiration",
+            "L'algorithme RSA est remplacé par Diffie-Hellman",
+            "La clé privée est automatiquement publiée pour être renouvelée"
+          ],
+          "correctIndex": 1,
+          "explanation": "Révoquer un certificat consiste à le déclarer invalide avant sa date d'expiration, par exemple si la clé privée a été compromise ou si le titulaire a changé de fonction. Les applications consultent alors une liste de révocation ou un service de statut pour refuser ce certificat. Cela n'a rien à voir avec un changement de mot de passe ou avec un changement d'algorithme."
+        },
+        {
+          "prompt": "Deux utilisateurs veulent s'envoyer des messages à la fois confidentiels et signés. Combien de paires de clés faut-il au total ?",
+          "options": [
+            "Une seule paire, partagée par les deux",
+            "Aucune, l'échange Diffie-Hellman suffit à tout assurer",
+            "Deux paires, une par utilisateur",
+            "Quatre paires, deux par utilisateur"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chaque utilisateur possède une paire formée d'une clé publique et d'une clé privée, soit deux paires pour deux personnes. Pour signer, chacun emploie sa clé privée ; pour chiffrer, chacun emploie la clé publique du destinataire. Une paire unique partagée supprimerait la séparation des rôles, et Diffie-Hellman ne fournit pas à lui seul la signature."
+        },
+        {
+          "prompt": "Dans RSA, le déchiffrement d'un cryptogramme C avec la clé privée (n, d) s'écrit :",
+          "options": [
+            "M = C fois d mod n",
+            "M = C^e mod n",
+            "M = d^C mod n",
+            "M = C^d mod n"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le destinataire applique sa clé privée au cryptogramme : M = C^d mod n. Cette opération inverse le chiffrement C = M^e mod n grâce à la relation entre e et d modulo phi(n). Utiliser e pour déchiffrer ne fonctionnerait que pour le détenteur de la clé publique, ce qui n'aurait aucun sens."
+        },
+        {
+          "prompt": "On choisit p = 3 et q = 11. Que vaut phi(n) ?",
+          "options": [
+            "20",
+            "33",
+            "14",
+            "30"
+          ],
+          "correctIndex": 0,
+          "explanation": "Avec p = 3 et q = 11, le module vaut n = 33 et phi(n) = (3 - 1) fois (11 - 1) = 2 fois 10 = 20. C'est cette valeur de phi(n), et non n lui-même, qui sert à choisir e et à calculer d. Répondre 33 revient à confondre le module avec l'indicatrice."
+        },
+        {
+          "prompt": "On choisit p = 5 et q = 7, ce qui donne phi(n) = 24. Quel exposant e convient comme exposant public ?",
+          "options": [
+            "e = 6",
+            "e = 5",
+            "e = 8",
+            "e = 12"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'exposant e doit être compris entre 1 et phi(n) et premier avec phi(n). Ici phi(n) vaut 24, et parmi les valeurs proposées, seul 5 est premier avec 24, puisque 6, 8 et 12 partagent un facteur avec lui. Un tel e possède donc un inverse modulo 24, ce qui permet de calculer d."
+        },
+        {
+          "prompt": "Que vaut 45 mod 7 ?",
+          "options": [
+            "6",
+            "7",
+            "3",
+            "45"
+          ],
+          "correctIndex": 2,
+          "explanation": "La division de 45 par 7 donne un quotient de 6 et un reste de 3, car 7 fois 6 plus 3 égale 45. Donc 45 mod 7 = 3. La valeur 6 est le quotient, et non le reste."
+        },
+        {
+          "prompt": "Que vaut phi(10) ?",
+          "options": [
+            "10",
+            "5",
+            "2",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "Les entiers de 1 à 10 premiers avec 10 sont 1, 3, 7 et 9, soit quatre valeurs. On retrouve ce résultat avec la formule phi(10) = (2 - 1) fois (5 - 1) = 4. Répondre 5 reviendrait à compter les multiples de 2, et non les entiers qui lui sont premiers."
+        }
+      ]
+    }
+  ]
+}

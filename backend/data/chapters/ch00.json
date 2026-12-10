@@ -1,0 +1,460 @@
+{
+  "number": "00",
+  "slug": "apercu-securite-informatique",
+  "title": "Aperçu sur la sécurité informatique",
+  "description": "Menaces, modèles de sécurité, triangle CIA, protocole AAA et principes de défense.",
+  "quizzes": [
+    {
+      "code": "00-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Dans le modèle de sécurisation décrit comme celui d'hier, quelle caractéristique rendait les politiques de sécurité relativement stables ?",
+          "options": [
+            "Les applications étaient virtualisées et migraient d'un centre de données à un autre.",
+            "Les utilisateurs étendaient le réseau de l'entreprise en recourant au nuage.",
+            "La localisation des employés, les applications et les appareils utilisés étaient connus et relativement statiques.",
+            "Le département informatique ne savait plus quels appareils se connectaient au réseau."
+          ],
+          "correctIndex": 2,
+          "explanation": "Dans l'environnement d'hier, la localisation des employés, les applications utilisées et le type d'appareils étaient des variables connues et peu changeantes. Cette stabilité permettait aux politiques de sécurité de rester applicables dans la plupart des circonstances. Les autres propositions décrivent au contraire les évolutions qui ont déplacé la périphérie du réseau."
+        },
+        {
+          "prompt": "Quelle évolution de l'architecture réseau complique aujourd'hui la délimitation du périmètre de sécurité ?",
+          "options": [
+            "La connexion d'une grande variété d'appareils mobiles au réseau de l'entreprise.",
+            "Le maintien des applications sur un serveur unique du centre de données.",
+            "La limitation de l'accès au réseau aux seuls postes fixes du bureau.",
+            "La suppression des applications de collaboration hébergées dans le nuage."
+          ],
+          "correctIndex": 0,
+          "explanation": "La périphérie du réseau s'est déplacée avec l'arrivée d'une vaste palette d'appareils mobiles qui se connectent au réseau de l'entreprise. Le département informatique ne sait alors plus quels appareils se connectent ni où ils se trouvent. Les applications virtualisées et le recours au nuage amplifient ce brouillage du périmètre."
+        },
+        {
+          "prompt": "En quoi les attaques actuelles se distinguent-elles des attaques généralistes d'autrefois ?",
+          "options": [
+            "Elles envoient des millions de courriels identiques en espérant qu'un pourcentage des destinataires réagisse.",
+            "Elles exploitent uniquement les vulnérabilités les plus connues et les plus anciennes.",
+            "Elles visent exclusivement les serveurs du centre de données de l'entreprise.",
+            "Elles sont plus ciblées et utilisent l'ingénierie sociale pour exploiter la confiance des utilisateurs."
+          ],
+          "correctIndex": 3,
+          "explanation": "Les attaques généralistes d'autrefois reposaient sur l'envoi massif de courriels et sur la probabilité qu'une fraction des destinataires réagisse. Aujourd'hui, les attaquants procèdent de façon plus ciblée, s'informent sur la victime par ingénierie sociale et exploitent la confiance accordée à une application ou à un utilisateur. Ces attaques restent ainsi plus longtemps inaperçues."
+        },
+        {
+          "prompt": "Quel texte a institué le Code du numérique au Bénin ?",
+          "options": [
+            "Le décret n°2021-550 du 27 octobre 2021",
+            "La loi n°2017-20 du 20 avril 2018",
+            "Le décret n°2023-060 du 22 février 2023",
+            "La loi n°2015-12 du 20 avril 2016"
+          ],
+          "correctIndex": 1,
+          "explanation": "La loi n°2017-20 du 20 avril 2018 a porté le Code du numérique en République du Bénin. Ce texte constitue le socle légal de plusieurs dispositifs, dont la Commission Cryptologie et la signature électronique. Les décrets de 2021 et de 2023 portent respectivement sur la PSSIE et sur la protection des infrastructures d'information critiques."
+        },
+        {
+          "prompt": "Au sein de quelle structure la Commission Cryptologie du Bénin est-elle instituée ?",
+          "options": [
+            "L'ANSSI-BENIN",
+            "L'ARCEP",
+            "La Cour constitutionnelle",
+            "La Banque centrale du Bénin"
+          ],
+          "correctIndex": 0,
+          "explanation": "La Commission Cryptologie est une commission instituée au sein de l'ANSSI-BENIN, chargée de la cryptologie au Bénin. Son ancrage dans cette agence nationale explique son rôle de régulation et de suivi des usages cryptographiques. Les autres structures citées ne portent pas cette mission."
+        },
+        {
+          "prompt": "Quel décret approuve les règles de la Politique de Sécurité des Systèmes d'Information de l'État, la PSSIE ?",
+          "options": [
+            "Le décret n°2023-060 du 22 février 2023",
+            "La loi n°2017-20 du 20 avril 2018",
+            "Le décret n°2021-550 du 27 octobre 2021",
+            "Le décret n°2019-450 du 27 octobre 2019"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le décret n°2021-550 du 27 octobre 2021 approuve les règles de la Politique de Sécurité des Systèmes d'Information de l'État, la PSSIE, en cohérence avec les normes ISO-2700x. Le décret de 2023 concerne la protection des infrastructures d'information critiques, tandis que la loi de 2018 porte le Code du numérique."
+        },
+        {
+          "prompt": "Quels sont les quatre niveaux auxquels la sécurité est présente ?",
+          "options": [
+            "Réseaux, serveurs, utilisateurs, sauvegardes",
+            "Réseaux, machines, applications, données",
+            "Matériel, logiciel, cloud, télécommunications",
+            "Confidentialité, intégrité, disponibilité, authenticité"
+          ],
+          "correctIndex": 1,
+          "explanation": "La sécurité est présente au niveau des réseaux, des machines, des applications et des données. Ces quatre niveaux forment une chaîne, ce qui explique qu'une faiblesse sur l'un d'eux suffit à fragiliser l'ensemble. La dernière proposition correspond aux piliers du modèle CIA et non aux niveaux d'intervention."
+        },
+        {
+          "prompt": "Qu'est-ce qu'une menace accidentelle ?",
+          "options": [
+            "Une attaque menée par un tiers pour dérober des informations.",
+            "Une intrusion qui modifie volontairement les fichiers du système.",
+            "Une attaque ciblée fondée sur l'ingénierie sociale.",
+            "Une menace sans préméditation, comme un bug logiciel ou une panne matérielle."
+          ],
+          "correctIndex": 3,
+          "explanation": "Une menace accidentelle survient sans aucune préméditation. Elle peut prendre la forme d'un bug logiciel, d'une panne matérielle ou d'une défaillance incontrôlable. Les autres propositions décrivent des actions volontaires, donc des menaces intentionnelles."
+        },
+        {
+          "prompt": "Quelle affirmation caractérise une menace intentionnelle ?",
+          "options": [
+            "Elle repose sur l'action d'un tiers désirant s'introduire dans le système et relever des informations.",
+            "Elle résulte d'une défaillance incontrôlable du matériel.",
+            "Elle provient d'une erreur de saisie d'un utilisateur légitime.",
+            "Elle se limite aux pannes logicielles imprévisibles."
+          ],
+          "correctIndex": 0,
+          "explanation": "La menace intentionnelle repose sur l'action d'un tiers qui cherche à s'introduire dans le système et à relever des informations. On parle alors d'attaque de système informatique et d'attaquant, par exemple un hacker ou un virus comme le cheval de Troie. Les pannes et les erreurs de saisie relèvent au contraire de l'accidentel."
+        },
+        {
+          "prompt": "Comment se manifeste une menace passive ?",
+          "options": [
+            "L'intrus détruit des données pour rendre le service indisponible.",
+            "L'intrus modifie les fichiers pour fausser les résultats.",
+            "L'intrus audite le système d'information pour dérober des informations sans modifier les fichiers.",
+            "L'intrus fabrique de faux messages au nom d'un tiers."
+          ],
+          "correctIndex": 2,
+          "explanation": "Une menace passive consiste à dérober des informations par audit du système sans modifier les fichiers ni les éléments de ce système. L'intrus cherche donc à observer et à copier plutôt qu'à altérer. Détruire, modifier ou fabriquer des données caractérise au contraire une menace active."
+        },
+        {
+          "prompt": "Pourquoi une menace active est-elle considérée comme la plus dangereuse ?",
+          "options": [
+            "Parce qu'elle ne laisse aucune trace dans le système.",
+            "Parce qu'elle se détecte à travers les dégâts qu'elle provoque, parfois trop tard.",
+            "Parce qu'elle se limite à la lecture des fichiers sans les altérer.",
+            "Parce qu'elle est toujours bloquée par un pare-feu matériel."
+          ],
+          "correctIndex": 1,
+          "explanation": "Dans une menace active, la détection intervient à travers les dégâts causés au système. Il peut alors être trop tard pour réagir, ce qui en fait l'attaque la plus dangereuse. Une menace passive, à l'inverse, se contente d'observer sans modifier les fichiers."
+        },
+        {
+          "prompt": "À quel objectif de sécurité la menace active d'interruption porte-t-elle atteinte ?",
+          "options": [
+            "La confidentialité",
+            "L'authenticité",
+            "L'utilité",
+            "La disponibilité"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'interruption est la catégorie de menace active qui porte atteinte à la disponibilité des données. Elle empêche l'accès normal à une ressource ou le rend impossible. Les autres catégories renvoient à la confidentialité ou à l'authenticité."
+        },
+        {
+          "prompt": "Quelle catégorie de menace active est liée à la confidentialité des données ?",
+          "options": [
+            "L'interception",
+            "L'interruption",
+            "La modification",
+            "La fabrication"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'interception est associée à la confidentialité des données, car l'intrus accède à des informations qui ne devraient pas lui être révélées. L'interruption concerne la disponibilité, tandis que la modification et la fabrication touchent l'authenticité. Cette correspondance entre catégorie et objectif du CIA aide à qualifier une attaque."
+        },
+        {
+          "prompt": "Dans la classification des menaces actives, à quel aspect la modification est-elle associée ?",
+          "options": [
+            "La disponibilité des données",
+            "La confidentialité des données",
+            "L'authenticité des données",
+            "La performance du système"
+          ],
+          "correctIndex": 2,
+          "explanation": "La modification altère des données existantes, si bien que leur authenticité n'est plus garantie. Avec la fabrication, elle est l'une des deux catégories que le modèle rattache à l'authenticité. L'interruption vise la disponibilité et l'interception la confidentialité."
+        },
+        {
+          "prompt": "Quelle catégorie de menace active consiste à introduire dans le système des données ou des messages qui n'ont jamais été émis ?",
+          "options": [
+            "L'interruption",
+            "La fabrication",
+            "L'interception",
+            "La modification"
+          ],
+          "correctIndex": 1,
+          "explanation": "La fabrication consiste à introduire dans le système des données ou des messages qui n'ont jamais été émis par une entité légitime. Elle porte atteinte à l'authenticité, car le destinataire ne peut plus distinguer un message réel d'un message inventé. La modification, elle, altère des données existantes plutôt que d'en créer de nouvelles."
+        },
+        {
+          "prompt": "Que signifie la confidentialité dans le triangle CIA ?",
+          "options": [
+            "L'information reste accessible en permanence.",
+            "L'information n'a pas été modifiée depuis sa création.",
+            "L'information conserve toute son utilité après chiffrement.",
+            "L'information n'est connue que des entités communicantes."
+          ],
+          "correctIndex": 3,
+          "explanation": "La confidentialité signifie que l'information n'est connue que des entités communicantes. Le chiffrement, avec des normes comme AES ou DES, protège les données pour que même un attaquant qui y accède ne puisse pas les déchiffrer. La disponibilité et l'intégrité répondent à d'autres préoccupations."
+        },
+        {
+          "prompt": "Quel mécanisme permet de vérifier l'intégrité des données ?",
+          "options": [
+            "Une fonction de hachage",
+            "Un pare-feu matériel",
+            "Un contrôle d'accès par mot de passe",
+            "Une sauvegarde quotidienne"
+          ],
+          "correctIndex": 0,
+          "explanation": "Une fonction de hachage produit une empreinte qui permet de vérifier si les données ont été modifiées. MD5 produit un hachage de 128 bits et SHA-1 un hachage de 160 bits. Un pare-feu ou un mot de passe contrôle l'accès, mais ne prouve pas l'intégrité du contenu."
+        },
+        {
+          "prompt": "Que garantit la disponibilité dans le triangle CIA ?",
+          "options": [
+            "L'information est chiffrée avant transmission.",
+            "L'information est réservée aux seules entités communicantes.",
+            "L'information reste accessible et ne peut être perdue ni bloquée.",
+            "L'information est authentifiée avant chaque lecture."
+          ],
+          "correctIndex": 2,
+          "explanation": "La disponibilité garantit que l'information est toujours accessible et qu'elle ne peut être perdue ni bloquée. Elle s'oppose donc à tout ce qui interrompt le service. Le chiffrement relève plutôt de la confidentialité et le contrôle d'accès de l'autorisation."
+        },
+        {
+          "prompt": "Dans le contrôle d'accès, quelle étape correspond à la question « qui êtes-vous ? » ?",
+          "options": [
+            "L'authentification",
+            "L'identification",
+            "L'autorisation",
+            "L'audit"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'identification répond à la question « qui êtes-vous ? », tandis que l'authentification demande d'apporter la preuve de cette identité. L'autorisation vérifie ensuite les droits requis et l'accounting ou l'audit examine ce qui a été fait. Le protocole AAA regroupe ces étapes, les deux premières étant fusionnées."
+        },
+        {
+          "prompt": "Quelle est la différence entre l'accounting et l'audit dans le protocole AAA ?",
+          "options": [
+            "L'accounting vérifie l'identité, l'audit attribue les droits.",
+            "L'accounting chiffre les données, l'audit les déchiffre.",
+            "L'accounting bloque les intrus, l'audit les authentifie.",
+            "L'accounting comptabilise des faits, l'audit étudie des résultats plus globaux."
+          ],
+          "correctIndex": 3,
+          "explanation": "Dans le protocole AAA, l'accounting comptabilise des faits précis, par exemple les connexions ou les volumes consommés. L'audit porte sur des résultats plus globaux, étudiés pour évaluer le comportement du système. Les deux notions complètent l'identification, l'authentification et l'autorisation."
+        }
+      ]
+    },
+    {
+      "code": "00-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "En quelle année le modèle CIA, qui structure les grands axes de la sécurité, a-t-il été introduit ?",
+          "options": [
+            "1991",
+            "1987",
+            "1998",
+            "2006"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le modèle CIA, fondé sur la confidentialité, l'intégrité et la disponibilité, a été introduit en 1987. Les autres dates correspondent à d'autres modèles: 1991 pour le cube de McCumber, 1998 pour le Parkerian Hexad et 2006 pour le pentagone de confiance. Cette chronologie aide à situer les apports respectifs."
+        },
+        {
+          "prompt": "Quelles sont les cinq étapes du pentagone de confiance ?",
+          "options": [
+            "Identification, authentification, autorisation, accounting, audit",
+            "Confidentialité, intégrité, disponibilité, utilité, possession",
+            "Stockage, transmission, exécution, méthodes, politiques",
+            "Authentification, autorisation, disponibilité, admissibilité, intégrité (authenticité)"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le pentagone de confiance, défini par Piscitello en 2006, comprend l'authentification, l'autorisation, la disponibilité, l'admissibilité et l'intégrité, également appelée authenticité. La première option reprend les étapes du protocole AAA, la deuxième les éléments du modèle de Parker et la troisième les dimensions du cube de McCumber. Chaque modèle possède ainsi sa propre grille de lecture."
+        },
+        {
+          "prompt": "Que représente l'admissibilité dans le pentagone de confiance ?",
+          "options": [
+            "Elle exprime la confiance que l'on peut avoir dans la machine cible, c'est-à-dire sa fiabilité.",
+            "Elle désigne l'attribution des droits d'accès à un utilisateur authentifié.",
+            "Elle garantit que les données n'ont pas été altérées pendant leur transfert.",
+            "Elle assure que le service reste accessible malgré une panne."
+          ],
+          "correctIndex": 0,
+          "explanation": "L'admissibilité traduit la confiance que l'utilisateur peut accorder à la machine cible, autrement dit sa fiabilité. Elle répond à la question de savoir si l'on peut faire confiance au système auquel on se connecte. L'attribution des droits relève de l'autorisation et la non-altération des données de l'intégrité."
+        },
+        {
+          "prompt": "Quel modèle ajoute la notion d'utilité à la confidentialité, à l'intégrité, à la disponibilité, à l'authentification et au contrôle ?",
+          "options": [
+            "Le cube de McCumber, en 1991",
+            "Le pentagone de confiance, en 2006",
+            "Le modèle de Donn Parker, ou Parkerian Hexad, en 1998",
+            "Le triangle CIA, en 1987"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le modèle de Donn Parker, appelé Parkerian Hexad, est introduit en 1998 et ajoute la notion d'utilité aux cinq autres. Il complète ainsi la confidentialité, l'intégrité, la disponibilité, l'authentification et le contrôle ou possession. Le cube de McCumber et le pentagone de confiance sont des modèles distincts, proposés respectivement en 1991 et en 2006."
+        },
+        {
+          "prompt": "Pourquoi une information chiffrée dont la clé de déchiffrement est perdue illustre-t-elle la notion d'utilité ?",
+          "options": [
+            "Parce qu'elle devient accessible à toute personne disposant du fichier.",
+            "Parce que l'utilisateur y a accès et qu'elle demeure confidentielle, disponible et intègre, mais qu'elle ne peut plus être exploitée.",
+            "Parce qu'elle perd son intégrité dès que la clé est perdue.",
+            "Parce qu'elle n'est plus confidentielle sans la clé de déchiffrement."
+          ],
+          "correctIndex": 1,
+          "explanation": "Une information chiffrée dont la clé de déchiffrement est perdue reste accessible à l'utilisateur, confidentielle, disponible et intègre. Elle n'en est pas moins inexploitable, car son contenu ne peut plus être compris ni utilisé. Cet exemple montre que l'utilité est une dimension que le triangle CIA ne capture pas à lui seul."
+        },
+        {
+          "prompt": "Quelles dimensions le cube de McCumber ajoute-t-il aux trois piliers de la sécurité ?",
+          "options": [
+            "L'utilité et la possession",
+            "L'identification et l'autorisation",
+            "La menace et la vulnérabilité",
+            "L'état des données et les méthodes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le cube de McCumber, introduit en 1991, ajoute aux trois piliers du CIA l'état des données et les méthodes. L'état des données distingue le stockage, la transmission et l'exécution, tandis que les méthodes désignent les principes et règles à adopter pour atteindre le niveau de sécurité visé. L'utilité et la possession appartiennent au modèle de Parker, pas au cube de McCumber."
+        },
+        {
+          "prompt": "Quels sont les trois états des données distingués dans le cube de McCumber ?",
+          "options": [
+            "Le stockage, la transmission et l'exécution",
+            "La création, la modification et la suppression",
+            "La lecture, l'écriture et l'archivage",
+            "L'identification, l'authentification et l'autorisation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le cube de McCumber distingue trois états des données: le stockage, la transmission et l'exécution. Chaque état expose les données à des risques différents et appelle donc des protections adaptées. Les autres propositions mélangent des opérations, des phases de vie ou des étapes du contrôle d'accès."
+        },
+        {
+          "prompt": "Quel texte fixe les règles de protection des infrastructures d'information critiques au Bénin ?",
+          "options": [
+            "Le décret n°2021-550 du 27 octobre 2021",
+            "La loi n°2017-20 du 20 avril 2018",
+            "Le décret n°2023-060 du 22 février 2023",
+            "Le décret n°2018-020 du 20 avril 2018"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le décret n°2023-060 du 22 février 2023 fixe les règles de la politique de protection des infrastructures d'information critiques au Bénin. Il complète le Code du numérique de 2018 et le décret PSSIE de 2021. Ces trois textes forment une partie du cadre réglementaire national de la sécurité de l'information."
+        },
+        {
+          "prompt": "Un ordinateur portable peut être déverrouillé soit par mot de passe, soit par empreinte digitale. Quel type de sécurité cette situation illustre-t-elle ?",
+          "options": [
+            "Une sécurité en série",
+            "Une sécurité en parallèle",
+            "Une défense en profondeur",
+            "Un cloisonnement d'environnements"
+          ],
+          "correctIndex": 1,
+          "explanation": "Déverrouiller un portable soit par mot de passe, soit par empreinte digitale illustre une sécurité en parallèle: deux mécanismes remplissent le même rôle. Le niveau de protection est alors celui du mécanisme le moins sûr, puisqu'un seul suffit à ouvrir l'accès. La sécurité en série suppose au contraire des mécanismes aux rôles différents qui se complètent."
+        },
+        {
+          "prompt": "Quel exemple illustre une sécurité en série, encore appelée défense en profondeur ?",
+          "options": [
+            "Un portable que l'on peut déverrouiller soit par mot de passe, soit par empreinte digitale",
+            "Un mot de passe unique partagé par tous les employés",
+            "Une clé de chiffrement identique pour toutes les applications",
+            "Un pare-feu matériel sur le réseau, des pare-feux logiciels sur les machines et des logiciels protégés par mot de passe"
+          ],
+          "correctIndex": 3,
+          "explanation": "La sécurité en série, ou défense en profondeur, repose sur des mécanismes aux rôles différents qui se renforcent mutuellement. Un pare-feu matériel, des pare-feux logiciels et des logiciels protégés par mot de passe en constituent un exemple classique. Les autres propositions décrivent soit une sécurité en parallèle, soit une pratique qui affaiblit la protection."
+        },
+        {
+          "prompt": "Par quel maillon le niveau de sécurité d'un système est-il caractérisé ?",
+          "options": [
+            "Le maillon le plus faible",
+            "Le maillon le plus récent",
+            "Le maillon le plus coûteux",
+            "Le maillon le plus fréquemment utilisé"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le niveau de sécurité d'un système est caractérisé par le niveau de sécurité du maillon le plus faible. Il suffit donc qu'un seul élément soit vulnérable pour que l'ensemble de la chaîne le devienne. Cette règle justifie de traiter avec la même exigence les réseaux, les machines, les applications et les données."
+        },
+        {
+          "prompt": "Quels sont les principaux objectifs de la sécurité informatique ?",
+          "options": [
+            "La rapidité, la rentabilité et l'ergonomie",
+            "L'identification, l'autorisation et l'audit",
+            "La disponibilité, l'intégrité et la confidentialité des infrastructures",
+            "La prévention, la détection et la sanction"
+          ],
+          "correctIndex": 2,
+          "explanation": "Les principaux objectifs de la sécurité informatique sont la disponibilité, l'intégrité et la confidentialité des infrastructures, c'est-à-dire des données, des services et des systèmes. Ces trois objectifs recoupent les piliers du modèle CIA. Les autres propositions décrivent des qualités de service ou des étapes de contrôle, pas les objectifs fondamentaux."
+        },
+        {
+          "prompt": "Quelle mesure de sécurité consiste à isoler les environnements pour limiter la propagation d'une attaque ?",
+          "options": [
+            "La gestion des incidents",
+            "Le cloisonnement des environnements",
+            "La gestion des erreurs",
+            "Le chiffrement des données"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le cloisonnement des environnements isole les composants pour qu'une attaque réussie sur l'un d'eux ne se propage pas librement aux autres. Il figure parmi les mesures de sécurité citées avec le contrôle d'accès, le chiffrement et la gestion des incidents, des erreurs, des dysfonctionnements et des intrusions. La gestion des incidents intervient après coup, tandis que le chiffrement protège le contenu des données."
+        },
+        {
+          "prompt": "Quels services la mise en œuvre de la cryptographie permet-elle de réaliser ?",
+          "options": [
+            "La disponibilité, la redondance et la sauvegarde",
+            "La traçabilité, la facturation et la comptabilité",
+            "La virtualisation, le routage et la supervision",
+            "La confidentialité, le contrôle de l'intégrité et l'authentification d'une entité"
+          ],
+          "correctIndex": 3,
+          "explanation": "La cryptographie est l'outil fondamental de la sécurité informatique. Sa mise en œuvre permet la confidentialité des données transmises ou stockées, le contrôle de l'intégrité et l'authentification d'une entité lors des transactions. Elle ne se substitue pas aux autres mesures, comme le contrôle d'accès ou la gestion des incidents."
+        },
+        {
+          "prompt": "Que recouvre le périmètre de l'actif informationnel à sécuriser ?",
+          "options": [
+            "Le logiciel, le matériel, les ressources humaines, les procédures et les politiques",
+            "Uniquement les serveurs et les postes de travail",
+            "Uniquement les données stockées dans les bases",
+            "Uniquement les applications accessibles depuis Internet"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sécuriser un système revient à prendre en compte la sécurité de tout le périmètre de l'actif informationnel. Ce périmètre comprend le logiciel, le matériel, les ressources humaines, les procédures et les politiques. Se limiter aux serveurs ou aux données stockées laisserait donc des pans entiers de l'organisation sans protection."
+        },
+        {
+          "prompt": "Quelle distinction fait-on entre la sûreté et la sécurité ?",
+          "options": [
+            "La sûreté protège les données, la sécurité protège le matériel.",
+            "La sûreté concerne le réseau, la sécurité concerne les applications.",
+            "La sûreté protège contre les actions non intentionnelles, la sécurité contre les actions intentionnelles malveillantes.",
+            "La sûreté est interne à l'entreprise, la sécurité est externe."
+          ],
+          "correctIndex": 2,
+          "explanation": "La sûreté protège contre les actions non intentionnelles, comme les erreurs ou les pannes. La sécurité protège contre les actions intentionnelles malveillantes, ce qui inclut les attaques d'un tiers. Cette distinction éclaire le choix des mesures à déployer."
+        },
+        {
+          "prompt": "Comment définit-on le risque en sécurité informatique ?",
+          "options": [
+            "La simple existence d'une vulnérabilité dans un logiciel",
+            "La prise en compte de la probabilité d'une menace et de sa gravité si elle réussit",
+            "La certitude qu'une attaque aura lieu",
+            "Le coût financier d'un pare-feu"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le risque combine la probabilité qu'une menace se réalise et la gravité de ses conséquences si elle réussit. Il ne se confond donc ni avec la menace elle-même, ni avec la simple existence d'une vulnérabilité. Son évaluation permet de prioriser les mesures de sécurité."
+        },
+        {
+          "prompt": "Quelle est la principale faiblesse commune aux cryptosystèmes symétriques et asymétriques ?",
+          "options": [
+            "La taille excessive des messages chiffrés",
+            "L'impossibilité de chiffrer des fichiers volumineux",
+            "L'absence de normes de chiffrement reconnues",
+            "La sécurité de la clé, qu'elle soit secrète ou privée"
+          ],
+          "correctIndex": 3,
+          "explanation": "La clé est un souci majeur pour les cryptosystèmes, qu'ils soient symétriques ou asymétriques. Dans un système symétrique, la sécurité repose sur la protection de la clé secrète partagée. Dans un système asymétrique, la sécurité autour de la clé privée se pose moins fortement, mais une insécurité subsiste malgré tout."
+        },
+        {
+          "prompt": "Quelle affirmation résume la conclusion sur la sécurité d'un système ?",
+          "options": [
+            "La sécurité à 100 pour cent n'existe pas et il faut couvrir tout le périmètre de l'actif informationnel.",
+            "Une sécurité à 100 pour cent est atteignable avec un pare-feu bien configuré.",
+            "La sécurité se limite à la protection des données stockées.",
+            "La cryptographie suffit à garantir la sécurité d'un système."
+          ],
+          "correctIndex": 0,
+          "explanation": "La sécurité à 100 pour cent n'existe pas. Sécuriser un système implique donc de couvrir tout le périmètre de l'actif informationnel, du logiciel au matériel en passant par les ressources humaines, les procédures et les politiques. Un pare-feu ou la cryptographie ne suffisent jamais à eux seuls."
+        },
+        {
+          "prompt": "Parmi les facteurs qui accroissent le besoin de sécurité, lequel est cité ?",
+          "options": [
+            "La baisse du nombre d'utilisateurs connectés",
+            "La simplification des attaques, toutes devenues généralistes",
+            "La diffusion de l'IoT, qui étend continuellement le réseau informatique traditionnel",
+            "La réduction des obligations réglementaires des entreprises"
+          ],
+          "correctIndex": 2,
+          "explanation": "La diffusion de l'IoT étend continuellement le réseau informatique traditionnel et multiplie les points de connexion. D'autres facteurs renforcent ce besoin: le matériel disponible partout et à prix abordable, des logiciels plus simples à prendre en main et des entreprises toujours plus informatisées. Les attaques, loin de se simplifier, deviennent au contraire plus ciblées et plus complexes."
+        }
+      ]
+    }
+  ]
+}

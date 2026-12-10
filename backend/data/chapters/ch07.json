@@ -1,0 +1,460 @@
+{
+  "number": "07",
+  "slug": "cryptographie-moderne-perspectives",
+  "title": "Cryptographie moderne et perspectives",
+  "description": "Courbes elliptiques, cryptographie post-quantique, blockchain, preuve à divulgation nulle et enjeux éthiques.",
+  "quizzes": [
+    {
+      "code": "07-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Sur quel domaine mathématique repose la cryptographie à courbe elliptique (ECC) ?",
+          "options": [
+            "La factorisation de grands entiers",
+            "La théorie des codes correcteurs d'erreurs",
+            "Les courbes elliptiques définies sur un corps fini",
+            "Les réseaux euclidiens de grande dimension"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'ECC est une forme de cryptographie à clé publique fondée sur les mathématiques des courbes elliptiques définies sur un corps fini. Elle permet l'échange de clés, les signatures numériques et le chiffrement. La factorisation caractérise plutôt RSA, tandis que les codes et les réseaux relèvent de la cryptographie post-quantique."
+        },
+        {
+          "prompt": "Quelle équation définit une courbe elliptique utilisée en cryptographie ?",
+          "options": [
+            "y = ax + b",
+            "y² = x³ + ax + b",
+            "y = ax² + bx + c",
+            "x² + y² = r²"
+          ],
+          "correctIndex": 1,
+          "explanation": "Une courbe elliptique est définie par une équation de la forme y² = x³ + ax + b, où a et b sont des constantes et où la courbe est définie sur un corps fini. Les autres équations décrivent respectivement une droite, une parabole et un cercle, qui ne possèdent pas les propriétés de groupe exploitées par l'ECC."
+        },
+        {
+          "prompt": "Sur quel problème repose la sécurité de la cryptographie à courbe elliptique ?",
+          "options": [
+            "La factorisation d'un entier de plus de cent chiffres",
+            "La recherche de collisions dans une fonction de hachage",
+            "La résolution d'un système d'équations linéaires",
+            "Le logarithme discret sur courbe elliptique"
+          ],
+          "correctIndex": 3,
+          "explanation": "La sécurité de l'ECC repose sur la difficulté du problème du logarithme discret sur courbe elliptique : retrouver le scalaire k à partir des points P et Q = kP est pratiquement hors de portée. Le calcul de Q à partir de k reste en revanche facile, ce qui permet de construire une clé publique. La factorisation concerne RSA et les collisions concernent le hachage."
+        },
+        {
+          "prompt": "Une montre connectée dispose de peu de mémoire et d'énergie. Pourquoi l'ECC y est-elle préférée à RSA ?",
+          "options": [
+            "Parce qu'elle ne nécessite aucune clé",
+            "Parce qu'elle utilise des clés plus courtes pour une sécurité comparable, ce qui réduit le calcul et la bande passante",
+            "Parce qu'elle est plus ancienne et mieux éprouvée",
+            "Parce qu'elle supprime le besoin de signatures"
+          ],
+          "correctIndex": 1,
+          "explanation": "À sécurité comparable, l'ECC emploie des clés bien plus courtes que RSA, ce qui diminue les ressources informatiques, la bande passante et le temps de latence. Ces propriétés la rendent adaptée aux environnements contraints comme les objets connectés et les cartes à puce. Elle ne supprime ni les clés ni les signatures, qu'elle permet au contraire de produire."
+        },
+        {
+          "prompt": "Sur quelle difficulté mathématique repose la sécurité de RSA ?",
+          "options": [
+            "La factorisation de très grands nombres en facteurs premiers",
+            "Le logarithme discret sur courbe elliptique",
+            "La recherche d'un plus court chemin dans un graphe",
+            "La multiplication de deux nombres de cent chiffres"
+          ],
+          "correctIndex": 0,
+          "explanation": "La sécurité de RSA dépend de l'immense difficulté à factoriser de très grands nombres en leurs facteurs premiers. Sans ces facteurs, il est extrêmement difficile de retrouver la clé privée à partir de la clé publique. Multiplier deux grands nombres reste au contraire une opération facile, ce qui permet de générer les clés."
+        },
+        {
+          "prompt": "Quelle affirmation distingue correctement ECDSA d'un algorithme de chiffrement ?",
+          "options": [
+            "ECDSA chiffre les messages avec une clé symétrique",
+            "ECDSA échange une clé de session entre deux serveurs",
+            "ECDSA produit une signature vérifiable avec la clé publique, sans masquer le contenu du message",
+            "ECDSA anonymise les données personnelles"
+          ],
+          "correctIndex": 2,
+          "explanation": "ECDSA est un algorithme de signature numérique fondé sur les courbes elliptiques : il permet de vérifier l'authenticité et l'intégrité d'un message grâce à la clé publique. Contrairement au chiffrement, il ne dissimule pas le contenu du message. Il ne sert pas non plus à échanger une clé de session ni à anonymiser des données."
+        },
+        {
+          "prompt": "Pourquoi l'ECC est-elle déployée dans TLS, SSH et les VPN ?",
+          "options": [
+            "Parce qu'elle remplace les certificats par des mots de passe",
+            "Parce qu'elle assure chiffrement, signatures et échange de clés avec des clés courtes et un coût réduit",
+            "Parce qu'elle fonctionne sans aucune infrastructure",
+            "Parce qu'elle est obligatoire dans tous les protocoles réseau"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ces protocoles sécurisés ont besoin d'échanger des clés, de signer et de chiffrer, et l'ECC offre ces fonctions avec des clés courtes et un coût réduit. Ce rendement explique son adoption dans TLS, SSH et les réseaux privés virtuels. Elle ne dispense ni de certificats ni d'infrastructure de confiance."
+        },
+        {
+          "prompt": "Une entreprise déploie des capteurs IoT à faible puissance. Quel avantage de l'ECC est le plus déterminant pour ce choix ?",
+          "options": [
+            "Elle garantit une confidentialité parfaite et définitive",
+            "Elle supprime le besoin d'authentification des appareils",
+            "Elle résiste à toute attaque physique sur les capteurs",
+            "Elle réduit le coût de calcul, de stockage et de bande passante grâce à ses clés courtes"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'ECC nécessite moins de ressources informatiques et moins de bande passante pour la génération de clé, le chiffrement et le déchiffrement. Sur des capteurs limités en énergie et en mémoire, cette économie est l'argument décisif. Aucun algorithme ne garantit une confidentialité parfaite ni une résistance à toute attaque physique."
+        },
+        {
+          "prompt": "Sur quels phénomènes de la mécanique quantique repose l'informatique quantique ?",
+          "options": [
+            "La gravitation et le magnétisme",
+            "La photosynthèse et la conduction électrique",
+            "La superposition et l'intrication quantiques",
+            "La compression et le chiffrement des données"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'informatique quantique exploite la superposition et l'intrication, deux phénomènes de la mécanique quantique, et manipule des qubits plutôt que des bits classiques. Ces propriétés permettent des opérations sans équivalent dans l'informatique classique. La gravitation, la photosynthèse et la compression ne jouent aucun rôle dans ce modèle de calcul."
+        },
+        {
+          "prompt": "Pourquoi la cryptographie quantique n'est-elle pas un algorithme de chiffrement au sens strict ?",
+          "options": [
+            "Parce qu'elle sert d'abord à distribuer une clé de façon sûre, cette clé alimentant ensuite un chiffrement symétrique",
+            "Parce qu'elle ne fonctionne que sur des ordinateurs classiques",
+            "Parce qu'elle ne protège que les signatures électroniques",
+            "Parce qu'elle divulgue volontairement la clé à un tiers de confiance"
+          ],
+          "correctIndex": 0,
+          "explanation": "La cryptographie quantique permet à deux interlocuteurs de s'échanger une clé en sécurité, et cette clé sert ensuite à un chiffrement symétrique. Elle détecte toute tentative d'espionnage et peut réduire l'information détenue par un espion grâce à l'amplification de confidentialité. Elle ne constitue donc pas elle-même un algorithme de chiffrement de messages."
+        },
+        {
+          "prompt": "Quel principe quantique permet de détecter un espion lors de la distribution d'une clé ?",
+          "options": [
+            "L'espion peut copier chaque photon sans le modifier",
+            "Toute mesure sur un photon modifie son état quantique et laisse des traces décelables",
+            "La clé est transmise deux fois par deux canaux différents",
+            "Les photons sont préalablement chiffrés avec RSA"
+          ],
+          "correctIndex": 1,
+          "explanation": "Un système quantique ne peut pas être mesuré sans être modifié : l'observation d'un photon par un espion perturbe son état de polarisation. Les interlocuteurs comparent ensuite un échantillon de leurs mesures et repèrent une discordance anormale. C'est ce principe, et non une redondance de transmission, qui fonde la détection."
+        },
+        {
+          "prompt": "Que signifie le principe de non-clonage en cryptographie quantique ?",
+          "options": [
+            "Un photon ne peut jamais traverser un filtre polarisant",
+            "Une clé symétrique ne peut pas être réutilisée",
+            "Un message ne peut pas être signé deux fois",
+            "On ne peut pas réaliser une copie parfaitement fidèle d'un état quantique inconnu"
+          ],
+          "correctIndex": 3,
+          "explanation": "Les propriétés de certaines particules peuvent être partiellement copiées, mais il est impossible d'obtenir un clone fidèle à cent pour cent d'un état quantique inconnu. Un espion ne peut donc pas dupliquer silencieusement les photons porteurs de la clé. Cette impossibilité renforce la sécurité de la distribution quantique de clé."
+        },
+        {
+          "prompt": "Quel algorithme quantique menace directement le chiffrement RSA ?",
+          "options": [
+            "L'algorithme de Shor",
+            "L'algorithme de Grover",
+            "L'algorithme d'Euclide",
+            "L'algorithme de Dijkstra"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'algorithme de Shor résout efficacement le problème de factorisation sur lequel repose RSA. Un ordinateur quantique suffisamment puissant pourrait donc retrouver la clé privée à partir de la clé publique. Grover accélère la recherche exhaustive mais ne factorise pas, et Euclide comme Dijkstra sont des algorithmes classiques sans effet sur RSA."
+        },
+        {
+          "prompt": "Pourquoi l'algorithme de Shor remet-il aussi en cause l'échange Diffie-Hellman ?",
+          "options": [
+            "Parce qu'il casse les fonctions de hachage utilisées dans l'échange",
+            "Parce qu'il remplace les clés par des mots de passe",
+            "Parce qu'il résout efficacement le logarithme discret, difficulté sur laquelle repose cet échange",
+            "Parce qu'il intercepte les photons du canal"
+          ],
+          "correctIndex": 2,
+          "explanation": "La sécurité de Diffie-Hellman repose sur la difficulté du logarithme discret, et l'algorithme de Shor sait résoudre ce type de problème efficacement. La menace ne vient donc pas des fonctions de hachage ni d'une interception physique, mais de la puissance de calcul quantique. Les systèmes à clé publique fondés sur le logarithme discret doivent être remplacés à terme."
+        },
+        {
+          "prompt": "Un système utilise AES-128. Quel niveau de sécurité reste-t-il face à un attaquant disposant de l'algorithme de Grover ?",
+          "options": [
+            "Environ 128 bits, car Grover est sans effet sur AES",
+            "Environ 64 bits, car la recherche exhaustive est ramenée à sa racine carrée",
+            "Environ 256 bits, car Grover double la taille de clé",
+            "Aucun, car Grover casse immédiatement toutes les clés"
+          ],
+          "correctIndex": 1,
+          "explanation": "Grover accélère quadratiquement la recherche exhaustive d'une clé : le travail passe approximativement de 2 exposant 128 à 2 exposant 64. La sécurité effective d'AES-128 est donc réduite d'environ moitié, ce qui justifie de passer à AES-256 pour retrouver une marge confortable. Grover ne casse pas AES et ne double pas la taille de clé."
+        },
+        {
+          "prompt": "Sur quelle famille mathématique repose une part importante de la cryptographie post-quantique ?",
+          "options": [
+            "Les courbes elliptiques",
+            "La factorisation d'entiers",
+            "Les nombres premiers de Mersenne",
+            "Les réseaux euclidiens"
+          ],
+          "correctIndex": 3,
+          "explanation": "Une partie majeure de la cryptographie post-quantique s'appuie sur des problèmes difficiles dans les réseaux euclidiens, réputés résistants aux algorithmes quantiques connus. La factorisation et les courbes elliptiques sont au contraire vulnérables à l'algorithme de Shor. Les nombres premiers de Mersenne ne constituent pas un fondement cryptographique."
+        },
+        {
+          "prompt": "Quelle approche post-quantique s'appuie sur des codes correcteurs d'erreurs ?",
+          "options": [
+            "Les signatures fondées sur le hachage",
+            "Le chiffrement RSA",
+            "Les schémas fondés sur les codes, comme McEliece",
+            "L'échange Diffie-Hellman"
+          ],
+          "correctIndex": 2,
+          "explanation": "La cryptographie fondée sur les codes exploite la difficulté du décodage de codes correcteurs d'erreurs, comme le schéma de McEliece. Cette famille figure parmi les pistes post-quantiques étudiées car elle ne dépend ni de la factorisation ni du logarithme discret. RSA et Diffie-Hellman sont précisément les systèmes menacés par l'algorithme de Shor."
+        },
+        {
+          "prompt": "Pourquoi les signatures fondées sur le hachage sont-elles considérées comme résistantes aux ordinateurs quantiques ?",
+          "options": [
+            "Parce que leur sécurité repose sur des propriétés de fonctions de hachage et non sur la factorisation ou le logarithme discret",
+            "Parce qu'elles utilisent systématiquement des clés de 4096 bits",
+            "Parce qu'elles reposent sur les courbes elliptiques",
+            "Parce qu'elles n'emploient aucune clé cryptographique"
+          ],
+          "correctIndex": 0,
+          "explanation": "Les schémas de signature fondés sur le hachage tirent leur sécurité de la résistance aux collisions et de la résistance à la préimage des fonctions de hachage. Ces propriétés ne sont pas attaquées par l'algorithme de Shor, qui cible la factorisation et le logarithme discret. La taille des clés ou l'usage des courbes elliptiques ne caractérise pas cette famille."
+        },
+        {
+          "prompt": "Qu'est-ce qu'une blockchain ?",
+          "options": [
+            "Un registre de données décentralisé et partagé, dont les transactions sont validées par un réseau de nœuds",
+            "Un serveur central détenu par une banque",
+            "Un algorithme de chiffrement symétrique",
+            "Une base de données locale chiffrée sur un seul poste"
+          ],
+          "correctIndex": 0,
+          "explanation": "La blockchain est un registre de données décentralisé partagé en toute sécurité, qui permet à un groupe de participants de collecter et partager des données transactionnelles. Chaque transaction est vérifiée et validée par les nœuds du réseau avant enregistrement. Il ne s'agit ni d'un serveur central, ni d'un algorithme de chiffrement, ni d'une base purement locale."
+        },
+        {
+          "prompt": "Un pirate veut falsifier une transaction déjà inscrite. Pourquoi la décentralisation de la blockchain rend-elle l'opération pratiquement impossible ?",
+          "options": [
+            "Parce que les données sont publiques et que chacun peut donc les modifier",
+            "Parce qu'un mot de passe unique protège l'ensemble du réseau",
+            "Parce que les nœuds sont tous hébergés dans un même centre de données",
+            "Parce qu'il faudrait compromettre simultanément une grande partie des nœuds du réseau"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chaque information est fragmentée et répartie sur de nombreux nœuds, et une transaction doit être validée par le réseau avant son inscription. Pour falsifier un enregistrement, un attaquant devrait donc prendre le contrôle d'une grande partie des nœuds en même temps, ce qui est pratiquement irréalisable sur un réseau bien distribué. Un centre de données unique ou un mot de passe partagé décrirait au contraire une architecture centralisée."
+        }
+      ]
+    },
+    {
+      "code": "07-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Quel est le rôle des nœuds dans un réseau blockchain ?",
+          "options": [
+            "Ils vérifient et valident les transactions avant leur enregistrement dans le registre",
+            "Ils stockent uniquement les clés privées des utilisateurs",
+            "Ils centralisent les décisions de validation",
+            "Ils chiffrent les courriels des participants"
+          ],
+          "correctIndex": 0,
+          "explanation": "La blockchain fonctionne via un réseau distribué de milliers d'ordinateurs appelés nœuds. Chaque transaction ou donnée est vérifiée et validée par ces nœuds avant d'être enregistrée. Ils ne détiennent pas les clés privées des utilisateurs et n'agissent pas comme une autorité centrale."
+        },
+        {
+          "prompt": "Que signifie l'immuabilité d'un enregistrement inscrit dans une blockchain ?",
+          "options": [
+            "Il est illisible pour les participants du réseau",
+            "Il est automatiquement supprimé après validation",
+            "Il est stocké sur un seul serveur sécurisé",
+            "Toute modification serait immédiatement détectée et tracée dans le registre"
+          ],
+          "correctIndex": 3,
+          "explanation": "Un enregistrement inscrit devient immuable : aucune modification ne peut être faite sans être immédiatement détectée et tracée. Cette propriété explique l'intérêt de la blockchain pour les dossiers médicaux ou les brevets. Elle ne signifie ni confidentialité absolue, ni suppression, ni stockage centralisé."
+        },
+        {
+          "prompt": "En quoi la blockchain modifie-t-elle la confiance nécessaire aux transactions ?",
+          "options": [
+            "Elle supprime toute forme de vérification",
+            "Elle confie la validation à une banque centrale",
+            "Elle remplace la confiance en un tiers central par un processus de vérification décentralisée",
+            "Elle rend les transactions totalement secrètes"
+          ],
+          "correctIndex": 2,
+          "explanation": "Dans un système traditionnel, les utilisateurs font confiance à un tiers, comme une banque, pour valider les transactions. La blockchain élimine ce besoin en faisant valider chaque transaction par l'ensemble du réseau avant inscription. Ce modèle de vérification réduit les risques de fraude et de falsification."
+        },
+        {
+          "prompt": "Quelle caractéristique distingue principalement Ethereum de Bitcoin ?",
+          "options": [
+            "Ethereum ne repose pas sur une blockchain",
+            "Ethereum n'utilise aucune primitive cryptographique",
+            "Ethereum prend en charge les contrats intelligents et les applications décentralisées",
+            "Ethereum est une monnaie entièrement centralisée"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le Bitcoin, première monnaie numérique décentralisée, est souvent présenté comme une réserve de valeur. Ethereum se distingue par la prise en charge des contrats intelligents et des applications décentralisées. Les deux reposent sur une blockchain et sur la cryptographie."
+        },
+        {
+          "prompt": "Une entreprise veut horodater des brevets et détecter toute altération frauduleuse. Quel apport de la blockchain est le plus pertinent ?",
+          "options": [
+            "L'anonymat complet des dirigeants",
+            "La suppression des sauvegardes internes",
+            "La compression automatique des documents",
+            "La traçabilité et l'immuabilité des enregistrements"
+          ],
+          "correctIndex": 3,
+          "explanation": "La blockchain assure une traçabilité totale des enregistrements et rend toute altération frauduleuse immédiatement visible. Ce mécanisme protège brevets, secrets industriels et contrats confidentiels contre le vol et la falsification. L'anonymat, la compression et la suppression des sauvegardes ne répondent pas au besoin exprimé."
+        },
+        {
+          "prompt": "À quoi sert un arbre de Merkle dans une blockchain ?",
+          "options": [
+            "À chiffrer chaque transaction avec une clé publique",
+            "À agréger les transactions par hachages successifs afin d'en vérifier efficacement l'intégrité",
+            "À élire le prochain mineur du réseau",
+            "À stocker les clés privées des portefeuilles"
+          ],
+          "correctIndex": 1,
+          "explanation": "Un arbre de Merkle combine les empreintes des transactions en une racine de hachage unique. Toute modification d'une transaction change la racine et devient donc détectable, et la vérification d'une transaction ne demande que quelques empreintes. Il ne sert ni au chiffrement, ni à l'élection d'un mineur, ni au stockage des clés privées."
+        },
+        {
+          "prompt": "Pourquoi une fonction de hachage est-elle essentielle au fonctionnement de la blockchain ?",
+          "options": [
+            "Parce qu'elle déchiffre les messages des utilisateurs",
+            "Parce qu'elle génère les mots de passe des comptes",
+            "Parce qu'elle produit une empreinte vérifiable du contenu, ce qui rend toute modification détectable",
+            "Parce qu'elle signe les transactions à la place des clés privées"
+          ],
+          "correctIndex": 2,
+          "explanation": "Une fonction de hachage transforme un contenu en une empreinte courte et déterministe, pratiquement impossible à inverser et très sensible au moindre changement. Cette empreinte permet de chaîner les blocs et de vérifier l'intégrité des transactions. Le hachage ne déchiffre pas, ne remplace pas une signature et ne fabrique pas de mots de passe."
+        },
+        {
+          "prompt": "Quelle affirmation décrit correctement la preuve de travail (Proof of Work) ?",
+          "options": [
+            "Les participants résolvent un problème de calcul coûteux pour proposer un bloc au réseau",
+            "Les participants votent avec leur identité civile",
+            "Un serveur central désigne le mineur gagnant",
+            "Les blocs sont validés sans aucun calcul préalable"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dans la preuve de travail, les mineurs engagent une puissance de calcul importante pour résoudre un problème difficile et proposer un bloc. Ce coût rend l'altération du registre économiquement dissuasive. La preuve d'enjeu (Proof of Stake) constitue une autre famille de consensus, fondée sur une mise financière plutôt que sur le calcul."
+        },
+        {
+          "prompt": "Qu'est-ce qu'une preuve à divulgation nulle (Zero Knowledge Proof) ?",
+          "options": [
+            "Une preuve qui révèle l'intégralité des données au vérificateur",
+            "Une preuve qui convainc le vérificateur de la connaissance d'un secret sans le révéler",
+            "Un algorithme de chiffrement symétrique",
+            "Un protocole de consensus entre mineurs"
+          ],
+          "correctIndex": 1,
+          "explanation": "Une preuve à divulgation nulle permet à un prouveur de convaincre un vérificateur qu'il connaît une information sans transmettre cette information. Le vérificateur acquiert une certitude suffisante tout en n'apprenant rien d'autre que la validité de l'assertion. Elle ne chiffre pas un message et ne remplace pas un consensus."
+        },
+        {
+          "prompt": "Un site veut vérifier qu'un utilisateur est majeur sans obtenir sa date de naissance. Quelle solution est la plus adaptée ?",
+          "options": [
+            "Une signature RSA apposée sur la carte d'identité",
+            "Un arbre de Merkle des âges déclarés",
+            "Un hachage salé de la date de naissance",
+            "Une preuve à divulgation nulle"
+          ],
+          "correctIndex": 3,
+          "explanation": "Une preuve à divulgation nulle permet de démontrer la propriété (être majeur) sans communiquer la donnée elle-même (la date de naissance). Le site ne reçoit qu'une confirmation vérifiable et n'apprend rien de plus. Une signature ou un hachage ne répondent pas à cette exigence de minimalité de l'information."
+        },
+        {
+          "prompt": "Pourquoi les données véritablement anonymisées sortent-elles du champ d'application du RGPD ?",
+          "options": [
+            "Parce que la réidentification est rendue impossible en pratique, de façon irréversible",
+            "Parce qu'elles sont simplement chiffrées avec une clé",
+            "Parce qu'elles ont été pseudonymisées",
+            "Parce qu'elles sont conservées moins d'un an"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'anonymisation transforme les données de manière irréversible, de sorte que la réidentification des individus devient impossible en pratique. Ces données ne sont alors plus considérées comme personnelles et sortent du cadre du RGPD. La pseudonymisation, le chiffrement ou une durée de conservation courte ne suffisent pas à produire une anonymisation."
+        },
+        {
+          "prompt": "Quel est le lien entre pseudonymisation et anonymisation ?",
+          "options": [
+            "La pseudonymisation suffit à elle seule à anonymiser un jeu de données",
+            "L'anonymisation précède toujours la pseudonymisation",
+            "La pseudonymisation retire les identifiants directs et constitue une première étape, puis l'anonymisation doit traiter les quasi-identifiants",
+            "Les deux notions sont strictement identiques"
+          ],
+          "correctIndex": 2,
+          "explanation": "La pseudonymisation retire tout caractère directement identifiant et constitue une première étape de sécurité indispensable. L'anonymisation prend ensuite en charge les attributs quasi identifiants pour empêcher la réidentification. Les deux étapes sont complémentaires et non interchangeables."
+        },
+        {
+          "prompt": "Quels sont les trois critères du CEPD pour caractériser une anonymisation ?",
+          "options": [
+            "La confidentialité, l'intégrité et la disponibilité",
+            "Le chiffrement, la signature et l'horodatage",
+            "L'identification, l'authentification et l'autorisation",
+            "L'individualisation, la corrélation et l'inférence"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le Comité européen de la protection des données retient trois critères : l'individualisation (la possibilité d'isoler un individu), la corrélation (la possibilité de relier ses enregistrements) et l'inférence (la possibilité de déduire des informations sur lui). Une anonymisation robuste doit résister à ces trois angles d'attaque. Les triades de sécurité ou d'authentification ne décrivent pas ce cadre."
+        },
+        {
+          "prompt": "Quel est le principal point faible de l'ajout de bruit ?",
+          "options": [
+            "Il altère la qualité des données, ce qui rend les analyses moins pertinentes",
+            "Il révèle l'identité des individus du jeu de données",
+            "Il supprime la distribution générale des attributs",
+            "Il est totalement irréversible et empêche toute analyse"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'ajout de bruit modifie les attributs pour les rendre moins précis, par exemple en décalant un âge de plus ou moins cinq ans. Le bruit introduit altère la qualité des données et peut affaiblir la pertinence des analyses. En revanche, il conserve la distribution générale et ne révèle pas les identités."
+        },
+        {
+          "prompt": "Que fait la technique de permutation en anonymisation ?",
+          "options": [
+            "Elle ajoute un bruit aléatoire à chaque valeur",
+            "Elle échange les valeurs entre enregistrements, ce qui conserve la distribution mais rompt le lien avec les individus",
+            "Elle regroupe les individus par tranches d'âge",
+            "Elle chiffre chaque attribut avec une clé distincte"
+          ],
+          "correctIndex": 1,
+          "explanation": "La permutation mélange les valeurs des attributs en les échangeant d'un enregistrement à un autre. Elle préserve la distribution exacte de chaque attribut, mais détruit les corrélations entre les valeurs et les personnes. Cette perte de corrélation limite les analyses statistiques poussées comme la régression."
+        },
+        {
+          "prompt": "Quelle limite du k-anonymat est mise en évidence ?",
+          "options": [
+            "Il empêche toute perte de granularité",
+            "Il augmente le nombre d'individus isolables",
+            "Il n'empêche pas les attaques par inférence et fait perdre de la granularité",
+            "Il garantit un anonymat parfait dès que k dépasse 100"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le k-anonymat regroupe chaque individu avec au moins k autres, ce qui limite l'individualisation. Il ne protège toutefois pas contre l'inférence : si tous les membres d'un groupe partagent une valeur, la connaître pour un individu devient facile. La généralisation entraîne en outre une perte de granularité et parfois de cohérence."
+        },
+        {
+          "prompt": "Un hôpital publie des statistiques et craint qu'en comparant deux publications on puisse déduire la présence d'un patient. Quelle technique vise directement ce risque ?",
+          "options": [
+            "La confidentialité différentielle, qui ajoute un bruit calibré aux résultats",
+            "La suppression des noms et prénoms uniquement",
+            "Le chiffrement des résultats avec une clé publique",
+            "La signature des publications par l'hôpital"
+          ],
+          "correctIndex": 0,
+          "explanation": "La confidentialité différentielle ajoute un bruit calibré aux résultats des requêtes afin qu'un individu ne puisse être distingué de façon certaine, même par comparaison entre publications. Elle permet de diffuser des statistiques utiles tout en bornant l'information révélée sur chaque personne. Retirer les noms, chiffrer ou signer ne protège pas contre ce type d'inférence."
+        },
+        {
+          "prompt": "Que signifie le principe de neutralité technologique en matière de réglementation ?",
+          "options": [
+            "Les États doivent désigner la technologie officielle à utiliser",
+            "La réglementation doit être identique dans tous les pays",
+            "Les technologies doivent être évaluées uniquement sur leur coût",
+            "Les gouvernements ne doivent pas privilégier une technologie particulière et laisser l'innovation et le marché décider"
+          ],
+          "correctIndex": 3,
+          "explanation": "La neutralité technologique signifie que les gouvernements ne devraient pas déclarer de gagnants ou de perdants parmi les technologies. L'innovation, la concurrence et le choix du consommateur doivent déterminer les standards, comme le disque vinyle a cédé la place au CD puis au MP3. Une réglementation qui impose une méthode risque de prendre le mauvais cheval et d'étouffer l'innovation."
+        },
+        {
+          "prompt": "Au Bénin, quel texte complète le RGPD pour encadrer la protection des données personnelles ?",
+          "options": [
+            "Le Code des investissements",
+            "La loi portant Code du numérique, notamment son Livre V",
+            "Le Code du travail",
+            "La loi de finances annuelle"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le cadre béninois de protection des données s'appuie sur la loi portant Code du numérique, dont le Livre V traite de la protection des données personnelles, en complément du RGPD. Ce cadre fonde notamment les exigences d'anonymisation et de respect de la vie privée. Les trois autres textes cités n'ont pas cette fonction."
+        },
+        {
+          "prompt": "Que garantit le chiffrement de bout en bout dans une messagerie ?",
+          "options": [
+            "Que le fournisseur peut lire les messages pour les modérer",
+            "Que seuls les correspondants peuvent lire les messages, les intermédiaires n'ayant pas accès au contenu",
+            "Que les messages sont automatiquement supprimés après lecture",
+            "Que les auteurs des messages restent totalement anonymes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le chiffrement de bout en bout protège les communications bidirectionnelles de sorte que seuls l'émetteur et le destinataire peuvent déchiffrer le contenu. Les serveurs intermédiaires acheminent les messages sans pouvoir les lire, ce qui explique son usage dans WhatsApp et Signal. Il ne garantit ni la suppression automatique, ni l'anonymat des auteurs."
+        }
+      ]
+    }
+  ]
+}

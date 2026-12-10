@@ -1,0 +1,460 @@
+{
+  "number": "02",
+  "slug": "chiffrement-symetrique",
+  "title": "Algorithmes de chiffrement symétrique",
+  "description": "DES, AES, modes opératoires, chiffrement par blocs et par flux, attaques par force brute.",
+  "quizzes": [
+    {
+      "code": "02-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Dans un cryptosystème symétrique, quelle clé est utilisée pour chiffrer puis pour déchiffrer un message ?",
+          "options": [
+            "La même clé secrète, partagée au préalable par les deux correspondants.",
+            "Une clé publique pour chiffrer et la clé privée correspondante pour déchiffrer.",
+            "Deux clés indépendantes, l'une réservée au chiffrement et l'autre au déchiffrement.",
+            "Aucune clé, la confidentialité reposant uniquement sur le secret de l'algorithme."
+          ],
+          "correctIndex": 0,
+          "explanation": "Le chiffrement symétrique repose sur une clé unique appelée clé secrète, utilisée dans les deux sens de l'opération. Le couple clé publique et clé privée caractérise au contraire la cryptographie asymétrique. La sécurité ne doit pas reposer sur le secret de l'algorithme, qui est supposé connu de tous."
+        },
+        {
+          "prompt": "Pourquoi un algorithme de chiffrement doit-il définir une bijection entre les messages clairs et les messages chiffrés ?",
+          "options": [
+            "Parce qu'une bijection garantit à elle seule la résistance aux attaques par force brute.",
+            "Parce qu'elle assure qu'un texte chiffré ne peut provenir que d'un seul texte clair, ce qui rend le déchiffrement possible.",
+            "Parce qu'elle impose que le texte chiffré soit toujours plus court que le texte clair.",
+            "Parce qu'elle permet de se passer complètement de clé lors du déchiffrement."
+          ],
+          "correctIndex": 1,
+          "explanation": "Une bijection est à la fois injective et surjective, donc chaque texte chiffré possède exactement un antécédent clair. C'est cette correspondance unique qui autorise l'existence d'une application réciproque et permet de déchiffrer sans ambiguïté. Une bijection ne protège pas en soi contre la force brute, car la sécurité dépend aussi de la taille de la clé."
+        },
+        {
+          "prompt": "Quelle est la taille du bloc traité par l'algorithme DES ?",
+          "options": [
+            "32 bits",
+            "56 bits",
+            "64 bits",
+            "128 bits"
+          ],
+          "correctIndex": 2,
+          "explanation": "DES traite des blocs de 64 bits, soit 8 octets, et produit un bloc chiffré de même taille. Les valeurs 56 et 128 bits désignent respectivement la clé utile du DES et la taille de bloc de l'AES. Un bloc de 32 bits correspond à une moitié de bloc interne du réseau de Feistel."
+        },
+        {
+          "prompt": "Quelle est la longueur effective de la clé du DES, une fois exclus les bits de parité ?",
+          "options": [
+            "48 bits",
+            "64 bits",
+            "128 bits",
+            "56 bits"
+          ],
+          "correctIndex": 3,
+          "explanation": "La clé DES occupe 64 bits, dont 8 bits de parité, ce qui laisse 56 bits utiles. Les 48 bits correspondent à la taille des sous-clés produites à chaque tour, et non à la clé principale. Cette clé de 56 bits seulement explique la vulnérabilité du DES à la force brute."
+        },
+        {
+          "prompt": "Dans le réseau de Feistel du DES, comment la fonction F intervient-elle à chaque tour ?",
+          "options": [
+            "Elle transforme la moitié droite, puis le résultat est combiné par OU exclusif avec la moitié gauche.",
+            "Elle chiffre directement la moitié gauche, qui devient la moitié droite du tour suivant.",
+            "Elle permute les 56 bits de la clé afin de produire la clé du tour suivant.",
+            "Elle concatène les deux moitiés pour former un bloc de 128 bits."
+          ],
+          "correctIndex": 0,
+          "explanation": "À chaque tour, la moitié droite passe dans la fonction F avec la sous-clé, et le résultat est ajouté par OU exclusif à la moitié gauche. Les deux moitiés sont ensuite échangées, ce qui permet de réutiliser la même structure au déchiffrement. La fonction F ne modifie pas directement la clé principale, celle-ci étant étendue par le calendrier de clés."
+        },
+        {
+          "prompt": "Pour quelle raison principale le triple DES a-t-il été conçu ?",
+          "options": [
+            "Pour réduire la taille de bloc du DES de 64 à 32 bits.",
+            "Pour renforcer la sécurité du DES, dont la clé de 56 bits est devenue trop courte face à la force brute.",
+            "Pour rendre le DES compatible avec les processeurs équipés d'AES-NI.",
+            "Pour supprimer la nécessité de partager une clé entre les correspondants."
+          ],
+          "correctIndex": 1,
+          "explanation": "Le triple DES applique le DES trois fois avec des clés qui peuvent être distinctes, ce qui porte la sécurité nominale jusqu'à 168 bits. Il conserve toutefois le bloc de 64 bits et reste beaucoup plus lent que l'AES. Il ne supprime pas le partage de clé, puisque le chiffrement demeure symétrique."
+        },
+        {
+          "prompt": "Quelle est la taille de bloc de l'AES ?",
+          "options": [
+            "64 bits",
+            "192 bits",
+            "128 bits",
+            "256 bits"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'AES traite des blocs de 128 bits, soit 16 octets organisés en une matrice d'état de 4 lignes et 4 colonnes. Les valeurs 192 et 256 bits désignent des tailles de clé possibles, pas la taille du bloc. Le bloc de 64 bits est celui du DES et du triple DES."
+        },
+        {
+          "prompt": "Quelles sont les trois tailles de clé prévues par la norme AES ?",
+          "options": [
+            "56, 112 et 168 bits",
+            "64, 128 et 192 bits",
+            "128, 256 et 512 bits",
+            "128, 192 et 256 bits"
+          ],
+          "correctIndex": 3,
+          "explanation": "AES accepte des clés de 128, 192 ou 256 bits, notées AES-128, AES-192 et AES-256. Les valeurs 56, 112 et 168 bits correspondent aux clés du DES et du triple DES. Une clé de 512 bits n'appartient pas à la norme AES."
+        },
+        {
+          "prompt": "Quel défaut majeur présente le mode ECB appliqué à un message de plusieurs blocs ?",
+          "options": [
+            "Deux blocs clairs identiques produisent deux blocs chiffrés identiques, ce qui laisse apparaître des motifs.",
+            "Il exige un vecteur d'initialisation tiré au hasard pour chaque message.",
+            "Il interdit tout traitement parallèle des blocs.",
+            "Il ne peut chiffrer que des messages d'un seul bloc."
+          ],
+          "correctIndex": 0,
+          "explanation": "En ECB, chaque bloc est chiffré indépendamment avec la même clé, sans chaînage. La moindre répétition dans le clair se retrouve donc dans le chiffré, ce qui permet de reconnaître des structures comme des en-têtes ou des images. Ce mode n'utilise pas d'IV et autorise au contraire le parallélisme."
+        },
+        {
+          "prompt": "Comment le mode CBC enchaîne-t-il les blocs lors du chiffrement ?",
+          "options": [
+            "Chaque bloc clair est chiffré séparément, puis les blocs chiffrés sont triés par ordre croissant.",
+            "Chaque bloc clair est combiné par OU exclusif avec le bloc chiffré précédent avant d'être chiffré.",
+            "Chaque bloc clair est combiné par OU exclusif avec le bloc clair suivant avant d'être chiffré.",
+            "Le premier bloc est chiffré deux fois, les suivants une seule fois."
+          ],
+          "correctIndex": 1,
+          "explanation": "En CBC, le chiffrement d'un bloc dépend du chiffré du bloc précédent, ce qui casse les répétitions visibles en ECB. Le premier bloc utilise un vecteur d'initialisation à la place du chiffré précédent. Le chaînage se fait sur le chiffré précédent et non sur le clair suivant."
+        },
+        {
+          "prompt": "Dans le mode CBC, quelle opération peut être conduite en parallèle sur plusieurs blocs ?",
+          "options": [
+            "Le chiffrement des blocs, car chaque bloc dépend seulement de sa clé.",
+            "Ni le chiffrement ni le déchiffrement, le mode étant strictement séquentiel.",
+            "Le déchiffrement des blocs, car chaque bloc déchiffré ne dépend que du chiffré courant et du chiffré précédent.",
+            "La génération de l'IV, qui se fait bloc par bloc pendant le chiffrement."
+          ],
+          "correctIndex": 2,
+          "explanation": "Au déchiffrement CBC, chaque bloc s'obtient à partir de deux blocs chiffrés déjà disponibles, donc plusieurs blocs peuvent être traités simultanément. Au chiffrement, chaque bloc exige le chiffré précédent, ce qui impose un traitement séquentiel. L'IV est choisi une seule fois avant le chiffrement, pas bloc par bloc."
+        },
+        {
+          "prompt": "Quel élément le mode CFB réinjecte-t-il dans le chiffrement du bloc courant ?",
+          "options": [
+            "Le bloc clair précédent.",
+            "La clé secrète du message précédent.",
+            "Le vecteur d'initialisation, réutilisé à chaque bloc.",
+            "Le bloc chiffré précédent."
+          ],
+          "correctIndex": 3,
+          "explanation": "En CFB, le chiffrement du bloc précédent, c'est-à-dire le bloc chiffré, sert à produire un flot qui est combiné au clair par OU exclusif. Ce mécanisme apparente CFB à un chiffrement par flux et supprime le besoin de remplissage. Réinjecter le clair précédent ou réutiliser l'IV à chaque bloc affaiblirait gravement le mode."
+        },
+        {
+          "prompt": "Quelle propriété distingue le mode OFB ?",
+          "options": [
+            "Le flot de chiffrement est produit par chiffrements successifs de l'IV, indépendamment du message clair.",
+            "Chaque bloc chiffré dépend directement du bloc clair précédent.",
+            "Le déchiffrement exige de connaître le bloc clair précédent.",
+            "Le mode interdit l'usage d'un vecteur d'initialisation."
+          ],
+          "correctIndex": 0,
+          "explanation": "En OFB, l'IV est chiffré de manière répétée pour engendrer un flot de clé qui ne dépend ni du clair ni du chiffré. Ce flot peut être préparé à l'avance et le même mécanisme sert au chiffrement et au déchiffrement. Le mode exige au contraire un IV, qui doit être unique pour chaque message."
+        },
+        {
+          "prompt": "Un vecteur d'initialisation utilisé avec CBC doit-il rester secret ?",
+          "options": [
+            "Oui, sa divulgation permet de retrouver immédiatement la clé secrète.",
+            "Non, il peut être transmis en clair, mais il doit être imprévisible et différent pour chaque message.",
+            "Oui, il joue le rôle d'une seconde clé et doit être conservé dans un coffre.",
+            "Non, il peut être constant pour tous les messages, ce qui simplifie l'échange."
+          ],
+          "correctIndex": 1,
+          "explanation": "L'IV n'est pas une clé: sa fonction est d'apporter de l'aléa au premier bloc, et sa publicité ne compromet pas directement le secret. Il doit en revanche être imprévisible et jamais réutilisé avec la même clé, sinon des motifs réapparaissent. Un IV constant annulerait justement l'intérêt du chaînage."
+        },
+        {
+          "prompt": "Quelle différence fondamentale sépare un chiffrement par blocs d'un chiffrement par flux ?",
+          "options": [
+            "Le chiffrement par flux exige une clé plus longue que le chiffrement par blocs pour une sécurité équivalente.",
+            "Le chiffrement par flux découpe toujours le message en blocs de 128 bits.",
+            "Le chiffrement par blocs traite des blocs de taille fixe, tandis que le chiffrement par flux combine le message à un flot de clé souvent bit par bit ou octet par octet.",
+            "Le chiffrement par blocs ne peut pas utiliser de clé de plus de 64 bits, contrairement au chiffrement par flux."
+          ],
+          "correctIndex": 2,
+          "explanation": "Un chiffrement par blocs transforme des blocs de taille fixe et suppose un remplissage si le message n'est pas aligné. Un chiffrement par flux génère un flot de clé, généralement bit par bit ou octet par octet, qu'il combine au message par OU exclusif. Les deux familles utilisent une clé, et la distinction ne dépend pas du type de contenu."
+        },
+        {
+          "prompt": "Contre une attaque par force brute, à quoi correspond l'espace des clés d'un algorithme dont la clé compte n bits ?",
+          "options": [
+            "À n clés possibles, car chaque bit vaut une clé.",
+            "À 2n clés possibles, soit le double du nombre de bits.",
+            "À n puissance 2 clés possibles.",
+            "À 2 puissance n clés possibles."
+          ],
+          "correctIndex": 3,
+          "explanation": "Chaque bit de clé peut prendre deux valeurs, donc une clé de n bits définit 2 puissance n combinaisons. Une recherche exhaustive doit parcourir en moyenne la moitié de cet espace pour trouver la bonne clé. C'est pourquoi allonger la clé d'un seul bit double immédiatement le travail de l'attaquant."
+        },
+        {
+          "prompt": "Une clé de 128 bits offre un espace de clés combien de fois plus grand qu'une clé de 64 bits ?",
+          "options": [
+            "2 puissance 64 fois.",
+            "2 fois, puisque la longueur double.",
+            "64 fois, puisque l'on ajoute 64 bits.",
+            "2 puissance 128 fois."
+          ],
+          "correctIndex": 0,
+          "explanation": "L'espace passe de 2 puissance 64 à 2 puissance 128, soit un rapport de 2 puissance 128 divisé par 2 puissance 64, égal à 2 puissance 64. Doubler la longueur d'une clé ne double pas la sécurité, elle l'élève de façon exponentielle. Le facteur 2 correspondrait à un seul bit supplémentaire, pas à 64 bits."
+        },
+        {
+          "prompt": "Quelle est la longueur nominale de la clé d'un triple DES utilisant trois clés indépendantes ?",
+          "options": [
+            "56 bits",
+            "168 bits",
+            "112 bits",
+            "192 bits"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trois clés DES de 56 bits utiles donnent une clé nominale de 168 bits, répartie en trois clés distinctes. La variante à deux clés, où la première et la troisième coïncident, totalise 112 bits. La valeur 192 bits compterait les trois clés avec leurs bits de parité, alors que la longueur utile est bien de 168 bits."
+        },
+        {
+          "prompt": "Combien de tours comporte AES-128 ?",
+          "options": [
+            "8 tours",
+            "12 tours",
+            "10 tours",
+            "14 tours"
+          ],
+          "correctIndex": 2,
+          "explanation": "AES-128 effectue 10 tours, AES-192 en effectue 12 et AES-256 en effectue 14. Le nombre de tours augmente avec la taille de la clé afin d'assurer une diffusion suffisante. Un chiffrement de 8 tours ne correspond à aucune variante normalisée de l'AES."
+        },
+        {
+          "prompt": "Pourquoi est-il déconseillé de coder en dur la clé AES dans le code source d'une application ?",
+          "options": [
+            "Parce qu'une clé en dur serait rejetée par les bibliothèques AES modernes.",
+            "Parce qu'une clé codée en dur empêche l'utilisation d'un IV.",
+            "Parce que cela réduirait automatiquement la clé à 56 bits.",
+            "Parce que la clé serait visible dans le binaire ou le dépôt et pourrait être extraite par un attaquant."
+          ],
+          "correctIndex": 3,
+          "explanation": "Une clé écrite dans le code se retrouve dans le binaire, l'historique de versions ou les sauvegardes, où un attaquant peut la lire. La gestion des clés doit reposer sur un stockage protégé et une rotation, pas sur une constante du programme. Une clé codée en dur n'empêche pas techniquement l'usage d'un IV, mais elle rend la protection illusoire."
+        }
+      ]
+    },
+    {
+      "code": "02-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Quel est l'objectif principal du chiffrement symétrique ?",
+          "options": [
+            "Assurer la confidentialité d'un message grâce à une clé partagée.",
+            "Garantir à lui seul l'authenticité de l'expéditeur.",
+            "Fournir une preuve de non-répudiation opposable à l'expéditeur.",
+            "Vérifier l'intégrité du message sans aucune clé."
+          ],
+          "correctIndex": 0,
+          "explanation": "Le chiffrement symétrique rend le message incompréhensible pour un tiers qui ne possède pas la clé, ce qui protège la confidentialité. L'authenticité et la non-répudiation relèvent plutôt des signatures numériques et de mécanismes d'authentification. Le contrôle d'intégrité nécessite en général une clé ou une fonction de hachage adaptée, pas le seul chiffrement."
+        },
+        {
+          "prompt": "Dans la structure de l'AES, quelle transformation joue le rôle d'une substitution ?",
+          "options": [
+            "ShiftRows, qui décale les lignes de la matrice d'état.",
+            "SubBytes, qui remplace chaque octet par un autre octet selon une table fixe.",
+            "AddRoundKey, qui combine l'état avec la clé du tour.",
+            "MixColumns, qui combine les octets d'une même colonne."
+          ],
+          "correctIndex": 1,
+          "explanation": "SubBytes applique une table de substitution bijective et non linéaire à chacun des 16 octets de l'état. Cette non-linéarité est essentielle pour résister aux attaques différentielles et linéaires. ShiftRows déplace les octets, MixColumns les combine et AddRoundKey ajoute la clé du tour."
+        },
+        {
+          "prompt": "Combien de tours le DES effectue-t-il dans sa structure de Feistel ?",
+          "options": [
+            "8 tours",
+            "10 tours",
+            "16 tours",
+            "32 tours"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le DES enchaîne 16 tours de réseau de Feistel, encadrés par une permutation initiale et une permutation finale. Ce nombre de tours assure la diffusion, mais ne compense pas la faiblesse d'une clé de 56 bits. Les valeurs 10 et 14 correspondent au nombre de tours de certaines variantes d'AES."
+        },
+        {
+          "prompt": "Comment le déchiffrement s'effectue-t-il dans un réseau de Feistel comme celui du DES ?",
+          "options": [
+            "Il faut inverser chaque table de substitution, ce qui exige une clé distincte.",
+            "Il suffit de relire les blocs chiffrés dans l'ordre inverse sans utiliser de clé.",
+            "Il faut rechiffrer le message avec la clé publique correspondante.",
+            "On applique les mêmes tours avec les sous-clés utilisées dans l'ordre inverse."
+          ],
+          "correctIndex": 3,
+          "explanation": "La structure de Feistel est conçue pour que le déchiffrement réutilise le même circuit que le chiffrement, à condition de présenter les sous-clés en ordre inverse. Cette symétrie découle de la réversibilité de l'opération et évite d'écrire deux algorithmes distincts. Une clé publique n'intervient pas dans un algorithme symétrique comme le DES."
+        },
+        {
+          "prompt": "Pourquoi le DES n'est-il plus considéré comme sûr pour de nouvelles applications ?",
+          "options": [
+            "Sa clé de 56 bits est trop courte, ce qui rend une recherche exhaustive réalisable avec des moyens modernes.",
+            "Sa structure de Feistel interdit tout déchiffrement correct.",
+            "Sa taille de bloc de 128 bits provoque trop de collisions.",
+            "Ses 32 tours le rendent beaucoup trop lent pour être utilisé."
+          ],
+          "correctIndex": 0,
+          "explanation": "La faiblesse décisive du DES est la taille de sa clé, qui limite l'espace à 2 puissance 56 clés. Une attaque par force brute devient accessible à des moyens industriels ou distribués. Le DES utilise un bloc de 64 bits et 16 tours, et sa structure de Feistel permet au contraire un déchiffrement correct."
+        },
+        {
+          "prompt": "Que se passe-t-il si l'on utilise le triple DES avec les trois clés égales ?",
+          "options": [
+            "Le résultat équivaut à un chiffrement AES-128.",
+            "Le résultat équivaut à un simple DES, car les opérations intermédiaires s'annulent.",
+            "Le résultat devient impossible à déchiffrer, même avec la clé.",
+            "Le résultat équivaut à un chiffrement par flux."
+          ],
+          "correctIndex": 1,
+          "explanation": "Avec trois clés identiques, la succession chiffrement, déchiffrement puis chiffrement se réduit à un seul chiffrement DES. Cette propriété assure la compatibilité avec les anciens systèmes, mais elle ne procure que 56 bits de sécurité. Il faut donc choisir des clés distinctes pour bénéficier réellement du triple DES."
+        },
+        {
+          "prompt": "Comment l'AES représente-t-il un bloc de données pendant ses calculs ?",
+          "options": [
+            "Sous forme d'un entier de 64 bits découpé en huit octets.",
+            "Sous forme d'une chaîne de 256 caractères.",
+            "Sous forme d'une matrice d'état de 4 lignes et 4 colonnes, soit 16 octets.",
+            "Sous forme de deux moitiés de 64 bits échangées à chaque tour."
+          ],
+          "correctIndex": 2,
+          "explanation": "L'AES range les 128 bits du bloc dans une matrice d'état de 4 par 4 octets, sur laquelle s'appliquent SubBytes, ShiftRows, MixColumns et AddRoundKey. Cette organisation explique que le bloc fasse 16 octets. Le découpage en deux moitiés échangées est propre aux réseaux de Feistel comme le DES."
+        },
+        {
+          "prompt": "Quelle suite d'opérations décrit correctement un tour complet de l'AES, hors tour final ?",
+          "options": [
+            "Permutation initiale, 16 tours de Feistel, permutation finale.",
+            "Expansion de clé, chiffrement DES, puis déchiffrement DES.",
+            "SubBytes, AddRoundKey, puis arrêt du chiffrement.",
+            "SubBytes, ShiftRows, MixColumns, puis AddRoundKey."
+          ],
+          "correctIndex": 3,
+          "explanation": "Un tour d'AES combine la substitution non linéaire SubBytes, la permutation ShiftRows, la diffusion MixColumns et l'ajout de clé AddRoundKey. Le tour final omet MixColumns. La permutation initiale et les 16 tours de Feistel décrivent le DES, pas l'AES."
+        },
+        {
+          "prompt": "À quoi sert l'expansion de clé dans l'AES ?",
+          "options": [
+            "Dériver une clé de tour différente pour chacun des tours à partir de la clé principale.",
+            "Remplacer la clé principale par un IV public.",
+            "Réduire la clé à 56 bits avant le premier tour.",
+            "Chiffrer le message une seconde fois avec la même clé."
+          ],
+          "correctIndex": 0,
+          "explanation": "L'expansion de clé transforme la clé principale en une série de clés de tour, une pour chaque tour du chiffrement. Chaque clé de tour est ensuite ajoutée à l'état par AddRoundKey. Cette étape ne remplace pas la clé par un IV et ne réduit pas sa longueur."
+        },
+        {
+          "prompt": "En mode CBC, quelle est la conséquence d'une modification d'un bloc chiffré lors de la transmission ?",
+          "options": [
+            "Tous les blocs suivants restent définitivement illisibles, car le chaînage est rompu.",
+            "Le bloc clair correspondant est entièrement altéré et le bloc suivant subit des modifications ciblées, puis le déchiffrement se resynchronise.",
+            "Seul le dernier bloc du message est affecté.",
+            "La modification est détectée automatiquement et le bloc est corrigé."
+          ],
+          "correctIndex": 1,
+          "explanation": "En CBC, un bloc clair dépend du bloc chiffré courant et du précédent. Une altération du bloc chiffré i détruit donc le bloc clair i et modifie le bloc clair suivant de façon contrôlable, car le OU exclusif applique exactement les bits changés. Le chaînage reprend ensuite normalement, ce qui explique la vulnérabilité aux manipulations de bits et la nécessité d'un contrôle d'intégrité."
+        },
+        {
+          "prompt": "Pourquoi le mode ECB impose-t-il souvent un remplissage avant de chiffrer un message de longueur quelconque ?",
+          "options": [
+            "Parce qu'il exige un IV de la même taille que le message.",
+            "Parce qu'il chiffre chaque bloc avec une clé différente.",
+            "Parce qu'il opère sur des blocs de taille fixe et doit compléter le dernier bloc avant de le chiffrer.",
+            "Parce qu'il compresse le message avant de le chiffrer."
+          ],
+          "correctIndex": 2,
+          "explanation": "ECB est un mode de chiffrement par blocs: il ne sait transformer que des blocs complets de 64 ou 128 bits selon l'algorithme. Si la longueur du message n'est pas un multiple exact, un schéma de remplissage complète le dernier bloc. Ce remplissage doit être retiré après déchiffrement, sans ambiguïté."
+        },
+        {
+          "prompt": "En mode CFB, quelle est la conséquence d'une erreur sur un bit du texte chiffré ?",
+          "options": [
+            "Aucune, car le mode CFB détecte et corrige automatiquement les erreurs.",
+            "Seul le dernier bloc du message devient illisible.",
+            "Tous les blocs suivants restent définitivement corrompus.",
+            "Le bloc clair courant est altéré et le bloc suivant l'est également, puis le déchiffrement se resynchronise."
+          ],
+          "correctIndex": 3,
+          "explanation": "En CFB, le déchiffrement d'un bloc utilise le bloc chiffré courant et le bloc chiffré précédent. Une erreur sur un bloc chiffré perturbe donc le bloc clair courant ainsi que le suivant, dont le flot de clé est calculé à partir du bloc fautif. Le mécanisme se resynchronise ensuite, car les blocs chiffrés suivants redeviennent corrects."
+        },
+        {
+          "prompt": "En mode OFB, quelle est la conséquence d'une erreur sur un bit du texte chiffré ?",
+          "options": [
+            "Seul le bit correspondant du texte clair est altéré, sans propagation aux blocs suivants.",
+            "Tous les blocs suivants restent définitivement illisibles.",
+            "Le déchiffrement échoue et la clé doit être changée.",
+            "L'erreur se propage au bloc précédent uniquement."
+          ],
+          "correctIndex": 0,
+          "explanation": "En OFB, le flot de clé est indépendant du chiffré, donc une erreur de transmission ne touche que le bit qu'elle affecte. Le déchiffrement des blocs suivants reste correct, ce qui constitue un avantage sur CBC. Cette localisation de l'erreur ne dispense pas de protections d'intégrité."
+        },
+        {
+          "prompt": "Que risque un émetteur qui réutilise le même IV et la même clé en mode OFB ?",
+          "options": [
+            "Rien, car l'IV n'intervient que dans le premier bloc.",
+            "Il réutilise le même flot de clé, ce qui permet de retrouver le OU exclusif des textes clairs.",
+            "Il obtient un chiffrement plus solide, car l'IV est réutilisé de façon cohérente.",
+            "Il transforme OFB en mode ECB."
+          ],
+          "correctIndex": 1,
+          "explanation": "En OFB, l'IV détermine tout le flot de clé, qui ne dépend ni du clair ni du chiffré. Réutiliser le couple IV et clé rejoue donc le même flot, et la comparaison de deux chiffrés révèle le OU exclusif des clairs. L'IV joue un rôle essentiel bien au-delà du premier bloc."
+        },
+        {
+          "prompt": "Comment un chiffrement par flux combine-t-il généralement le message et le flot de clé ?",
+          "options": [
+            "Par une multiplication modulo 256.",
+            "Par une substitution alphabétique fixe.",
+            "Par un OU exclusif bit à bit.",
+            "Par une permutation des octets du message."
+          ],
+          "correctIndex": 2,
+          "explanation": "Le chiffrement par flux produit un flot pseudo-aléatoire à partir de la clé et de l'IV, puis le combine au message par OU exclusif. Le déchiffrement applique la même opération, puisque le OU exclusif est son propre inverse. Une substitution ou une permutation seule ne suffirait pas à définir ce fonctionnement."
+        },
+        {
+          "prompt": "En moyenne, combien de clés un attaquant doit-il essayer pour trouver la bonne clé lors d'une recherche exhaustive sur un espace de n bits ?",
+          "options": [
+            "2 puissance n clés, soit la totalité de l'espace.",
+            "n clés, soit le nombre de bits.",
+            "n au carré clés.",
+            "Environ la moitié de l'espace, soit 2 puissance n divisé par 2."
+          ],
+          "correctIndex": 3,
+          "explanation": "Si les clés sont équiprobables, la bonne clé se trouve en moyenne au milieu de l'espace parcouru, soit environ la moitié des 2 puissance n candidats. Le pire cas reste 2 puissance n essais, mais la moyenne divise le travail par deux. Cette moyenne ne change pas l'ordre de grandeur exponentiel de l'attaque."
+        },
+        {
+          "prompt": "Pourquoi une attaque par force brute contre AES-128 est-elle jugée irréalisable avec les moyens actuels ?",
+          "options": [
+            "Parce que l'espace de 2 puissance 128 clés est beaucoup trop vaste pour une recherche exhaustive.",
+            "Parce que la clé AES est tenue secrète par la norme.",
+            "Parce que l'AES change de clé à chaque bloc.",
+            "Parce que l'AES est un algorithme asymétrique."
+          ],
+          "correctIndex": 0,
+          "explanation": "AES-128 définit 2 puissance 128 clés possibles, un nombre qui rend la recherche exhaustive hors de portée des moyens classiques. La sécurité repose sur la taille de la clé et non sur le secret de l'algorithme, qui est public. AES est un algorithme symétrique et sa clé reste la même pendant le chiffrement d'un message."
+        },
+        {
+          "prompt": "Pourquoi l'AES n'est-il pas un réseau de Feistel ?",
+          "options": [
+            "Parce que sa clé est publique et ne sert qu'à l'authentification.",
+            "Parce que chaque tour transforme l'ensemble de l'état sans diviser le bloc en deux moitiés échangées.",
+            "Parce qu'il ne comporte ni substitution ni permutation.",
+            "Parce qu'il traite des blocs de 64 bits."
+          ],
+          "correctIndex": 1,
+          "explanation": "Un réseau de Feistel divise le bloc en deux moitiés et applique la fonction de tour à une seule moitié avant échange. L'AES applique au contraire des transformations inversibles à la totalité de la matrice d'état, ce qui en fait un réseau de substitution-permutation. Cette différence explique que le déchiffrement AES utilise les opérations inverses plutôt que le même circuit avec des clés renversées."
+        },
+        {
+          "prompt": "Pourquoi le mode OFB permet-il de chiffrer un message dont la longueur n'est pas multiple de la taille du bloc, sans remplissage ?",
+          "options": [
+            "Parce qu'il découpe le message en blocs de 64 bits.",
+            "Parce qu'il ajoute automatiquement un bloc de bourrage secret.",
+            "Parce qu'il produit un flot de clé qui peut être combiné au message bit par bit ou octet par octet.",
+            "Parce qu'il ignore les bits qui dépassent la frontière du dernier bloc."
+          ],
+          "correctIndex": 2,
+          "explanation": "OFB engendre un flot de clé de longueur arbitraire à partir de l'IV, et ce flot se combine directement au message. Aucun remplissage n'est donc nécessaire, contrairement à ECB ou CBC qui opèrent sur des blocs complets. Les bits excédentaires ne sont pas ignorés, ils sont simplement traités par le flot."
+        },
+        {
+          "prompt": "Quel avantage apportent les instructions AES-NI d'un processeur ?",
+          "options": [
+            "Elles génèrent automatiquement des clés aléatoires de 256 bits.",
+            "Elles rendent le mode ECB sûr en supprimant les répétitions.",
+            "Elles permettent de se passer de vecteur d'initialisation en CBC.",
+            "Elles accélèrent l'AES et facilitent des implémentations résistantes aux attaques par canaux auxiliaires."
+          ],
+          "correctIndex": 3,
+          "explanation": "AES-NI exécute les tours d'AES directement dans le processeur, ce qui réduit le temps de calcul et les fuites observables par mesure de temps ou de cache. Ces instructions ne génèrent pas de clé et ne modifient pas les propriétés des modes opératoires. ECB reste déterministe et CBC continue d'exiger un IV."
+        }
+      ]
+    }
+  ]
+}

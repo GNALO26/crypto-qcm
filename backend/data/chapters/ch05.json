@@ -1,0 +1,460 @@
+{
+  "number": "05",
+  "slug": "infrastructures-cles-publiques",
+  "title": "Infrastructures à clés publiques (PKI)",
+  "description": "Autorités de certification, certificats X.509, SSL/TLS, CRL et OCSP.",
+  "quizzes": [
+    {
+      "code": "05-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Que désigne une infrastructure à clés publiques (PKI) ?",
+          "options": [
+            "Un ensemble de technologies, de procédures et de logiciels qui gère le cycle de vie des certificats numériques",
+            "Un algorithme de chiffrement symétrique destiné à protéger les mots de passe",
+            "Une base de données qui conserve uniquement les clés privées des utilisateurs",
+            "Un protocole de messagerie électronique qui remplace SMTP"
+          ],
+          "correctIndex": 0,
+          "explanation": "Une PKI, ou infrastructure de gestion de clés, réunit les technologies, les procédures et les logiciels nécessaires pour gérer de façon sécurisée le cycle de vie des certificats, de leur création à leur destruction. Elle ne se réduit donc ni à un algorithme, ni à une simple base de données, ni à un protocole de messagerie."
+        },
+        {
+          "prompt": "Quelle garantie de sécurité empêche l'auteur d'un message de nier l'avoir émis ?",
+          "options": [
+            "La confidentialité",
+            "La non-répudiation",
+            "La disponibilité",
+            "L'anonymat"
+          ],
+          "correctIndex": 1,
+          "explanation": "La non-répudiation fournit une preuve irréfutable de l'origine et de l'authenticité d'un message, ce qui interdit à son auteur d'en contester la paternité. La confidentialité protège seulement la lecture du message par des tiers, et la disponibilité concerne l'accès au service."
+        },
+        {
+          "prompt": "Quel est le rôle principal de l'autorité de certification (CA) dans une PKI ?",
+          "options": [
+            "Vérifier l'identité du demandeur avant de transmettre sa demande",
+            "Publier les listes de certificats révoqués",
+            "Générer, valider et signer numériquement les certificats",
+            "Conserver les clés privées de toutes les entités finales"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'autorité de certification est l'entité de confiance centrale qui génère, valide et signe les certificats. Elle définit aussi la politique de certification et les déclarations de pratiques qui encadrent les obligations des autres acteurs. La vérification d'identité relève de l'autorité d'enregistrement et la publication des listes de révocation de l'autorité de dépôt."
+        },
+        {
+          "prompt": "Quelle mission est confiée à l'autorité d'enregistrement (AE) ?",
+          "options": [
+            "Signer les certificats racines installés dans les navigateurs",
+            "Héberger l'annuaire public de tous les certificats émis",
+            "Définir la politique de certification de l'infrastructure",
+            "Vérifier l'identité du demandeur avant de soumettre sa demande à l'autorité de certification"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'autorité d'enregistrement collecte les informations d'identification, effectue les vérifications et valide l'identité du demandeur avant de transmettre la demande à l'autorité de certification. Elle garantit ainsi que seules des entités légitimes obtiennent un certificat. La signature des certificats et la politique de certification appartiennent à l'autorité de certification."
+        },
+        {
+          "prompt": "Quelle fonction assure l'autorité de dépôt (repository) ?",
+          "options": [
+            "Stocker les certificats émis et publier les listes de révocation",
+            "Générer les paires de clés des entités finales",
+            "Contrôler les activités des prestataires de services de confiance",
+            "Délivrer les certificats qualifiés aux personnes morales"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'autorité de dépôt est le référentiel central où les utilisateurs recherchent et récupèrent les certificats publics, et où sont publiées les listes de révocation. Elle permet donc de vérifier la validité des certificats. Le contrôle des prestataires relève de l'organe de contrôle, pas du dépôt."
+        },
+        {
+          "prompt": "Qu'est-ce que l'autorité de séquestre (key escrow) dans une PKI ?",
+          "options": [
+            "Une autorité présente obligatoirement dans toute infrastructure",
+            "Une autorité optionnelle qui conserve des clés de chiffrement pour un déchiffrement ultérieur autorisé",
+            "Une autorité qui révoque les certificats compromis",
+            "Une autorité qui délivre les certificats racines aux navigateurs"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'autorité de séquestre est optionnelle et n'apparaît que lorsque la réglementation exige la rétention sécurisée des clés de chiffrement, par exemple pour permettre un déchiffrement légal ultérieur. Elle stocke ces clés de manière sécurisée et les met à disposition des autorités compétentes. La révocation reste du ressort du processus de gestion des certificats."
+        },
+        {
+          "prompt": "Sur quel principe repose le chiffrement asymétrique utilisé par les PKI ?",
+          "options": [
+            "Une clé unique sert indifféremment au chiffrement et au déchiffrement",
+            "Deux clés identiques sont partagées par les correspondants",
+            "Une paire de clés complémentaires : ce que l'une chiffre, l'autre le déchiffre",
+            "Une clé secrète est dérivée d'un mot de passe commun"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le chiffrement asymétrique, également appelé chiffrement à clés publiques, utilise une paire de clés complémentaires. Un message chiffré avec l'une des clés ne peut être déchiffré qu'avec l'autre, et réciproquement. La clé publique peut être diffusée largement tandis que la clé privée reste confidentielle."
+        },
+        {
+          "prompt": "Julien chiffre un message avec sa clé privée. Que peut en déduire un destinataire qui le déchiffre avec la clé publique de Julien ?",
+          "options": [
+            "Que le message est resté confidentiel vis-à-vis de tous",
+            "Que le message a été compressé avant l'envoi",
+            "Que la clé privée de Julien a été révoquée",
+            "Que le message provient bien de Julien et n'a pas été altéré"
+          ],
+          "correctIndex": 3,
+          "explanation": "Seul le détenteur de la clé privée de Julien peut produire un message déchiffrable avec sa clé publique, ce qui prouve l'origine. Toute modification du message empêcherait ce déchiffrement, ce qui garantit aussi l'intégrité. La confidentialité, elle, exigerait de chiffrer avec la clé publique du destinataire."
+        },
+        {
+          "prompt": "Pour qu'un message ne puisse être lu que par Julien, avec quelle clé faut-il le chiffrer ?",
+          "options": [
+            "Avec la clé privée de l'expéditeur",
+            "Avec une clé symétrique transmise en clair",
+            "Avec la clé publique de Julien",
+            "Avec la clé privée de Julien"
+          ],
+          "correctIndex": 2,
+          "explanation": "Julien est le seul à détenir sa clé privée, qui est la seule capable de déchiffrer ce que sa clé publique a chiffré. Chiffrer avec la clé privée de l'expéditeur ne protégerait pas la confidentialité, puisque la clé publique correspondante est diffusée. Une clé symétrique transmise en clair serait immédiatement compromise."
+        },
+        {
+          "prompt": "Qu'est-ce qu'un certificat numérique ?",
+          "options": [
+            "Une carte d'identité numérique signée par un tiers de confiance, qui atteste du lien entre une identité et une clé publique",
+            "Un document papier légalisé par un notaire",
+            "Une liste publiée périodiquement des certificats révoqués",
+            "Un algorithme de hachage qui protège les mots de passe"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le certificat électronique, aussi appelé certificat numérique ou certificat de clé publique, identifie et authentifie une personne physique ou morale et permet de chiffrer des échanges. Il est signé par un tiers de confiance qui atteste du lien entre l'identité réelle et l'entité numérique. La liste des certificats révoqués est la CRL, qui est un objet distinct."
+        },
+        {
+          "prompt": "Quel organisme a défini la norme X.509 ?",
+          "options": [
+            "L'Internet Engineering Task Force (IETF)",
+            "L'Union internationale des télécommunications (UIT)",
+            "Le World Wide Web Consortium (W3C)",
+            "L'Institute of Electrical and Electronics Engineers (IEEE)"
+          ],
+          "correctIndex": 1,
+          "explanation": "X.509 est une norme de l'Union internationale des télécommunications qui spécifie les formats des certificats à clé publique, des listes de révocation et des attributs de certificat. L'IETF en publie ensuite de nombreuses RFC, mais n'est pas à l'origine de la norme. Le W3C et l'IEEE interviennent sur d'autres standards du web et des réseaux."
+        },
+        {
+          "prompt": "Dans quel contexte la norme X.509 a-t-elle été créée en 1988 ?",
+          "options": [
+            "Dans le cadre de la norme X.400, pour la messagerie",
+            "Dans le cadre du protocole TCP/IP, pour le routage",
+            "Dans le cadre de la RFC 2246, pour TLS",
+            "Dans le cadre de la norme X.500, pour les annuaires"
+          ],
+          "correctIndex": 3,
+          "explanation": "X.509 a été créée en 1988 dans le cadre de la norme X.500, qui définit les services d'annuaire. Elle a ensuite été reprise par de nombreuses RFC de l'IETF. La RFC 2246 concerne TLS et non la création de X.509."
+        },
+        {
+          "prompt": "Quelle caractéristique distingue X.509 des réseaux de confiance comme la toile de confiance OpenPGP ?",
+          "options": [
+            "X.509 ne s'appuie sur aucune autorité de certification",
+            "X.509 impose à chaque utilisateur de signer les certificats de ses correspondants",
+            "X.509 repose sur un système hiérarchique d'autorités de certification",
+            "X.509 interdit la validation du chemin de certification"
+          ],
+          "correctIndex": 2,
+          "explanation": "X.509 organise la confiance de façon hiérarchique autour d'autorités de certification, jusqu'à une racine de confiance. Dans un réseau de confiance comme OpenPGP, n'importe qui peut signer le certificat d'autrui, sans hiérarchie obligatoire. La validation du chemin de certification est au contraire un mécanisme central de X.509."
+        },
+        {
+          "prompt": "Dans un certificat X.509, que désigne le champ sujet ?",
+          "options": [
+            "L'identité du titulaire du certificat",
+            "L'algorithme utilisé pour signer le certificat",
+            "La date de début de validité du certificat",
+            "Le numéro attribué par l'autorité de certification"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le champ sujet identifie l'entité à laquelle le certificat est délivré, par exemple une personne, un serveur ou une organisation. Les dates de validité figurent dans un champ distinct et le numéro attribué par l'autorité correspond au numéro de série. L'algorithme de signature est indiqué dans le champ dédié à la signature."
+        },
+        {
+          "prompt": "Que désigne le champ émetteur d'un certificat X.509 ?",
+          "options": [
+            "Le serveur web qui présente le certificat",
+            "L'autorité de certification qui a signé le certificat",
+            "Le navigateur qui contrôle le certificat",
+            "L'entité finale qui a demandé le certificat"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le champ émetteur nomme l'autorité de certification qui a créé et signé le certificat. C'est cette identité qui permet de construire la chaîne de confiance jusqu'à une racine reconnue. Le serveur qui présente le certificat est en revanche le sujet, et non l'émetteur."
+        },
+        {
+          "prompt": "Que contient le champ clé publique d'un certificat X.509 ?",
+          "options": [
+            "La clé privée du titulaire, protégée par un mot de passe",
+            "La clé publique de l'autorité de certification émettrice",
+            "Une clé symétrique de session générée pour le titulaire",
+            "La clé publique du titulaire et l'algorithme auquel elle se rattache"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le certificat associe une identité à une clé publique, et ce champ transporte cette clé publique avec l'indication de l'algorithme utilisé. La clé privée correspondante n'est jamais incluse dans le certificat, elle reste sous la responsabilité du titulaire. La clé de l'autorité émettrice sert à vérifier la signature, elle n'est pas le contenu de ce champ."
+        },
+        {
+          "prompt": "Que contient la période de validité inscrite dans un certificat ?",
+          "options": [
+            "Les dates de début et de fin entre lesquelles le certificat est valide",
+            "La date de création de la clé privée du titulaire",
+            "La date de la dernière révocation connue",
+            "La durée de vie de l'autorité de certification"
+          ],
+          "correctIndex": 0,
+          "explanation": "La période de validité encadre l'usage du certificat par une date de début et une date de fin. Un certificat présenté hors de cet intervalle doit être rejeté, même si sa signature est correcte. La révocation, elle, peut mettre fin à la validité réelle avant la date de fin prévue."
+        },
+        {
+          "prompt": "À quoi sert le numéro de série d'un certificat ?",
+          "options": [
+            "À chiffrer la clé publique du titulaire",
+            "À indiquer la durée de validité restante",
+            "À identifier le certificat de manière unique auprès de son autorité de certification",
+            "À stocker l'empreinte du mot de passe du titulaire"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le numéro de série est attribué par l'autorité de certification et identifie le certificat de façon unique parmi ceux qu'elle émet. Il est notamment utilisé dans les listes de révocation pour désigner précisément le certificat concerné. Il ne sert ni au chiffrement ni au stockage de secrets."
+        },
+        {
+          "prompt": "Que représente la signature apposée dans un certificat X.509 ?",
+          "options": [
+            "La signature du titulaire, qui prouve qu'il accepte le certificat",
+            "La signature de l'autorité de certification, calculée sur le contenu du certificat avec sa clé privée",
+            "Un condensat du mot de passe du titulaire",
+            "La signature du navigateur qui a validé le certificat"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'autorité de certification signe le contenu du certificat avec sa clé privée, et chacun peut vérifier cette signature avec la clé publique de l'autorité. C'est ce mécanisme qui rend le certificat infalsifiable et qui permet d'établir la chaîne de confiance. Le titulaire ne signe pas son propre certificat et le navigateur ne fait que le contrôler."
+        },
+        {
+          "prompt": "Dans une chaîne de confiance, quel élément sert d'ancre de confiance ?",
+          "options": [
+            "Le certificat du serveur web visité",
+            "Le certificat de l'entité finale la plus récente",
+            "La liste de révocation publiée par l'autorité de dépôt",
+            "Le certificat racine auto-signé d'une autorité de certification reconnue"
+          ],
+          "correctIndex": 3,
+          "explanation": "La chaîne de confiance remonte du certificat du serveur vers les certificats intermédiaires, puis vers un certificat racine auto-signé présent dans le magasin de confiance du client. Ce certificat racine constitue l'ancre de confiance, car sa validité est admise par configuration. Une CRL ne sert qu'à vérifier qu'un certificat n'a pas été révoqué."
+        }
+      ]
+    },
+    {
+      "code": "05-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Quel acteur a développé le protocole SSL ?",
+          "options": [
+            "Netscape",
+            "Microsoft",
+            "L'IETF",
+            "L'UIT"
+          ],
+          "correctIndex": 0,
+          "explanation": "SSL a été développé par Netscape et intégré dans les navigateurs web à partir de 1994. L'IETF a ensuite standardisé la version 3.1 sous le nom de TLS, avec la RFC 2246. Microsoft et l'UIT n'ont pas créé ce protocole."
+        },
+        {
+          "prompt": "Quelle version de SSL a été rebaptisée Transport Layer Security (TLS) et standardisée par l'IETF sous la RFC 2246 ?",
+          "options": [
+            "SSL 1.0",
+            "SSL 3.1",
+            "SSL 2.0",
+            "TLS 1.3"
+          ],
+          "correctIndex": 1,
+          "explanation": "La version 3.1 de SSL a été baptisée Transport Layer Security et standardisée par l'IETF sous la référence RFC 2246. TLS prolonge donc SSL tout en conservant la même logique de sécurisation des échanges. TLS 1.3 est une version bien ultérieure et SSL 2.0 ne correspond pas à cette standardisation."
+        },
+        {
+          "prompt": "Sur quelle couche de transport le protocole SSL/TLS fonctionne-t-il ?",
+          "options": [
+            "Au-dessus du protocole UDP",
+            "Directement au-dessus de la couche Ethernet",
+            "Au-dessus du protocole TCP",
+            "Au-dessus du protocole HTTP uniquement"
+          ],
+          "correctIndex": 2,
+          "explanation": "SSL/TLS fonctionne au-dessus de TCP, ce qui lui permet de sécuriser des applications variées comme le web, le courrier ou les transferts de fichiers. UDP ne fournit pas la connexion fiable attendue par ce protocole. HTTP est une application transportée au-dessus de SSL/TLS, et non la couche sur laquelle il repose."
+        },
+        {
+          "prompt": "Comment SSL/TLS assure-t-il la confidentialité des données échangées ?",
+          "options": [
+            "Par un simple contrôle d'intégrité sans chiffrement",
+            "Par la signature de chaque message avec la clé privée du client",
+            "Par la publication des messages dans un annuaire public",
+            "Par un chiffrement symétrique fondé sur une clé de session négociée"
+          ],
+          "correctIndex": 3,
+          "explanation": "La confidentialité est obtenue par chiffrement symétrique, plus rapide que le chiffrement asymétrique pour de gros volumes. La clé symétrique de session est négociée lors de la poignée de main. Le contrôle d'intégrité et la signature ne protègent pas, à eux seuls, la lecture des données par un tiers."
+        },
+        {
+          "prompt": "Par quel mécanisme SSL/TLS vérifie-t-il l'intégrité des données ?",
+          "options": [
+            "Par des codes d'authentification de message (MAC)",
+            "Par la compression des paquets",
+            "Par l'attribution d'une adresse IP fixe",
+            "Par la révocation des certificats expirés"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'intégrité repose sur des codes d'authentification de message, historiquement calculés avec MD5 sur 128 bits ou SHA1 sur 160 bits. Ces condensats permettent de détecter toute altération des données en transit. La compression et l'adressage IP n'ont aucune fonction d'authentification."
+        },
+        {
+          "prompt": "Quel est le rôle du sous-protocole Handshake dans SSL ?",
+          "options": [
+            "Transmettre les données applicatives chiffrées",
+            "Négocier les paramètres de la communication et échanger les clés avant l'échange des données",
+            "Signaler les erreurs survenues pendant la session",
+            "Indiquer la mise en place des algorithmes négociés"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le Handshake est le processus automatisé de négociation qui établit les paramètres de la communication entre les deux entités avant qu'elle ne commence. Il réalise l'authentification mutuelle, la négociation des algorithmes de chiffrement et de hachage, puis l'échange des clés symétriques. Le signalement des erreurs relève du sous-protocole Alert et l'annonce des algorithmes du Change Cipher Spec."
+        },
+        {
+          "prompt": "Parmi ces éléments, lequel n'est pas un sous-protocole de SSL ?",
+          "options": [
+            "Handshake",
+            "Change Cipher Spec",
+            "OCSP",
+            "Alert"
+          ],
+          "correctIndex": 2,
+          "explanation": "SSL se déroule selon quatre sous-protocoles : Handshake, Change Cipher Spec, Record et Alert. OCSP est un protocole distinct, utilisé pour vérifier en ligne le statut de révocation d'un certificat. Il ne participe pas au fonctionnement interne de la session SSL."
+        },
+        {
+          "prompt": "Lors de la première phase de SSL, comment le client vérifie-t-il le certificat du serveur ?",
+          "options": [
+            "En déchiffrant le certificat avec la clé privée du serveur",
+            "En demandant au serveur de renvoyer son mot de passe",
+            "En comparant le certificat à la liste des certificats révoqués du serveur",
+            "Avec la clé publique de l'autorité de certification contenue dans son navigateur"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le client contrôle la signature du certificat du serveur grâce à la clé publique de l'autorité de certification installée dans son navigateur. Il peut ainsi s'assurer que le certificat a bien été émis par une autorité reconnue. La clé privée du serveur ne doit jamais être transmise et ne sert pas à cette vérification."
+        },
+        {
+          "prompt": "Une fois le pré-master secret généré par le client, comment est-il transmis au serveur ?",
+          "options": [
+            "Chiffré avec la clé publique du serveur",
+            "Envoyé en clair pour accélérer la négociation",
+            "Chiffré avec la clé privée du client",
+            "Publié dans le certificat du serveur"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le client génère un pré-master secret de 48 octets, puis le chiffre avec la clé publique du serveur. Seul le serveur, détenteur de la clé privée correspondante, peut le déchiffrer et dériver la même clé de session. Un envoi en clair exposerait immédiatement le secret à un observateur du réseau."
+        },
+        {
+          "prompt": "Que se passe-t-il lors de la seconde phase de SSL, consacrée à l'authentification du client ?",
+          "options": [
+            "Le client renvoie le certificat du serveur à l'autorité de certification",
+            "Le serveur demande le certificat du client, qui signe ensuite un message avec sa clé privée",
+            "Le client supprime son certificat pour préserver son anonymat",
+            "Le serveur révoque automatiquement le certificat du client"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le serveur peut exiger que le client s'authentifie en présentant son certificat. Le client répond en envoyant ce certificat, puis en signant un message qui contient des informations sur la session et sur les échanges précédents. Cette signature, vérifiable avec la clé publique du client, prouve qu'il détient bien la clé privée associée."
+        },
+        {
+          "prompt": "Quand parle-t-on de révocation d'un certificat ?",
+          "options": [
+            "Lorsque le certificat est renouvelé avant sa date de fin",
+            "Lorsque le certificat est simplement arrivé à expiration",
+            "Lorsque la fin de validité réelle intervient avant la fin de validité prévue",
+            "Lorsque le certificat est copié dans un annuaire public"
+          ],
+          "correctIndex": 2,
+          "explanation": "La révocation intervient lorsque la fin de validité réelle précède la date de fin prévue dans le certificat. Elle est décidée pour un motif précis et doit être publiée afin que les tiers cessent de faire confiance au certificat. L'expiration normale, à la date prévue, n'est pas une révocation."
+        },
+        {
+          "prompt": "Parmi ces situations, laquelle justifie une révocation de certificat ?",
+          "options": [
+            "Le titulaire change de navigateur web",
+            "Le certificat a été consulté par un tiers",
+            "Le site web augmente son trafic",
+            "La clé privée du titulaire est perdue ou compromise"
+          ],
+          "correctIndex": 3,
+          "explanation": "La perte ou la compromission de la clé privée figure parmi les motifs classiques de révocation, car un tiers pourrait désormais se faire passer pour le titulaire. La modification d'un attribut certifié, l'évolution de l'état de l'art cryptographique ou la perte de confiance envers un acteur de la PKI justifient également une révocation. Un changement de navigateur ou une hausse de trafic sont sans effet sur la validité du certificat."
+        },
+        {
+          "prompt": "Qu'est-ce qu'une liste de révocation de certificats (CRL) ?",
+          "options": [
+            "Une liste publiée par l'autorité de dépôt, qui répertorie les certificats révoqués",
+            "Une liste des certificats racines acceptés par un navigateur",
+            "Un annuaire des clés privées des entités finales",
+            "Un journal des connexions SSL établies par un serveur"
+          ],
+          "correctIndex": 0,
+          "explanation": "La CRL, ou Certificate Revocation List, répertorie les certificats révoqués et est publiée par l'autorité de dépôt. Les utilisateurs la consultent pour vérifier qu'un certificat n'a pas été invalidé avant sa date d'expiration. Elle ne contient ni clés privées ni journaux de connexion."
+        },
+        {
+          "prompt": "Quel est le rôle du protocole OCSP ?",
+          "options": [
+            "Chiffrer les échanges entre un client et un serveur web",
+            "Vérifier en ligne le statut de révocation d'un certificat X.509",
+            "Générer les paires de clés des autorités de certification",
+            "Signer les certificats racines des navigateurs"
+          ],
+          "correctIndex": 1,
+          "explanation": "OCSP, pour Online Certificate Status Protocol, permet d'interroger en ligne un serveur pour connaître le statut d'un certificat X.509. Il évite de télécharger systématiquement une CRL complète, ce qui réduit le délai de vérification. Le chiffrement des échanges et la génération des clés relèvent d'autres mécanismes."
+        },
+        {
+          "prompt": "Dans quel modèle de confiance une autorité de certification transmet-elle son pouvoir de certification à d'autres entités ?",
+          "options": [
+            "Le modèle monopoliste",
+            "Le modèle anarchique",
+            "Le modèle de délégation de pouvoir de certification",
+            "Le modèle oligarchique"
+          ],
+          "correctIndex": 2,
+          "explanation": "Dans le modèle de délégation, une autorité de certification délègue son pouvoir à d'autres entités, qui deviennent autorités de certification à leur tour. Elle leur fournit un certificat attestant de leur capacité à certifier. Le modèle monopoliste repose sur une seule autorité, tandis que le modèle anarchique laisse chaque utilisateur définir sa propre liste de confiance."
+        },
+        {
+          "prompt": "Que caractérise le modèle monopoliste de gestion des certificats ?",
+          "options": [
+            "Chaque utilisateur choisit librement les autorités auxquelles il fait confiance",
+            "Les navigateurs embarquent plusieurs autorités de confiance concurrentes",
+            "Aucune autorité de certification n'intervient dans la validation",
+            "Une seule autorité de certification est utilisée pour tout le monde"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le modèle monopoliste repose sur une autorité de certification unique pour l'ensemble des utilisateurs. Une variante associe à cette autorité plusieurs autorités d'enregistrement chargées de vérifier les identités. Le choix individuel des autorités correspond au modèle anarchique, et la pluralité d'autorités au modèle oligarchique."
+        },
+        {
+          "prompt": "Quel modèle correspond à un navigateur livré avec une liste de plusieurs autorités de certification auxquelles il accorde sa confiance ?",
+          "options": [
+            "Le modèle oligarchique",
+            "Le modèle monopoliste",
+            "Le modèle anarchique",
+            "Le modèle de séquestre des clés"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dans le modèle oligarchique, les produits comme les navigateurs web sont déployés avec plusieurs entités de confiance qui sont des autorités de certification. Le navigateur accepte alors tout certificat signé par l'une des autorités de sa liste. Le modèle monopoliste n'en retient qu'une seule et le modèle anarchique laisse l'utilisateur composer sa liste."
+        },
+        {
+          "prompt": "Quelle est la caractéristique du modèle anarchique de confiance ?",
+          "options": [
+            "Une autorité unique contrôle l'ensemble des certificats",
+            "Chaque utilisateur établit lui-même la liste des entités auxquelles il fait confiance",
+            "Les navigateurs imposent une liste figée d'autorités",
+            "La confiance est garantie par la seule durée de validité des certificats"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dans le modèle anarchique, aucune liste centrale ne s'impose : chaque utilisateur définit les entités dignes de confiance. Ce fonctionnement se rapproche de la toile de confiance utilisée par OpenPGP. Le modèle oligarchique, à l'inverse, s'appuie sur une liste d'autorités fournie avec le navigateur."
+        },
+        {
+          "prompt": "Un certificat arrive bientôt à la fin de sa période de validité. Quelle opération du cycle de vie permet de continuer à l'utiliser ?",
+          "options": [
+            "La révocation immédiate du certificat",
+            "La suppression du certificat de l'annuaire",
+            "Le renouvellement du certificat avant son expiration",
+            "La publication du certificat dans une CRL"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le cycle de vie d'un certificat comprend son émission, sa distribution, son usage, son renouvellement éventuel, sa révocation et sa destruction. Pour prolonger l'usage au-delà de la date de fin, il faut demander un renouvellement avant l'expiration. Une révocation ou une publication en CRL invaliderait le certificat au lieu de le prolonger."
+        },
+        {
+          "prompt": "Quelle entité est chargée de la cryptologie au Bénin ?",
+          "options": [
+            "L'Autorité de régulation des communications électroniques et de la poste",
+            "L'Organe de contrôle des prestataires de services de confiance",
+            "La Commission nationale de l'informatique et des libertés",
+            "La Commission Cryptologie, au sein de l'ANSSI-BENIN"
+          ],
+          "correctIndex": 3,
+          "explanation": "La Commission Cryptologie est la commission au sein de l'ANSSI-BENIN en charge de la cryptologie au Bénin. L'Autorité de régulation des communications électroniques et de la poste intervient sur la régulation du secteur, et l'organe de contrôle sur la supervision des prestataires de services de confiance. Ces institutions participent à l'encadrement national de la confiance numérique, sans se confondre avec la Commission Cryptologie."
+        }
+      ]
+    }
+  ]
+}

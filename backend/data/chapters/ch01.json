@@ -1,0 +1,460 @@
+{
+  "number": "01",
+  "slug": "introduction-cryptographie",
+  "title": "Introduction à la cryptographie",
+  "description": "Historique, vocabulaire, objectifs de sécurité et classification des systèmes cryptographiques.",
+  "quizzes": [
+    {
+      "code": "01-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Que signifie étymologiquement le terme cryptologie ?",
+          "options": [
+            "La science du secret, de kryptos (caché) et logos (science)",
+            "L'art de coder, de kryptos (clé) et logos (message)",
+            "La science des nombres, de kryptos (nombre) et logos (calcul)",
+            "La théorie des communications, de kryptos (réseau) et logos (étude)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le terme cryptologie vient de kryptos, qui signifie caché, et de logos, qui signifie science: il désigne donc la science du secret. Les autres propositions attribuent aux racines grecques des sens qui ne correspondent pas à cette étymologie."
+        },
+        {
+          "prompt": "Quel est le plus ancien document chiffré connu ?",
+          "options": [
+            "Un papyrus égyptien du IIIe siècle avant Jésus-Christ",
+            "Un manuscrit romain gravé sur bronze au Ier siècle",
+            "Une tablette d'argile retrouvée en Irak et datant du XVIe siècle avant Jésus-Christ",
+            "Une stèle grecque découverte en Crète au Ve siècle avant Jésus-Christ"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le premier document chiffré connu est une tablette d'argile retrouvée en Irak, datée du XVIe siècle avant Jésus-Christ. Les autres supports proposés ne correspondent ni au lieu ni à l'époque de cette découverte."
+        },
+        {
+          "prompt": "Quelle technique Nabuchodonosor, roi de Babylone, utilisait-il pour transmettre des messages à ses généraux ?",
+          "options": [
+            "Un chiffrement par transposition de colonnes",
+            "La stéganographie, en écrivant sur le crâne rasé de ses esclaves",
+            "Un code de substitution polyalphabétique",
+            "Un chiffrement par décalage alphabétique de trois rangs"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nabuchodonosor faisait écrire le message sur le crâne rasé de ses esclaves, attendait la repousse des cheveux, puis les envoyait à ses généraux. Il s'agit de stéganographie, qui dissimule l'existence même du message, et non d'un chiffrement de son contenu."
+        },
+        {
+          "prompt": "À quelle période apparaissent les premiers véritables systèmes de cryptographie, essentiellement fondés sur la substitution ?",
+          "options": [
+            "Au XVIe siècle avant Jésus-Christ",
+            "Au VIe siècle avant Jésus-Christ",
+            "Au Moyen Âge, vers le XIIIe siècle",
+            "Environ 200 ans avant Jésus-Christ"
+          ],
+          "correctIndex": 3,
+          "explanation": "Les premiers véritables systèmes de cryptographie apparaissent environ 200 ans avant Jésus-Christ et reposent essentiellement sur la substitution. Les dates plus anciennes renvoient à la tablette d'argile et à la méthode de Nabuchodonosor, qui relèvent d'autres procédés."
+        },
+        {
+          "prompt": "Sur quel principe repose le chiffre de César ?",
+          "options": [
+            "Un décalage fixe des lettres de l'alphabet, généralement de trois rangs",
+            "Un remplacement de chaque lettre par un nombre tiré au hasard",
+            "Une inversion complète de l'ordre des lettres du message",
+            "Un découpage du message en blocs de taille variable"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le chiffre de César est une substitution monoalphabétique qui décale chaque lettre d'un nombre fixe de rangs, traditionnellement trois. Il ne repose ni sur un tirage aléatoire, ni sur une inversion de l'ordre des lettres, ni sur un découpage en blocs."
+        },
+        {
+          "prompt": "Quelle définition correspond à la cryptographie ?",
+          "options": [
+            "La science qui analyse les messages chiffrés pour les casser",
+            "La science du codage des messages à l'aide de codes secrets appelés clés",
+            "L'ensemble des techniques de compression des données",
+            "La discipline qui étudie la disponibilité des systèmes informatiques"
+          ],
+          "correctIndex": 1,
+          "explanation": "La cryptographie est la science du codage des messages à l'aide de codes secrets appelés clés, et elle s'appuie sur les mathématiques et l'informatique. Analyser un message chiffré pour le casser relève de la cryptanalyse, tandis que la compression et la disponibilité appartiennent à d'autres domaines."
+        },
+        {
+          "prompt": "Selon la définition de l'ISO, en quoi consiste la confidentialité ?",
+          "options": [
+            "Garantir que les données restent disponibles pour les utilisateurs autorisés",
+            "Vérifier l'identité d'une personne avant de lui donner accès à un système",
+            "S'assurer que l'information n'est accessible qu'à ceux dont l'accès est autorisé",
+            "Conserver les données dans un format exploitable après leur transmission"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'ISO définit la confidentialité comme le fait de s'assurer que l'information n'est accessible qu'aux personnes dont l'accès est autorisé. La disponibilité concerne l'accès effectif aux données, l'authentification porte sur l'identité et l'intégrité sur la conservation du contenu et du format."
+        },
+        {
+          "prompt": "Que désigne précisément l'authentification en sécurité informatique ?",
+          "options": [
+            "Le chiffrement d'un message avant son envoi sur le réseau",
+            "La sauvegarde régulière des données d'une entreprise",
+            "La mesure de la vitesse de transmission d'un message",
+            "La procédure par laquelle un système vérifie l'identité d'une entité pour lui autoriser l'accès à des ressources"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'authentification est la procédure par laquelle un système vérifie l'identité d'une personne, d'un ordinateur ou d'un système d'information avant de lui autoriser l'accès à des ressources. Elle valide donc l'identité de l'entité et ne se confond ni avec le chiffrement ni avec la sauvegarde."
+        },
+        {
+          "prompt": "Quels sont les quatre éléments que comporte l'intégrité des données ?",
+          "options": [
+            "L'intégralité, la précision, l'exactitude et la validité",
+            "La confidentialité, l'authenticité, la disponibilité et la traçabilité",
+            "La rapidité, la capacité, la redondance et la sauvegarde",
+            "La lecture, l'écriture, la modification et la suppression"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'intégrité des données comporte quatre éléments: l'intégralité, la précision, l'exactitude et la validité. Les autres listes mélangent des objectifs de sécurité distincts ou des opérations techniques qui ne définissent pas l'intégrité."
+        },
+        {
+          "prompt": "Que garantit l'objectif de disponibilité en sécurité de l'information ?",
+          "options": [
+            "Que le contenu d'un message reste illisible pour un tiers",
+            "Que l'auteur d'un message ne puisse pas nier l'avoir envoyé",
+            "Que les données et les services restent accessibles aux utilisateurs autorisés lorsqu'ils en ont besoin",
+            "Que chaque donnée soit chiffrée avec une clé différente"
+          ],
+          "correctIndex": 2,
+          "explanation": "La disponibilité garantit que les données et les services restent accessibles aux utilisateurs autorisés au moment où ils en ont besoin. La confidentialité protège la lisibilité, la non-répudiation concerne le déni d'envoi et la diversité des clés relève des choix de chiffrement."
+        },
+        {
+          "prompt": "De quelles deux disciplines la cryptologie se compose-t-elle ?",
+          "options": [
+            "La stéganographie et la compression",
+            "La cryptographie et la cryptanalyse",
+            "Le chiffrement et le décryptage",
+            "La cryptographie et la cryptographie quantique"
+          ],
+          "correctIndex": 1,
+          "explanation": "La cryptologie réunit la cryptographie, qui regroupe les méthodes de protection de l'information, et la cryptanalyse, qui regroupe les méthodes d'analyse des messages chiffrés. Le chiffrement et le décryptage sont des opérations, et non les deux branches de la cryptologie."
+        },
+        {
+          "prompt": "Quel est l'objet de la cryptanalyse ?",
+          "options": [
+            "Concevoir des algorithmes de chiffrement plus rapides",
+            "Gérer la distribution des clés entre utilisateurs",
+            "Normaliser les formats de messages échangés",
+            "Analyser des messages chiffrés pour retrouver le message clair sans connaître la clé de déchiffrement"
+          ],
+          "correctIndex": 3,
+          "explanation": "La cryptanalyse analyse les messages chiffrés afin de retrouver le message clair sans connaître la clé de déchiffrement. Elle s'oppose à la cryptographie, qui conçoit les mécanismes de protection, et ne se charge ni de la distribution des clés ni de la normalisation des formats."
+        },
+        {
+          "prompt": "Quels sont les trois objectifs essentiels que vise la cryptographie ?",
+          "options": [
+            "La confidentialité, l'authenticité et l'intégrité",
+            "La rapidité, l'économie et la simplicité",
+            "La disponibilité, la traçabilité et la sauvegarde",
+            "La compression, le stockage et l'archivage"
+          ],
+          "correctIndex": 0,
+          "explanation": "La cryptographie vise essentiellement la confidentialité, l'authenticité et l'intégrité. La disponibilité est un objectif de sécurité plus large, tandis que la rapidité, la compression ou l'archivage relèvent d'autres préoccupations techniques."
+        },
+        {
+          "prompt": "Quelles sont les branches de la cryptographie ?",
+          "options": [
+            "La transposition et la substitution",
+            "La cryptanalyse différentielle et la cryptanalyse linéaire",
+            "Les codes et répertoires, le chiffrement et la stéganographie",
+            "Le chiffrement symétrique et le chiffrement asymétrique"
+          ],
+          "correctIndex": 2,
+          "explanation": "La cryptographie se subdivise en codes et répertoires, chiffrement et stéganographie. La transposition et la substitution sont les branches du chiffrement, alors que les cryptanalyses différentielle et linéaire appartiennent à la cryptanalyse."
+        },
+        {
+          "prompt": "Quelles sont les deux branches du chiffrement ?",
+          "options": [
+            "La substitution et la stéganographie",
+            "La transposition et la substitution",
+            "Les codes et répertoires et la transposition",
+            "Le chiffrement symétrique et le chiffrement asymétrique"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le chiffrement se divise en transposition, qui déplace les symboles du message, et substitution, qui les remplace par d'autres. La stéganographie est une autre branche de la cryptographie, et l'opposition entre symétrique et asymétrique porte sur le type de clé utilisé."
+        },
+        {
+          "prompt": "Comment classe-t-on les techniques de substitution ?",
+          "options": [
+            "En substitution courte et substitution longue",
+            "En substitution militaire et substitution civile",
+            "En substitution logicielle et substitution matérielle",
+            "En substitution monoalphabétique et substitution polyalphabétique"
+          ],
+          "correctIndex": 3,
+          "explanation": "Les substitutions se répartissent en monoalphabétiques, où un symbole est toujours remplacé par le même autre, et polyalphabétiques, où le remplacement varie au cours du message. Les autres distinctions proposées ne figurent pas dans la classification des chiffrements par substitution."
+        },
+        {
+          "prompt": "Qu'est-ce que la cryptographie symétrique ?",
+          "options": [
+            "Une forme de chiffrement qui utilise la même clé secrète pour chiffrer et déchiffrer",
+            "Un chiffrement qui utilise une clé publique pour chiffrer et une clé privée pour déchiffrer",
+            "Une technique qui dissimule l'existence du message dans un support anodin",
+            "Une méthode qui supprime toute clé et repose uniquement sur l'algorithme"
+          ],
+          "correctIndex": 0,
+          "explanation": "La cryptographie symétrique, dite à clé secrète, est la plus ancienne forme de chiffrement: une même clé sert à chiffrer et à déchiffrer. La clé publique et la clé privée caractérisent l'asymétrie, la dissimulation du message relève de la stéganographie et un système cryptographique sérieux ne supprime pas la clé."
+        },
+        {
+          "prompt": "Quel est le problème majeur de la cryptographie symétrique ?",
+          "options": [
+            "La lenteur excessive de ses algorithmes",
+            "L'impossibilité de traiter des messages longs",
+            "L'échange de la clé secrète entre les correspondants",
+            "L'absence d'algorithmes normalisés"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le problème majeur de la cryptographie symétrique est lié à l'échange de la clé secrète, car les deux parties doivent partager la même clé sans la divulguer. Sa vitesse est au contraire un avantage, elle traite des messages de toute taille et elle dispose d'algorithmes reconnus comme DES et AES."
+        },
+        {
+          "prompt": "Dans la cryptographie asymétrique, quelle clé le destinataire doit-il conserver secrètement ?",
+          "options": [
+            "La clé publique, car elle permet de chiffrer",
+            "La clé privée, qui lui permet de déchiffrer",
+            "Les deux clés, car elles sont identiques",
+            "Aucune clé, car l'algorithme suffit au déchiffrement"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dans un système asymétrique, la clé publique peut être diffusée largement, tandis que la clé privée, ou clé secrète, doit être retenue par son propriétaire, ici le destinataire. Les deux clés sont fortement liées mais distinctes, ce qui justifie le terme asymétrie."
+        },
+        {
+          "prompt": "Dans un système symétrique où n utilisateurs échangent des messages entre eux, combien de clés secrètes faut-il ?",
+          "options": [
+            "Une seule clé partagée par tous",
+            "2 fois n clés",
+            "n au carré clés",
+            "n clés secrètes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dans un système symétrique, chaque utilisateur dispose d'une clé secrète, soit n clés pour n utilisateurs. Le nombre 2 fois n correspond au système asymétrique, où chaque utilisateur possède une paire de clés, et une clé unique ne conviendrait pas à des échanges deux à deux."
+        }
+      ]
+    },
+    {
+      "code": "01-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Quelle machine à rotors, utilisée par l'armée allemande pendant la Seconde Guerre mondiale, est devenue le symbole de la cryptographie militaire et a été attaquée notamment à Bletchley Park ?",
+          "options": [
+            "Colossus",
+            "La Bombe",
+            "Enigma",
+            "Le téléscripteur Lorenz"
+          ],
+          "correctIndex": 2,
+          "explanation": "Enigma est la machine à rotors de l'armée allemande dont le déchiffrement a mobilisé Alan Turing et les équipes de Bletchley Park, au point de devenir un symbole de la cryptographie militaire. Colossus et la Bombe sont des machines de cryptanalyse alliées, tandis que Lorenz désigne une autre famille de machines de chiffrement allemandes."
+        },
+        {
+          "prompt": "Qui a créé le logiciel gratuit PGP, Pretty Good Privacy, en 1991 ?",
+          "options": [
+            "Zimmerman Philip",
+            "Bruce Schneier",
+            "Taher El Gamal",
+            "Whitfield Diffie"
+          ],
+          "correctIndex": 0,
+          "explanation": "PGP, Pretty Good Privacy, a été créé en 1991 par Zimmerman Philip et diffusé comme logiciel gratuit. Taher El Gamal a donné son nom à un algorithme asymétrique, Diffie à un protocole d'échange de clés et Schneier est connu pour ses travaux de vulgarisation en sécurité."
+        },
+        {
+          "prompt": "Que signifie l'affirmation de Jacques Stern selon laquelle l'homme moderne porte sur lui, sans forcément le savoir, plusieurs processus cryptographiques ?",
+          "options": [
+            "Les objets connectés remplacent progressivement les clés traditionnelles",
+            "Des objets courants comme la carte bancaire ou le passeport biométrique intègrent des mécanismes cryptographiques à l'insu de leur porteur",
+            "La cryptographie est devenue réservée aux spécialistes",
+            "Les processus cryptographiques sont uniquement présents dans les ordinateurs personnels"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cette formule souligne que des objets courants portés au quotidien, comme la carte bancaire, le téléphone mobile, le passeport biométrique ou le badge d'accès, embarquent des mécanismes cryptographiques sans que leur utilisateur en ait conscience. Elle ne signifie ni que la cryptographie serait réservée aux spécialistes, ni qu'elle se limiterait aux ordinateurs personnels."
+        },
+        {
+          "prompt": "Que stipule le principe de Kerckhoffs ?",
+          "options": [
+            "La sécurité d'un système repose sur le secret de l'algorithme de chiffrement",
+            "Un système est sûr dès lors que sa clé dépasse une certaine longueur",
+            "Il faut changer d'algorithme à chaque message envoyé",
+            "La sécurité d'un système doit reposer sur le secret des clés et non sur celui des fonctions de chiffrement et de déchiffrement"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le principe de Kerckhoffs, énoncé à la fin du XIXe siècle, exige que la sécurité repose sur la non-divulgation des clés et non sur celle des fonctions de chiffrement et de déchiffrement. Un système dont la robustesse dépend du secret de l'algorithme est donc fragile, car la méthode peut être découverte ou divulguée."
+        },
+        {
+          "prompt": "Que désigne le chiffrement ?",
+          "options": [
+            "La lecture d'un message chiffré sans disposer de la clé",
+            "L'analyse statistique de la fréquence des lettres d'un texte",
+            "La transformation d'un message clair en un message incompréhensible à l'aide d'une clé",
+            "La destruction d'un message après sa transmission"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le chiffrement transforme un message clair en un message incompréhensible au moyen d'une clé. La lecture sans clé relève du décryptage et de la cryptanalyse, l'analyse des fréquences est une technique de cryptanalyse et la destruction d'un message n'a aucun rapport avec le chiffrement."
+        },
+        {
+          "prompt": "En quoi consiste le déchiffrement ?",
+          "options": [
+            "Retrouver le message clair à partir du message incompréhensible à l'aide de la clé",
+            "Casser un message chiffré sans posséder la clé",
+            "Générer une nouvelle clé pour chaque message",
+            "Remplacer la clé publique par une clé privée"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le déchiffrement consiste à retrouver le message clair à partir du message chiffré en utilisant la clé de déchiffrement. Retrouver le message sans la clé correspond au décryptage, qui relève de la cryptanalyse et non du déchiffrement légitime."
+        },
+        {
+          "prompt": "Quelle différence sépare le décryptage du déchiffrement ?",
+          "options": [
+            "Le décryptage utilise la clé, le déchiffrement ne l'utilise pas",
+            "Le décryptage retrouve le message clair sans posséder la clé de déchiffrement, tandis que le déchiffrement s'appuie sur cette clé",
+            "Le décryptage ne concerne que les messages courts",
+            "Le décryptage est réservé aux systèmes asymétriques"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le décryptage consiste à retrouver le message clair sans être en possession de la clé de déchiffrement, ce qui le place dans le domaine de la cryptanalyse. Le déchiffrement est l'opération légitime du destinataire qui détient la clé, et les deux termes sont souvent confondus à tort dans la pratique."
+        },
+        {
+          "prompt": "Que désigne un cryptogramme ?",
+          "options": [
+            "La clé utilisée pour chiffrer un message",
+            "L'algorithme de déchiffrement",
+            "Le texte clair avant toute transformation",
+            "Le message chiffré"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le cryptogramme désigne le message chiffré, c'est-à-dire le résultat de la transformation appliquée au message clair. La clé et l'algorithme sont les moyens du chiffrement, tandis que le texte clair est le message d'origine."
+        },
+        {
+          "prompt": "Que signifie aujourd'hui le terme chiffre en cryptographie ?",
+          "options": [
+            "Le message clair d'origine",
+            "La clé privée du destinataire",
+            "L'algorithme utilisé pour le chiffrement",
+            "Le nombre de caractères du cryptogramme"
+          ],
+          "correctIndex": 2,
+          "explanation": "Autrefois, le mot chiffre désignait le code secret lui-même; de nos jours, il renvoie à l'algorithme utilisé pour chiffrer. Le message clair, la clé privée et la longueur du cryptogramme sont des notions distinctes du chiffre ainsi défini."
+        },
+        {
+          "prompt": "Quels sont les cinq éléments qui caractérisent un cryptosystème ?",
+          "options": [
+            "L'espace des messages clairs, l'espace des messages chiffrés, l'espace des clés, les transformations de chiffrement et de déchiffrement",
+            "Le message clair, le message chiffré, la clé, l'algorithme et le mot de passe",
+            "L'émetteur, le destinataire, le canal, le protocole et la signature",
+            "Le serveur, le client, le réseau, la base de données et le certificat"
+          ],
+          "correctIndex": 0,
+          "explanation": "Un cryptosystème est le quintuplet formé de l'espace des messages clairs, de l'espace des messages chiffrés, de l'espace des clés, des transformations de chiffrement et des transformations de déchiffrement. Le mot de passe, le canal ou le serveur appartiennent à l'environnement d'utilisation et non à la définition formelle du cryptosystème."
+        },
+        {
+          "prompt": "Que signifie la relation dk(ek(m)) = m pour tout message clair m ?",
+          "options": [
+            "Le chiffrement et le déchiffrement utilisent toujours la même clé",
+            "Le déchiffrement appliqué au chiffrement du message restitue le message d'origine",
+            "Le message chiffré est plus court que le message clair",
+            "Le déchiffrement peut s'effectuer sans aucune clé"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cette relation exprime que la transformation de déchiffrement, appliquée au résultat de la transformation de chiffrement, redonne exactement le message initial. Elle ne présuppose pas que les deux clés soient identiques, car l'égalité vaut aussi en cryptographie asymétrique, et elle ne dispense pas de détenir la clé de déchiffrement."
+        },
+        {
+          "prompt": "Lequel de ces algorithmes est un algorithme de chiffrement symétrique ?",
+          "options": [
+            "RSA",
+            "El Gamal",
+            "Courbes elliptiques",
+            "AES"
+          ],
+          "correctIndex": 3,
+          "explanation": "AES, Advanced Encryption Standard, est un algorithme symétrique, au même titre que DES, Blowfish ou IDEA. RSA, El Gamal et les courbes elliptiques appartiennent à la famille des algorithmes asymétriques, qui reposent sur une paire de clés."
+        },
+        {
+          "prompt": "Lequel de ces algorithmes est un algorithme de chiffrement asymétrique ?",
+          "options": [
+            "AES",
+            "DES",
+            "RSA",
+            "IDEA"
+          ],
+          "correctIndex": 2,
+          "explanation": "RSA, du nom de Rivest, Shamir et Adleman, est l'exemple classique d'algorithme asymétrique, avec El Gamal et les courbes elliptiques. AES, DES et IDEA sont en revanche des algorithmes symétriques à clé secrète."
+        },
+        {
+          "prompt": "Que signifient les lettres de l'acronyme RSA ?",
+          "options": [
+            "Rivest, Shamir et Adleman",
+            "Rivest, Shamir et Diffie",
+            "Rabin, Shamir et El Gamal",
+            "Rivest, Schneier et Adleman"
+          ],
+          "correctIndex": 0,
+          "explanation": "RSA est formé des initiales de Rivest, Shamir et Adleman, inventeurs de cet algorithme asymétrique. Diffie est associé à l'échange de clés, El Gamal à un autre algorithme asymétrique et Schneier à la vulgarisation de la sécurité, mais aucun ne complète le sigle RSA."
+        },
+        {
+          "prompt": "Quel inconvénient présente la cryptographie asymétrique par rapport à la cryptographie symétrique ?",
+          "options": [
+            "Elle impose de divulguer la clé privée du destinataire",
+            "Sa vitesse de chiffrement est plus faible que celle de la cryptographie symétrique",
+            "Elle oblige tous les utilisateurs à partager une clé unique",
+            "Elle ne permet pas de protéger des communications entre plusieurs acteurs"
+          ],
+          "correctIndex": 1,
+          "explanation": "La cryptographie asymétrique chiffre plus lentement que la cryptographie symétrique, dont les algorithmes sont généralement plus rapides. Elle ne repose pas sur une clé unique partagée, ne demande jamais de divulguer la clé privée et peut protéger des échanges entre de nombreux acteurs."
+        },
+        {
+          "prompt": "Dans un système asymétrique où n utilisateurs échangent des messages entre eux, combien de clés faut-il ?",
+          "options": [
+            "n clés",
+            "n au carré clés",
+            "Une seule clé publique commune",
+            "2 fois n clés"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chaque utilisateur possède une paire formée d'une clé publique et d'une clé privée, soit 2 fois n clés pour n utilisateurs. Le nombre n correspond au système symétrique, et une clé publique unique ne suffirait pas à donner à chaque utilisateur une identité cryptographique propre."
+        },
+        {
+          "prompt": "Laquelle de ces techniques relève de la cryptanalyse ?",
+          "options": [
+            "La substitution monoalphabétique",
+            "La transposition par colonnes",
+            "La force brute",
+            "La stéganographie"
+          ],
+          "correctIndex": 2,
+          "explanation": "La force brute consiste à essayer systématiquement les clés possibles pour retrouver le message clair, ce qui en fait une technique de cryptanalyse. La substitution et la transposition sont des procédés de chiffrement, et la stéganographie vise à dissimuler l'existence du message."
+        },
+        {
+          "prompt": "Pourquoi dit-on que la cryptologie a emprunté un vocabulaire guerrier ?",
+          "options": [
+            "Parce que ses écrits emploient des termes comme adversaire, attaque, ennemi ou pirate",
+            "Parce que ses algorithmes portent tous des noms de batailles",
+            "Parce qu'elle a été inventée par des généraux",
+            "Parce qu'elle interdit toute utilisation civile"
+          ],
+          "correctIndex": 0,
+          "explanation": "Longtemps confinée aux cercles militaires et diplomatiques, la cryptologie a hérité de termes comme adversaire, attaque, ennemi ou pirate, et ses exemples citent souvent batailles, espions et agents en mission. Cela ne signifie ni qu'elle fut inventée par des généraux, ni qu'elle serait réservée à un usage militaire."
+        },
+        {
+          "prompt": "Une administration déploie des passeports biométriques et des badges d'accès pour son personnel. À quel domaine cité parmi les activités consommatrices de cryptologie cet usage renvoie-t-il le plus directement ?",
+          "options": [
+            "Le commerce électronique sur internet",
+            "L'industrie de la carte à puce, l'identification et le contrôle social",
+            "L'industrie militaire et les radiocommunications du champ de bataille",
+            "Le domaine bancaire et la protection des contrats commerciaux"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le passeport biométrique et le badge d'accès relèvent de l'industrie de la carte à puce, de l'identification et du contrôle social, domaines explicitement associés à la cryptologie. Le commerce électronique, l'industrie militaire et le domaine bancaire consomment aussi de la cryptologie, mais pour d'autres usages."
+        },
+        {
+          "prompt": "Deux correspondants, Alice et Bob, souhaitent que seul Bob puisse déchiffrer un message. Quelle clé Alice doit-elle utiliser pour chiffrer ce message dans un système asymétrique ?",
+          "options": [
+            "La clé privée d'Alice",
+            "Une clé secrète partagée avec Bob",
+            "La clé publique d'Alice",
+            "La clé publique de Bob"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dans un système asymétrique, Alice chiffre avec la clé publique de Bob, que seul Bob peut déchiffrer grâce à sa clé privée correspondante. Utiliser la clé privée d'Alice ne garantirait pas la confidentialité vis-à-vis de Bob, et une clé secrète partagée relèverait d'un système symétrique."
+        }
+      ]
+    }
+  ]
+}

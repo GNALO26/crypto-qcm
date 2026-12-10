@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+*.local
+.tmp/
+
+# Documents de travail et supports de cours non versionnés
+cours-crypto.pdf
+cours-crypto.txt
+partie importante.jpeg

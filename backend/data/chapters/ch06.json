@@ -1,0 +1,460 @@
+{
+  "number": "06",
+  "slug": "securisation-reseaux-systemes",
+  "title": "Sécurisation des réseaux et des systèmes d'information",
+  "description": "VPN, IPSec, WPA3, HTTPS, protection des bases de données et défense contre les attaques réseau.",
+  "quizzes": [
+    {
+      "code": "06-A",
+      "title": "Épreuve A",
+      "questions": [
+        {
+          "prompt": "Quelle est la fonction principale d'IPSec ?",
+          "options": [
+            "Chiffrer et authentifier des flux IP",
+            "Attribuer automatiquement une adresse IP aux postes du réseau",
+            "Résoudre les noms de domaine en adresses IP",
+            "Compresser les paquets pour économiser la bande passante"
+          ],
+          "correctIndex": 0,
+          "explanation": "IPSec est une extension du protocole IP qui chiffre et authentifie les flux entre deux équipements. L'attribution d'adresses relève de DHCP et la résolution de noms de DNS, deux services sans lien avec le chiffrement. La compression des paquets n'est pas la finalité d'IPSec."
+        },
+        {
+          "prompt": "Dans le mode transport d'IPSec, quelle partie du paquet est chiffrée ?",
+          "options": [
+            "La totalité du paquet IP, en-tête compris",
+            "Seule la charge utile, c'est-à-dire le niveau applicatif",
+            "Uniquement l'en-tête IP",
+            "Uniquement les adresses source et destination"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le mode transport protège la charge utile et laisse l'en-tête IP visible, ce qui permet l'acheminement mais expose les adresses. Le mode tunnel, à l'inverse, encapsule et chiffre l'ensemble du paquet d'origine. Chiffrer uniquement l'en-tête laisserait les données applicatives en clair."
+        },
+        {
+          "prompt": "Quel mode d'IPSec chiffre la totalité du paquet IP, y compris l'information de qui parle à qui ?",
+          "options": [
+            "Le mode transport",
+            "Le mode ad hoc",
+            "Le mode tunnel",
+            "Le mode infrastructure"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le mode tunnel encapsule le paquet IP complet dans un nouveau paquet, si bien que les adresses internes ne circulent pas en clair. Les modes ad hoc et infrastructure décrivent des architectures Wi-Fi et non des modes IPSec. Le mode transport, lui, laisse l'en-tête IP d'origine visible."
+        },
+        {
+          "prompt": "Quel en-tête de la suite IPSec est spécifiquement consacré à l'authentification des paquets ?",
+          "options": [
+            "Encapsulating Security Payload",
+            "Internet Key Exchange",
+            "Security Association",
+            "Authentication Header"
+          ],
+          "correctIndex": 3,
+          "explanation": "AH signifie Authentication Header, l'en-tête d'authentification d'IPSec. Il permet de vérifier l'origine et l'intégrité des paquets échangés dans le tunnel. ESP désigne la charge utile de sécurité, tandis qu'IKE négocie les associations de sécurité."
+        },
+        {
+          "prompt": "Quel mécanisme IPSec encapsule la charge utile afin d'en protéger la confidentialité ?",
+          "options": [
+            "ESP, l'Encapsulating Security Payload",
+            "AH, l'Authentication Header",
+            "IKE, l'Internet Key Exchange",
+            "SSL, la couche de sécurisation web"
+          ],
+          "correctIndex": 0,
+          "explanation": "ESP, pour Encapsulating Security Payload, encapsule les données afin d'en assurer la confidentialité. AH se concentre sur l'authentification et l'intégrité, tandis qu'IKE négocie les associations de sécurité. SSL et TLS relèvent de la sécurisation des échanges web et non de l'encapsulation IPSec."
+        },
+        {
+          "prompt": "Quel énoncé résume correctement l'avantage et l'inconvénient du mode tunnel d'IPSec ?",
+          "options": [
+            "Il allège le trafic tout en masquant les adresses internes",
+            "Il masque les adresses internes et facilite la traversée du NAT, mais alourdit le trafic",
+            "Il expose les adresses internes et empêche toute traversée de NAT",
+            "Il supprime le besoin d'authentifier les extrémités"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'encapsulation du paquet complet protège les adresses internes et réduit les difficultés liées aux changements d'adresse en cours de route. En contrepartie, les paquets résultants sont plus volumineux que ceux du mode transport. Le masquage des adresses ne dispense jamais d'authentifier les extrémités."
+        },
+        {
+          "prompt": "Comment deux extrémités d'un tunnel IPSec peuvent-elles s'authentifier mutuellement ?",
+          "options": [
+            "Uniquement par une adresse MAC partagée",
+            "Par un mot de passe transmis en clair dans chaque paquet",
+            "Par certificat ou par secret prépartagé",
+            "En ouvrant tous les ports du pare-feu"
+          ],
+          "correctIndex": 2,
+          "explanation": "IPSec accepte une authentification fondée sur des certificats ou sur un secret partagé entre les deux extrémités. Un mot de passe transmis en clair serait immédiatement exploitable par un observateur du réseau. L'ouverture des ports ne constitue pas une preuve d'identité."
+        },
+        {
+          "prompt": "Quel mécanisme IPSec permet de détecter la réinjection de paquets déjà reçus ?",
+          "options": [
+            "Le chiffrement symétrique des en-têtes",
+            "La compression des paquets avant envoi",
+            "La duplication volontaire de chaque paquet",
+            "L'attribution d'un numéro séquentiel à chaque paquet"
+          ],
+          "correctIndex": 3,
+          "explanation": "Une attaque par relecture consiste à intercepter puis réémettre une transmission valide. Le numéro de séquence et le contrôle des doublons permettent à IPSec de repérer ces paquets déjà traités. La compression ou la duplication ne fournissent aucune information sur l'ordre des paquets."
+        },
+        {
+          "prompt": "Pour relier durablement le réseau du siège d'une entreprise à celui d'une filiale, quelle solution est la plus adaptée ?",
+          "options": [
+            "Un tunnel VPN IPSec de site à site",
+            "Un VPN SSL ouvert à chaque salarié",
+            "Un serveur HTTP protégé par un certificat",
+            "Un réseau Wi-Fi en mode ad hoc"
+          ],
+          "correctIndex": 0,
+          "explanation": "IPSec est conçu pour chiffrer les échanges entre deux sites distants de façon permanente. Le VPN SSL sert plutôt à donner un accès distant à des postes nomades. Un simple certificat HTTP ne crée pas de tunnel entre deux réseaux."
+        },
+        {
+          "prompt": "Dans un déploiement de VPN SSL, où est généralement placé le concentrateur VPN ?",
+          "options": [
+            "Sur chaque poste de travail nomade",
+            "En zone démilitarisée, en façade du réseau interne",
+            "Sur le serveur de base de données",
+            "Chez le fournisseur d'accès Internet"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le concentrateur termine le tunnel TLS en zone démilitarisée, puis relaie les connexions autorisées vers le réseau interne. Cette position limite l'exposition directe du système d'information. Le client VPN, lui, est installé sur le poste de l'utilisateur distant."
+        },
+        {
+          "prompt": "Comment agit un client VPN SSL installé sur un poste de travail ?",
+          "options": [
+            "Il chiffre uniquement les fichiers enregistrés sur le disque",
+            "Il remplace le protocole IP par un protocole propriétaire",
+            "Il intercepte le trafic réseau et le fait transiter dans un tunnel TLS",
+            "Il bloque tout le trafic sortant sans le transmettre"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le client capture le trafic destiné au réseau interne et l'achemine vers le concentrateur à travers un tunnel TLS. Le concentrateur relaie ensuite les requêtes vers les ressources autorisées. Ce fonctionnement explique la relative légèreté du VPN SSL par rapport à IPSec."
+        },
+        {
+          "prompt": "Pourquoi définit-on des règles de filtrage en sortie d'un tunnel VPN ?",
+          "options": [
+            "Pour accélérer l'établissement du tunnel",
+            "Pour éviter d'avoir à chiffrer le trafic",
+            "Pour permettre au concentrateur de se passer de certificat",
+            "Pour limiter la surface d'exposition aux seuls services utiles à l'utilisateur"
+          ],
+          "correctIndex": 3,
+          "explanation": "Un utilisateur distant ou une filiale ne doit pas disposer d'un accès illimité au réseau interne. Le filtrage applique le principe du moindre privilège en n'autorisant que les services nécessaires. Il ne remplace ni le chiffrement ni l'authentification du tunnel."
+        },
+        {
+          "prompt": "Pourquoi WEP est-il aujourd'hui considéré comme inadapté à la protection d'un réseau Wi-Fi ?",
+          "options": [
+            "Parce qu'il repose sur RC4 et présente de nombreuses faiblesses",
+            "Parce qu'il impose un certificat différent à chaque client",
+            "Parce qu'il utilise AES, considéré comme trop récent",
+            "Parce qu'il ne fonctionne que dans la bande des 5 GHz"
+          ],
+          "correctIndex": 0,
+          "explanation": "WEP, apparu en 1997, repose sur l'algorithme RC4 et présentait déjà des faiblesses importantes. Son chiffrement est aujourd'hui considéré comme perméable, et le protocole est obsolète. AES équipe WPA2 et SAE caractérise WPA3."
+        },
+        {
+          "prompt": "Quel mécanisme WPA emploie-t-il pour remplacer la clé statique de WEP par une clé dynamique ?",
+          "options": [
+            "AES",
+            "TKIP",
+            "SAE",
+            "RC4 sans gestion de clé"
+          ],
+          "correctIndex": 1,
+          "explanation": "WPA conserve l'architecture de WEP mais remplace la clé statique par une clé dynamique fondée sur TKIP. WPA2 abandonnera ensuite TKIP au profit d'AES. SAE est le mécanisme introduit par WPA3 pour le mode personnel."
+        },
+        {
+          "prompt": "Un administrateur souhaite abandonner TKIP au profit d'un chiffrement plus moderne. Quelle association est correcte ?",
+          "options": [
+            "WPA2 avec RC4",
+            "WPA avec AES",
+            "WPA2 avec AES",
+            "WEP avec SAE"
+          ],
+          "correctIndex": 2,
+          "explanation": "WPA2, défini avec la norme IEEE 802.11i en 2004, remplace TKIP par AES, un algorithme plus moderne. C'est la raison pour laquelle WPA2 est recommandé face à WEP et WPA. RC4 et WEP appartiennent à la génération précédente."
+        },
+        {
+          "prompt": "Quel apport de WPA3 protège le mode personnel contre les attaques par dictionnaire hors ligne ?",
+          "options": [
+            "TKIP",
+            "WEP",
+            "OWE",
+            "SAE, aussi appelé Dragonfly"
+          ],
+          "correctIndex": 3,
+          "explanation": "SAE, pour simultaneous authentication of equals, est aussi connu sous le nom de Dragonfly. Il protège contre les attaques par dictionnaire hors ligne, qui restaient possibles avec la clé prépartagée de WPA2. OWE concerne le chiffrement des réseaux ouverts, pas l'authentification du mode personnel."
+        },
+        {
+          "prompt": "Dans un lieu public, un réseau Wi-Fi ouvert sans mot de passe doit offrir une confidentialité de la liaison. Quelle technologie répond à ce besoin ?",
+          "options": [
+            "OWE, qui chiffre la liaison sans authentifier les clients",
+            "SAE, qui authentifie chaque utilisateur par mot de passe",
+            "CNSA, qui impose un certificat par appareil",
+            "WPS, qui chiffre les échanges avec un code PIN"
+          ],
+          "correctIndex": 0,
+          "explanation": "OWE, pour opportunistic wireless encryption, ajoute un chiffrement aux réseaux Wi-Fi publics qui n'utilisent pas de mot de passe. Il assure une confidentialité de la liaison sans authentifier les clients, ce qui reste l'objectif assumé. Il ne remplace ni AES ni les mécanismes d'authentification d'entreprise."
+        },
+        {
+          "prompt": "Quelle suite cryptographique le mode WPA3-Enterprise peut-il activer pour atteindre un niveau de sécurité de 192 bits ?",
+          "options": [
+            "La suite WEP 128 bits",
+            "La suite CNSA",
+            "La suite TKIP renforcée",
+            "Le protocole RC4 étendu"
+          ],
+          "correctIndex": 1,
+          "explanation": "La suite CNSA, pour Commercial National Security Algorithm Suite, est proposée en option pour WPA3-Enterprise. Elle vise les organisations qui exigent un niveau de protection très élevé, notamment le secteur gouvernemental et celui de la défense. WEP, TKIP et RC4 appartiennent à des générations obsolètes."
+        },
+        {
+          "prompt": "Quelle combinaison définit le protocole HTTPS ?",
+          "options": [
+            "HTTP associé à WEP",
+            "HTTP associé à IPSec en mode transport",
+            "HTTP associé à TLS, évolution de SSL",
+            "HTTP associé à TKIP"
+          ],
+          "correctIndex": 2,
+          "explanation": "HTTPS combine le protocole HTTP et la couche de sécurisation TLS, qui succède à SSL. Cette couche chiffre les requêtes et les réponses échangées entre le navigateur et le serveur. WEP, TKIP et IPSec ne sont pas les briques de HTTPS."
+        },
+        {
+          "prompt": "Quelles garanties le protocole HTTPS apporte-t-il lors d'un échange web ?",
+          "options": [
+            "La disponibilité du service même en cas de panne matérielle",
+            "La protection contre les injections SQL dans le code",
+            "L'anonymat complet de l'internaute",
+            "La confidentialité, l'intégrité et l'authentification du serveur"
+          ],
+          "correctIndex": 3,
+          "explanation": "HTTPS chiffre les données, empêche leur modification en transit et permet de vérifier l'identité du serveur visité. Il ne protège pas le code applicatif contre des vulnérabilités comme l'injection SQL. Il ne garantit pas non plus la disponibilité ni l'anonymat de l'utilisateur."
+        }
+      ]
+    },
+    {
+      "code": "06-B",
+      "title": "Épreuve B",
+      "questions": [
+        {
+          "prompt": "Que contient un certificat SSL/TLS utilisé par un site web ?",
+          "options": [
+            "Un fichier de données qui lie une clé cryptographique à l'identité du titulaire",
+            "La clé privée du serveur, diffusée aux navigateurs",
+            "Le journal chiffré des connexions au site",
+            "La liste des autorités de certification du navigateur"
+          ],
+          "correctIndex": 0,
+          "explanation": "Le certificat associe une clé publique à l'identité d'un site, et il est signé par une autorité de certification reconnue. C'est ce qui permet au navigateur de vérifier qu'il parle au bon serveur. La clé privée correspondante reste sur le serveur et n'est jamais diffusée dans le certificat."
+        },
+        {
+          "prompt": "Contre quelle menace le protocole TLS ne protège-t-il pas directement ?",
+          "options": [
+            "L'interception passive des données en transit",
+            "Une attaque XSS dans le code du site",
+            "La modification des données pendant le transport",
+            "L'usurpation du serveur par un certificat invalide"
+          ],
+          "correctIndex": 1,
+          "explanation": "TLS assure la confidentialité, l'intégrité et l'authenticité du serveur, mais il ne corrige pas les failles du code applicatif. Une attaque XSS se traite au moment du développement, par exemple en échappant les entrées utilisateur. Le chiffrement du transport ne rend donc pas un site sûr par lui-même."
+        },
+        {
+          "prompt": "Qu'appelle-t-on contenu mixte sur un site passé en HTTPS ?",
+          "options": [
+            "Un mélange de certificats gratuits et de certificats payants",
+            "Une page qui alterne deux langues d'affichage",
+            "Des ressources chargées en HTTP au sein d'une page HTTPS",
+            "Un serveur qui héberge plusieurs sites sur la même adresse"
+          ],
+          "correctIndex": 2,
+          "explanation": "Un site migré en HTTPS peut encore appeler des images, scripts ou vidéos via des URL HTTP. Ce contenu mixte affaiblit la sécurité de la page et doit être converti en HTTPS. Il ne s'agit ni de certificats ni d'hébergement mutualisé."
+        },
+        {
+          "prompt": "Une entreprise découvre que ses fichiers sont chiffrés et qu'une rançon est exigée en cryptomonnaie. De quel type d'attaque s'agit-il ?",
+          "options": [
+            "Un cheval de Troie d'accès distant",
+            "Un ver qui se propage par le réseau",
+            "Un logiciel espion qui enregistre les frappes",
+            "Un ransomware"
+          ],
+          "correctIndex": 3,
+          "explanation": "Le ransomware rend les fichiers inaccessibles en les chiffrant, puis réclame un paiement, souvent en cryptomonnaie pour préserver l'anonymat. Les autres malwares cités servent à espionner ou à prendre le contrôle, sans cette logique de rançon. La sauvegarde hors ligne reste la meilleure protection."
+        },
+        {
+          "prompt": "Un salarié reçoit un courriel imitant sa banque et saisit ses identifiants sur un faux site. Quelle menace est en cause ?",
+          "options": [
+            "Le phishing, qui relève de l'ingénierie sociale",
+            "L'injection SQL dans un formulaire",
+            "L'analyse des ports ouverts d'un serveur",
+            "L'empoisonnement du cache ARP"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'ingénierie sociale exploite la confiance et la curiosité des personnes pour leur faire divulguer des informations ou accomplir des actions risquées. Le phishing, le baiting ou le pretexting en sont des variantes. L'injection SQL et l'empoisonnement ARP sont des attaques techniques qui ne reposent pas sur la manipulation psychologique."
+        },
+        {
+          "prompt": "En quoi consiste une injection SQL ?",
+          "options": [
+            "À saturer un serveur de requêtes jusqu'à l'indisponibilité",
+            "À insérer des caractères spéciaux dans les entrées pour détourner le code SQL",
+            "À intercepter le trafic entre deux utilisateurs",
+            "À chiffrer les fichiers de la base de données"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'attaquant profite d'entrées utilisateur mal filtrées pour faire exécuter des commandes SQL non prévues. Il peut alors accéder à des données sensibles ou les modifier. Le déni de service et l'interception de trafic sont des menaces différentes."
+        },
+        {
+          "prompt": "Quelle catégorie de menace interne désigne un employé dont le compte a été compromis à son insu par un attaquant externe ?",
+          "options": [
+            "L'initié malveillant",
+            "La menace involontaire par négligence",
+            "Le travailleur inconscient",
+            "Le prestataire externe"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le travailleur inconscient ignore que ses identifiants ou son poste sont contrôlés par un attaquant. L'initié malveillant agit volontairement pour nuire ou pour un gain personnel. La négligence correspond à un manquement aux règles de sécurité, sans compromission nécessaire."
+        },
+        {
+          "prompt": "Quel est l'intérêt principal du chiffrement au niveau du stockage, fondé sur des lecteurs auto-cryptants ?",
+          "options": [
+            "Il protège les données pendant leur transmission sur Internet",
+            "Il empêche toute injection SQL dans la base",
+            "Il remplace l'authentification des administrateurs",
+            "Il protège la confidentialité des données au repos, notamment en cas de perte du support"
+          ],
+          "correctIndex": 3,
+          "explanation": "Les lecteurs auto-cryptants chiffrent les données directement sur le support et s'appuient souvent sur le protocole KMIP pour gérer les clés. Cette solution est peu coûteuse et simple à administrer, mais elle ne protège que contre la perte physique du stockage. Elle n'agit ni sur le trafic réseau ni sur les requêtes applicatives."
+        },
+        {
+          "prompt": "Quel avantage le chiffrement transparent de base de données (TDE) offre-t-il ?",
+          "options": [
+            "Il chiffre les données sans modifier les applications, mais la gestion des clés y est souvent faible",
+            "Il garantit à lui seul la conformité au RGPD",
+            "Il remplace l'authentification des administrateurs",
+            "Il protège aussi les postes de travail des utilisateurs"
+          ],
+          "correctIndex": 0,
+          "explanation": "TDE, proposé par les principaux éditeurs de SGBD, chiffre les données au niveau de la base sans réécrire les applications. Sa faiblesse habituelle concerne la gestion des clés, que des gestionnaires tiers peuvent renforcer. Il ne dispense ni des sauvegardes ni d'une authentification rigoureuse."
+        },
+        {
+          "prompt": "Quel niveau de chiffrement offre une protection de bout en bout, au prix d'interfaces dédiées et d'une mise en œuvre plus difficile ?",
+          "options": [
+            "Le chiffrement au niveau du stockage",
+            "Le chiffrement des applications de l'utilisateur final",
+            "Le chiffrement au niveau du système de fichiers",
+            "Le chiffrement par couche proxy"
+          ],
+          "correctIndex": 1,
+          "explanation": "Le chiffrement des applications de l'utilisateur final protège les données jusqu'au poste de l'utilisateur, ce qui constitue le niveau de protection le plus élevé. Il exige toutefois des interfaces dédiées, ce qui complique son déploiement. Le chiffrement au niveau du stockage ne protège que le support physique."
+        },
+        {
+          "prompt": "Comment se définit une attaque par déni de service (DoS) ?",
+          "options": [
+            "Une interception discrète des communications entre deux parties",
+            "Une modification des enregistrements DNS",
+            "Une attaque qui vise à ralentir ou à rendre indisponible un serveur ou une ressource",
+            "Un vol de données par injection SQL"
+          ],
+          "correctIndex": 2,
+          "explanation": "Le déni de service compromet la disponibilité et les performances du système d'information. Il ne cherche pas à lire ni à modifier les données, mais à empêcher leur accès légitime. L'interception et l'injection SQL relèvent d'autres catégories de menaces."
+        },
+        {
+          "prompt": "Quelle est la différence essentielle entre une attaque DoS et une attaque DDoS ?",
+          "options": [
+            "Le DoS utilise le chiffrement, le DDoS non",
+            "Le DDoS ne vise que les serveurs web",
+            "Le DoS est toujours accidentel",
+            "Le DDoS s'appuie sur une multitude de systèmes, alors que le DoS provient d'une source unique"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dans une attaque DoS, un seul système attaque la victime. Le DDoS, distribué, mobilise de nombreux systèmes, souvent un parc de machines infectées, ce qui rend l'attaque plus massive et plus difficile à bloquer. Le recours au chiffrement n'est pas le critère distinctif."
+        },
+        {
+          "prompt": "Pourquoi une attaque DDoS est-elle généralement plus difficile à traiter qu'une attaque DoS ?",
+          "options": [
+            "Parce qu'elle provient de nombreuses sources simultanées, ce qui complique le blocage et la traçabilité",
+            "Parce qu'elle nécessite un accès physique au réseau de la victime",
+            "Parce qu'elle se limite à une seule adresse IP, facile à bloquer",
+            "Parce qu'elle ne consomme que très peu de bande passante"
+          ],
+          "correctIndex": 0,
+          "explanation": "La multiplicité des sources rend le filtrage délicat et l'identification de l'attaquant plus complexe. L'attaque peut aussi être plus rapide et plus volumineuse qu'un DoS classique. Elle consomme au contraire des ressources et de la bande passante."
+        },
+        {
+          "prompt": "Quelle technique consiste à associer sa propre adresse MAC à l'adresse IP d'une autre machine du réseau local ?",
+          "options": [
+            "L'injection SQL",
+            "L'empoisonnement ARP",
+            "Le déni de service distribué",
+            "Le chiffrement asymétrique"
+          ],
+          "correctIndex": 1,
+          "explanation": "L'empoisonnement ARP, ou ARP spoofing, trompe les autres appareils sur l'association entre adresse IP et adresse MAC. L'attaquant peut alors s'interposer dans les échanges et les détourner. C'est une technique courante d'attaque de l'homme du milieu sur un réseau local."
+        },
+        {
+          "prompt": "En quoi consiste le détournement de SSL/TLS ?",
+          "options": [
+            "À saturer un serveur de requêtes SYN",
+            "À créer une copie non chiffrée d'une base de données",
+            "À intercepter une session sécurisée, souvent avec un faux certificat, pour lire ou modifier les données",
+            "À désactiver le Wi-Fi du poste victime"
+          ],
+          "correctIndex": 2,
+          "explanation": "L'attaquant intercepte la session sécurisée et se fait passer pour le site légitime grâce à un faux certificat. L'utilisateur croit communiquer en sécurité alors que ses données sont visibles et modifiables. La saturation par SYN et la copie de base correspondent à d'autres attaques."
+        },
+        {
+          "prompt": "Quelle mesure permet à une application de rejeter un certificat serveur non approuvé, même s'il est signé par une autorité reconnue ?",
+          "options": [
+            "Le masquage des données",
+            "La segmentation du réseau",
+            "La redirection 301",
+            "L'épinglage de certificat"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'épinglage, ou SSL Pinning, fixe dans l'application le certificat ou la clé publique attendue. Toute connexion à un serveur présentant un autre certificat est refusée, ce qui bloque une autorité compromise ou un faux certificat. Cette technique est particulièrement utile pour les applications mobiles."
+        },
+        {
+          "prompt": "Quel rôle joue un système de détection d'intrusion (IDS) dans la protection du réseau ?",
+          "options": [
+            "Il surveille le trafic pour identifier des comportements anormaux ou malveillants",
+            "Il attribue les adresses IP aux équipements",
+            "Il chiffre les mots de passe des utilisateurs",
+            "Il remplace le certificat SSL du serveur"
+          ],
+          "correctIndex": 0,
+          "explanation": "L'IDS analyse le trafic et signale les activités suspectes, comme une tentative d'attaque ou un comportement inhabituel. Un IPS va plus loin en bloquant activement le trafic jugé malveillant. Il ne se substitue ni au chiffrement ni à la gestion des adresses."
+        },
+        {
+          "prompt": "Quelle bonne pratique s'applique à la configuration d'un pare-feu protégeant un serveur de base de données ?",
+          "options": [
+            "Ouvrir tous les ports pour éviter les blocages applicatifs",
+            "Limiter les ports ouverts aux seuls services nécessaires et bloquer le trafic suspect",
+            "Désactiver la journalisation pour gagner en performance",
+            "Autoriser tout le réseau interne sans distinction"
+          ],
+          "correctIndex": 1,
+          "explanation": "Un pare-feu doit appliquer une politique de moindre privilège et n'exposer que les flux réellement utiles. Les filtres peuvent aussi repérer les adresses suspectes et les tentatives de connexion répétées. L'ouverture large et l'absence de journaux augmentent au contraire la surface d'attaque."
+        },
+        {
+          "prompt": "Quelle démarche illustre la défense en profondeur ?",
+          "options": [
+            "Choisir un unique produit de sécurité très performant",
+            "Chiffrer les données et considérer la sécurité comme acquise",
+            "Combiner filtrage réseau, segmentation, authentification forte et sensibilisation des utilisateurs",
+            "Reporter les mises à jour tant que le système fonctionne"
+          ],
+          "correctIndex": 2,
+          "explanation": "La défense en profondeur empile plusieurs mesures indépendantes pour qu'une seule défaillance ne compromette pas tout le système. Une seule approche ne peut pas combler toutes les failles possibles. La segmentation limite les déplacements d'un attaquant et l'authentification forte protège les accès."
+        },
+        {
+          "prompt": "Quelle pratique renforce l'authentification des accès sensibles ?",
+          "options": [
+            "Réutiliser le même mot de passe sur tous les services",
+            "Partager les comptes administrateurs entre plusieurs personnes",
+            "Conserver les mots de passe dans un fichier texte non protégé",
+            "Combiner plusieurs facteurs, comme un mot de passe et un code à usage unique"
+          ],
+          "correctIndex": 3,
+          "explanation": "L'authentification multifacteur combine des éléments de nature différente, par exemple un secret mémorisé et un code généré sur un appareil. Elle réduit fortement l'impact d'un vol de mot de passe. Le partage de comptes et le stockage en clair aggravent au contraire le risque."
+        }
+      ]
+    }
+  ]
+}
