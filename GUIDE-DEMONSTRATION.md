@@ -5,6 +5,8 @@ Informatique de gestion, ENEAM.
 
 Durée conseillée : 12 à 15 minutes, hors questions du jury.
 
+La plateforme et son identité visuelle ont été conçues et développées par NAO DEV.
+
 ## 1. Objectif de la démonstration
 
 Montrer que la plateforme n'est pas une maquette. Les étudiants créent un compte, passent une

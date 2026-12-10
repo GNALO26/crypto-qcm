@@ -26,11 +26,23 @@ export default function AuthLayout({ title, subtitle, asideTitle, asideText, poi
           </ul>
         </div>
 
-        <p className="auth-panel-foot">
-          Cryptographie et sécurité informatique
-          <br />
-          ENEAM, Université d'Abomey-Calavi
-        </p>
+        <div>
+          <p className="auth-panel-foot">
+            Cryptographie et sécurité informatique
+            <br />
+            ENEAM, Université d'Abomey-Calavi
+          </p>
+          <div className="auth-maker">
+            <img
+              src="/nao-dev-logo-white.png"
+              alt=""
+              width="24"
+              height="24"
+              aria-hidden="true"
+            />
+            <span>Conception NAO DEV</span>
+          </div>
+        </div>
       </aside>
 
       <main className="auth-main">

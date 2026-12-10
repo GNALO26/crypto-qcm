@@ -274,6 +274,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="maker-strip" aria-label="Conception de la plateforme">
+        <div className="container maker-strip-inner">
+          <div className="maker-strip-brand">
+            <img
+              src="/nao-dev-logo.png"
+              alt=""
+              className="maker-strip-mark"
+              width="42"
+              height="42"
+              aria-hidden="true"
+            />
+            <div>
+              <span>Conception et développement</span>
+              <strong>NAO DEV</strong>
+            </div>
+          </div>
+          <p>Une plateforme pensée pour la révision de la cryptographie à l'ENEAM.</p>
+        </div>
+      </section>
+
       <section className="cta-section">
         <div className="container">
           <div className="cta-card">

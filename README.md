@@ -332,6 +332,13 @@ C'est la mise en veille de l'offre gratuite. Ouvrez le site et effectuez une con
 passer devant le jury, ou utilisez un service de surveillance qui appelle `/api/health` toutes les
 dix minutes pendant la soutenance.
 
+## Conception
+
+La plateforme et son identité visuelle ont été conçues et développées par NAO DEV.
+
+L'animation du logo est disponible dans `nao-dev-animation.html`. Elle peut être ouverte
+directement dans un navigateur.
+
 ## Usage pédagogique
 
 Ce projet est destiné à la révision du cours de Cryptographie et sécurité informatique de

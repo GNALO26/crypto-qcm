@@ -133,6 +133,21 @@ export default function Layout() {
               Une plateforme d'entraînement pour réviser la cryptographie et la sécurité
               informatique en L3 Informatique de gestion.
             </p>
+
+            <div className="footer-maker">
+              <img
+                src="/nao-dev-logo-white.png"
+                alt=""
+                className="footer-maker-mark"
+                width="32"
+                height="32"
+                aria-hidden="true"
+              />
+              <div>
+                <span>Conception et développement</span>
+                <strong>NAO DEV</strong>
+              </div>
+            </div>
           </div>
 
           <div className="footer-col">

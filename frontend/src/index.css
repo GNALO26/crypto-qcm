@@ -145,20 +145,12 @@ svg {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   margin-bottom: 13px;
   color: var(--blue);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 20px;
-  height: 1.5px;
-  background: currentColor;
 }
 
 .eyebrow-light {
@@ -423,6 +415,55 @@ svg {
   color: #94a3b8;
   font-size: 13px;
   line-height: 1.7;
+}
+
+.footer-maker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-maker-mark {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  opacity: 0.88;
+  animation: makerPulse 6s ease-in-out infinite;
+}
+
+.footer-maker span {
+  display: block;
+  color: #7f8ea3;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-maker strong {
+  display: block;
+  margin-top: 2px;
+  color: #ffffff;
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+@keyframes makerPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
 }
 
 .footer-col {
@@ -930,6 +971,59 @@ svg {
   line-height: 1.65;
 }
 
+/* Signature de conception */
+.maker-strip {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.maker-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.maker-strip-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.maker-strip-mark {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.maker-strip-brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.maker-strip-brand strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+}
+
+.maker-strip p {
+  max-width: 420px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: right;
+}
+
 /* CTA */
 .cta-section {
   padding: 74px 0;
@@ -1132,6 +1226,25 @@ svg {
   color: #7f8ea3;
   font-size: 11.5px;
   line-height: 1.6;
+}
+
+.auth-maker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.auth-maker img {
+  opacity: 0.8;
+}
+
+.auth-maker span {
+  color: #7f8ea3;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .auth-main {
@@ -2788,6 +2901,16 @@ svg {
   .page-head {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .maker-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .maker-strip p {
+    text-align: left;
   }
 
   .chapter-header {
