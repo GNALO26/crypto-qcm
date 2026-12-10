@@ -19,6 +19,6 @@ services:
       - key: BCRYPT_ROUNDS
         value: "10"
       - key: CORS_ORIGIN
-        sync: false
+        value: https://cryptoqcm-eneam.netlify.app
       - key: SEED_FORCE
         value: "false"
