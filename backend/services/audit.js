@@ -1,4 +1,5 @@
 const AuditLog = require('../models/AuditLog');
+const { getClientIp } = require('../utils/clientIp');
 
 function maskEmail(email) {
   if (!email || typeof email !== 'string') return null;
@@ -9,7 +10,7 @@ function maskEmail(email) {
 
 function clientIp(req) {
   if (!req) return null;
-  return req.ip || req.socket?.remoteAddress || null;
+  return getClientIp(req);
 }
 
 function userAgent(req) {

@@ -5,7 +5,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
-const { rateLimit } = require('express-rate-limit');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
 const authRoutes = require('./routes/auth');
 const chapterRoutes = require('./routes/chapters');
@@ -14,6 +14,7 @@ const attemptRoutes = require('./routes/attempts');
 const adminRoutes = require('./routes/admin');
 const requestLogger = require('./middleware/requestLogger');
 const { logEvent } = require('./services/audit');
+const { getClientIp } = require('./utils/clientIp');
 const { seedChapters, seedIfEmpty } = require('./seed');
 
 const app = express();
@@ -61,6 +62,7 @@ const generalLimiter = rateLimit({
   limit: 600,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
   message: { message: 'Trop de requêtes. Veuillez patienter quelques minutes.' },
   handler: async (req, res, next, options) => {
     await logEvent({
@@ -81,6 +83,7 @@ const loginLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   skipSuccessfulRequests: true,
+  keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
   message: { message: 'Trop de tentatives. Accès bloqué pour 15 minutes.' },
   handler: async (req, res, next, options) => {
     await logEvent({
@@ -101,6 +104,7 @@ const registerLimiter = rateLimit({
   limit: 10,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
   message: { message: 'Trop de tentatives de création de compte. Réessayez plus tard.' },
   handler: async (req, res, next, options) => {
     await logEvent({
