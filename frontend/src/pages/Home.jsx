@@ -290,7 +290,18 @@ export default function Home() {
               <strong>NAO DEV</strong>
             </div>
           </div>
-          <p>Une plateforme pensée pour la révision de la cryptographie à l'ENEAM.</p>
+          <div className="maker-strip-side">
+            <p>Une plateforme pensée pour la révision de la cryptographie à l'ENEAM.</p>
+            <a
+              href="/nao-dev-animation.html"
+              className="text-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Voir l'animation du logo
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 

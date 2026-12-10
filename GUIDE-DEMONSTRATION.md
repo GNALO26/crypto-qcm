@@ -7,6 +7,13 @@ Durée conseillée : 12 à 15 minutes, hors questions du jury.
 
 La plateforme et son identité visuelle ont été conçues et développées par NAO DEV.
 
+## Liens en ligne
+
+- Application : https://cryptoqcm-eneam.netlify.app
+- API : https://crypto-qcm.onrender.com
+- Animation NAO DEV : https://cryptoqcm-eneam.netlify.app/nao-dev-animation.html
+- Dépôt GitHub : https://github.com/GNALO26/crypto-qcm
+
 ## 1. Objectif de la démonstration
 
 Montrer que la plateforme n'est pas une maquette. Les étudiants créent un compte, passent une
@@ -21,18 +28,20 @@ démonstration illustre aussi trois mesures préventives du cours :
 
 ### La veille
 
-- Déployer le backend sur Render et le frontend sur Netlify.
-- Définir `CORS_ORIGIN` sur Render avec l'URL Netlify exacte.
-- Vérifier `https://votre-api.onrender.com/api/health`.
+- Le backend et le frontend sont déjà déployés. Vérifier les deux URL ci-dessus.
+- Vérifier `https://crypto-qcm.onrender.com/api/health`.
 - Créer un compte de secours et passer une épreuve pour vérifier que les notes s'enregistrent.
 - Préparer une capture d'écran de MongoDB Atlas et une capture du message de blocage, au cas où le
   réseau de la salle serait instable.
+- Retenir que la base de production actuelle est `test`, sauf si vous avez ajouté `/eneam_crypto`
+  dans la variable `MONGO_URI` de Render.
 
 ### Trente minutes avant
 
-1. Ouvrir le site Netlify pour réveiller le service Render.
+1. Ouvrir `https://cryptoqcm-eneam.netlify.app` pour réveiller le service Render.
 2. Se connecter avec le compte de secours, puis se déconnecter.
-3. Ouvrir MongoDB Atlas dans un second onglet, sur la base `eneam_crypto`, collection `users`.
+3. Ouvrir MongoDB Atlas dans un second onglet, sur la base `test`, collection `users`. Si vous avez
+   ajouté `/eneam_crypto` dans la variable Render, ouvrez plutôt `eneam_crypto`.
 4. Préparer un email de démonstration, par exemple `demo.cryptoqcm.10@gmail.com`, et un mot de passe
    solide, par exemple `Demonstration2026!`.
 5. Garder le mot de passe correct noté hors de l'écran pour éviter toute confusion pendant la
@@ -92,7 +101,8 @@ Phrase possible :
 ### Étape 3. Preuve du hachage dans MongoDB, deux minutes
 
 1. Connectez-vous, puis ouvrez MongoDB Atlas.
-2. Affichez la base `eneam_crypto`, collection `users`.
+2. Affichez la base `test`, collection `users`. Si vous avez ajouté `/eneam_crypto` dans la variable
+   `MONGO_URI` de Render, ouvrez `eneam_crypto`.
 3. Ouvrez le document correspondant à l'email de démonstration.
 4. Montrez les champs `name`, `email` et `password`.
 5. Faites remarquer la valeur du champ `password`.
@@ -233,6 +243,16 @@ Phrase possible :
 > MongoDB Atlas. Elle applique le hachage avec sel, les jetons signés et la limitation des
 > tentatives. Elle montre aussi que la sécurité n'est pas une fonctionnalité isolée : elle se
 > répartit entre le navigateur, l'API, la base et les règles d'exploitation.
+
+### Étape 10. Animation NAO DEV, trente secondes
+
+Ouvrez `https://cryptoqcm-eneam.netlify.app/nao-dev-animation.html`, ou cliquez sur le lien Voir
+l'animation dans le pied de page. Laissez l'animation se jouer. Le bouton Rejouer permet de la
+relancer. La vidéo est disponible au téléchargement depuis la page.
+
+Phrase possible :
+
+> La plateforme et son identité visuelle ont été conçues et développées par NAO DEV.
 
 ## 5. Questions probables du jury
 

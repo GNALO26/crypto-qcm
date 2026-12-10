@@ -32,7 +32,13 @@ export default function AuthLayout({ title, subtitle, asideTitle, asideText, poi
             <br />
             ENEAM, Université d'Abomey-Calavi
           </p>
-          <div className="auth-maker">
+          <a
+            className="auth-maker"
+            href="/nao-dev-animation.html"
+            target="_blank"
+            rel="noreferrer"
+            title="Voir l'animation du logo NAO DEV"
+          >
             <img
               src="/nao-dev-logo-white.png"
               alt=""
@@ -41,7 +47,7 @@ export default function AuthLayout({ title, subtitle, asideTitle, asideText, poi
               aria-hidden="true"
             />
             <span>Conception NAO DEV</span>
-          </div>
+          </a>
         </div>
       </aside>
 

@@ -157,8 +157,8 @@
         inset: 9%;
         overflow: hidden;
         opacity: 0;
-        -webkit-mask-image: url('frontend/public/nao-dev-logo-white.png');
-        mask-image: url('frontend/public/nao-dev-logo-white.png');
+        -webkit-mask-image: url('nao-dev-logo-white.png');
+        mask-image: url('nao-dev-logo-white.png');
         -webkit-mask-position: center;
         mask-position: center;
         -webkit-mask-repeat: no-repeat;
@@ -224,6 +224,26 @@
         letter-spacing: 0.18em;
         text-transform: uppercase;
         opacity: 0;
+      }
+
+      .download-link {
+        margin-top: 18px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid rgba(147, 197, 253, 0.25);
+        color: #6f86a4;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        opacity: 0;
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .download-link:hover {
+        border-color: rgba(147, 197, 253, 0.55);
+        color: #bfdbfe;
       }
 
       .replay {
@@ -311,6 +331,10 @@
 
       .stage.play .footer-note {
         animation: fadeUp 0.8s 2.05s ease both;
+      }
+
+      .stage.play .download-link {
+        animation: fadeUp 0.8s 2.2s ease both;
       }
 
       @keyframes halo {
@@ -477,7 +501,8 @@
         .stage.play .wordmark,
         .stage.play .rule,
         .stage.play .tagline,
-        .stage.play .footer-note {
+        .stage.play .footer-note,
+        .stage.play .download-link {
           animation: none;
         }
 
@@ -485,7 +510,8 @@
         .logo-shell,
         .wordmark,
         .tagline,
-        .footer-note {
+        .footer-note,
+        .download-link {
           opacity: 1;
           transform: none;
           filter: none;
@@ -517,7 +543,7 @@
         <div class="logo-shell">
           <img
             class="logo-image"
-            src="frontend/public/nao-dev-logo-white.png"
+            src="nao-dev-logo-white.png"
             alt="Logo NAO DEV"
           />
           <span class="logo-shine" aria-hidden="true"></span>
@@ -528,6 +554,9 @@
       <span class="rule" aria-hidden="true"></span>
       <p class="tagline">Conception et développement</p>
       <p class="footer-note">CryptoQCM, ENEAM</p>
+      <a class="download-link" href="nao-dev-logo-animation.mp4" download>
+        Télécharger la vidéo
+      </a>
     </main>
 
     <button class="replay" id="replay" type="button">

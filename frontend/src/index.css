@@ -454,6 +454,20 @@ svg {
   letter-spacing: 0.08em;
 }
 
+.footer-maker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.footer-maker-link:hover {
+  color: #bfdbfe;
+}
+
 @keyframes makerPulse {
   0%,
   100% {
@@ -1016,6 +1030,17 @@ svg {
   letter-spacing: 0.1em;
 }
 
+.maker-strip-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.maker-strip-side .text-link {
+  font-size: 12px;
+}
+
 .maker-strip p {
   max-width: 420px;
   color: var(--muted);
@@ -1233,10 +1258,16 @@ svg {
   align-items: center;
   gap: 8px;
   margin-top: 14px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .auth-maker img {
   opacity: 0.8;
+}
+
+.auth-maker:hover span {
+  color: #bfdbfe;
 }
 
 .auth-maker span {
@@ -2907,6 +2938,10 @@ svg {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+
+  .maker-strip-side {
+    align-items: flex-start;
   }
 
   .maker-strip p {

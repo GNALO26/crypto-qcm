@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { FiLogOut, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 import Logo from './Logo';
 import { useAuth } from '../context/AuthContext';
 import { initials } from '../utils/format';
@@ -146,6 +146,15 @@ export default function Layout() {
               <div>
                 <span>Conception et développement</span>
                 <strong>NAO DEV</strong>
+                <a
+                  href="/nao-dev-animation.html"
+                  className="footer-maker-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Voir l'animation
+                  <FiArrowUpRight size={12} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>

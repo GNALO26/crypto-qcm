@@ -8,6 +8,13 @@ questions à choix unique. Chaque réponse est corrigée et accompagnée d'une j
 étudiants disposent d'un espace personnel avec leurs scores, leur moyenne et l'historique de leurs
 tentatives.
 
+## Liens en ligne
+
+- Application : https://cryptoqcm-eneam.netlify.app
+- API : https://crypto-qcm.onrender.com
+- Animation NAO DEV : https://cryptoqcm-eneam.netlify.app/nao-dev-animation.html
+- Dépôt GitHub : https://github.com/GNALO26/crypto-qcm
+
 ## Fonctionnalités
 
 - Inscription avec nom, adresse email et mot de passe.
@@ -122,7 +129,7 @@ Ouvrez `http://localhost:5173`. En développement, le frontend utilise automatiq
 
 | Variable | Rôle | Exemple |
 | --- | --- | --- |
-| `VITE_API_URL` | URL publique de l'API Render | `https://cryptoqcm-api.onrender.com` |
+| `VITE_API_URL` | URL publique de l'API Render | `https://crypto-qcm.onrender.com` |
 
 La variable `VITE_API_URL` est lue au moment de la compilation. Après l'avoir modifiée sur Netlify,
 relancez un déploiement.
@@ -206,6 +213,11 @@ ligne avant de compiler le frontend, et l'URL Netlify doit être connue avant de
 4. Copiez la chaîne de connexion et ajoutez le nom de la base, par exemple :
    `mongodb+srv://utilisateur:motdepasse@cluster.mongodb.net/eneam_crypto?retryWrites=true&w=majority`
 
+Le déploiement actuel utilise la base `test`, car la chaîne de connexion Render ne contenait pas de
+nom de base. Les huit chapitres et les seize épreuves y sont déjà chargés. Pour basculer vers
+`eneam_crypto`, ajoutez `/eneam_crypto` dans la variable `MONGO_URI` du service Render, puis
+redéployez. Le guide de démonstration indique la base à ouvrir dans chaque cas.
+
 ### 2. GitHub
 
 ```bash
@@ -224,14 +236,14 @@ Option A, avec le blueprint fourni :
 
 1. Sur Render, choisissez New puis Blueprint.
 2. Sélectionnez votre dépôt. Render lit `render.yaml`.
-3. Renseignez `MONGO_URI` et `CORS_ORIGIN` lorsque l'URL Netlify est connue.
+3. Renseignez `MONGO_URI`. `CORS_ORIGIN` est déjà fixé sur l'URL Netlify actuelle.
    `JWT_SECRET` est généré automatiquement.
 
 Option B, manuellement :
 
 1. New puis Web Service.
 2. Sélectionnez le dépôt.
-3. Name : `cryptoqcm-api`.
+3. Name : `crypto-qcm`.
 4. Root Directory : `backend`.
 5. Runtime : Node.
 6. Build Command : `npm install`.
@@ -240,8 +252,8 @@ Option B, manuellement :
 9. Ajoutez les variables `MONGO_URI`, `JWT_SECRET`, `CORS_ORIGIN`, `JWT_EXPIRES_IN`,
    `BCRYPT_ROUNDS`.
 
-Notez l'URL fournie, par exemple `https://cryptoqcm-api.onrender.com`. Testez
-`https://cryptoqcm-api.onrender.com/api/health`.
+Notez l'URL fournie, par exemple `https://crypto-qcm.onrender.com`. Testez
+`https://crypto-qcm.onrender.com/api/health`.
 
 L'offre gratuite met le service en veille après quinze minutes d'inactivité. La première requête
 peut alors prendre jusqu'à une cinquantaine de secondes. Réveillez le service avant une
@@ -254,7 +266,7 @@ démonstration.
 3. Build command : `npm run build`.
 4. Publish directory : `dist`.
 5. Dans Site configuration, Environment variables, ajoutez :
-   `VITE_API_URL=https://cryptoqcm-api.onrender.com`.
+   `VITE_API_URL=https://crypto-qcm.onrender.com`.
 6. Lancez le déploiement.
 
 Le fichier `netlify.toml` contient déjà la base, la commande de build, le dossier de publication et
@@ -288,8 +300,13 @@ probables du jury.
 
 Points essentiels :
 
-- Montrez le document utilisateur dans MongoDB Atlas et le préfixe `$2b$10$` du mot de passe.
+- Ouvrez l'application en ligne et réveillez Render avant de commencer.
+- Montrez le document utilisateur dans MongoDB Atlas. Dans le déploiement actuel, la base est
+  `test`. Si vous avez ajouté `/eneam_crypto` dans `MONGO_URI`, ouvrez `eneam_crypto`.
+- Faites remarquer le préfixe `$2b$10$` du mot de passe.
 - Faites cinq tentatives échouées, puis constatez la réponse 429 à la sixième.
+- Terminez par l'animation NAO DEV :
+  `https://cryptoqcm-eneam.netlify.app/nao-dev-animation.html`.
 - Ne lancez jamais de script d'attaque contre le site en production. Une démonstration automatisée
   doit rester en local, sur `localhost`.
 
