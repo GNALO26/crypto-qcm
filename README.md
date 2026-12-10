@@ -143,7 +143,7 @@ chemins `/api/auth/...` et `/api/quizzes/...`.
 | Render | `MONGO_URI` | Oui | URI Atlas avec `/test` ou `/eneam_crypto` | Déjà renseignée. Laisser `/test` pour conserver le compte actuel. |
 | Render | `JWT_SECRET` | Oui | Clé longue et aléatoire | Générée par Render. |
 | Render | `CORS_ORIGIN` | Oui | `https://cryptoqcm-eneam.netlify.app` | Déjà correcte. |
-| Render | `ADMIN_LOGS_KEY` | Non | Clé longue de votre choix | Manquante. Nécessaire uniquement pour la page `/journal`. |
+| Render | `ADMIN_LOGS_KEY` | Non | Clé longue de votre choix | Manquante. Nécessaire uniquement pour la page `/journal`. Les logs Render n'en ont pas besoin. |
 | Render | `JWT_EXPIRES_IN` | Non | `2h` | Optionnelle. |
 | Render | `BCRYPT_ROUNDS` | Non | `10` | Optionnelle. |
 | Render | `SEED_FORCE` | Non | `false` | Optionnelle. |
@@ -214,7 +214,9 @@ Exemples de lignes :
 ```
 
 Les emails sont masqués. Les mots de passe, les jetons JWT et les clés ne sont jamais journalisés.
-Les événements sont aussi conservés dans la collection `auditlogs` pendant trente jours.
+Les événements sont aussi conservés dans la collection `auditlogs` pendant trente jours lorsque
+l'utilisateur MongoDB du déploiement dispose des droits d'écriture sur cette collection. Les logs
+Render restent la source de preuve principale.
 
 Une page optionnelle `/journal` permet de consulter, filtrer, copier et vider le journal. Elle
 nécessite la variable `ADMIN_LOGS_KEY`. Sans cette variable, la page explique la configuration à
