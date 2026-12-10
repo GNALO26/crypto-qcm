@@ -2,6 +2,7 @@ const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { signToken, requireAuth } = require('../middleware/auth');
+const { logEvent, maskEmail } = require('../services/audit');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const HASH_ROUNDS = (() => {
@@ -42,12 +43,30 @@ router.post('/register', async (req, res) => {
   }
 
   if (errors.length > 0) {
+    await logEvent({
+      type: 'auth.register.failure',
+      level: 'warn',
+      message: 'Inscription refusée: validation',
+      req,
+      email,
+      status: 400,
+      metadata: { reason: 'validation', errors },
+    });
     return res.status(400).json({ message: errors[0], errors });
   }
 
   try {
     const existing = await User.findOne({ email }).lean();
     if (existing) {
+      await logEvent({
+        type: 'auth.register.failure',
+        level: 'warn',
+        message: 'Inscription refusée: email déjà utilisé',
+        req,
+        email,
+        status: 409,
+        metadata: { reason: 'email_existe' },
+      });
       return res.status(409).json({
         message: 'Un compte existe déjà avec cette adresse email.',
       });
@@ -56,12 +75,32 @@ router.post('/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, HASH_ROUNDS);
     const user = await User.create({ name, email, password: hashedPassword });
 
+    await logEvent({
+      type: 'auth.register.success',
+      level: 'info',
+      message: `Compte créé: ${maskEmail(email)}`,
+      req,
+      userId: user._id,
+      email,
+      status: 201,
+      metadata: { name: user.name },
+    });
+
     return res.status(201).json({
       message: 'Compte créé avec succès.',
       user: user.toPublicJSON(),
     });
   } catch (err) {
     if (err && err.code === 11000) {
+      await logEvent({
+        type: 'auth.register.failure',
+        level: 'warn',
+        message: 'Inscription refusée: email déjà utilisé',
+        req,
+        email,
+        status: 409,
+        metadata: { reason: 'email_existe' },
+      });
       return res.status(409).json({
         message: 'Un compte existe déjà avec cette adresse email.',
       });
@@ -75,6 +114,15 @@ router.post('/login', async (req, res) => {
   const password = typeof req.body.password === 'string' ? req.body.password : '';
 
   if (!email || !password) {
+    await logEvent({
+      type: 'auth.login.failure',
+      level: 'warn',
+      message: 'Connexion refusée: champs manquants',
+      req,
+      email,
+      status: 400,
+      metadata: { reason: 'champs_manquants' },
+    });
     return res.status(400).json({
       message: 'Adresse email et mot de passe requis.',
     });
@@ -85,11 +133,47 @@ router.post('/login', async (req, res) => {
   const validPassword = await bcrypt.compare(password, storedHash);
 
   if (!user || !validPassword) {
+    await logEvent({
+      type: 'auth.login.failure',
+      level: 'warn',
+      message: 'Connexion refusée: identifiants invalides',
+      req,
+      email,
+      status: 401,
+      metadata: { reason: 'identifiants_invalides', emailKnown: Boolean(user) },
+    });
     return res.status(401).json({ message: 'Identifiants invalides.' });
   }
 
   await User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } });
-  const token = signToken(user);
+
+  let token;
+  try {
+    token = signToken(user);
+  } catch (err) {
+    await logEvent({
+      type: 'auth.login.error',
+      level: 'error',
+      message: 'Signature du jeton impossible',
+      req,
+      userId: user._id,
+      email,
+      status: 500,
+      metadata: { error: err.message },
+    });
+    throw err;
+  }
+
+  await logEvent({
+    type: 'auth.login.success',
+    level: 'info',
+    message: `Connexion réussie: ${maskEmail(email)}`,
+    req,
+    userId: user._id,
+    email,
+    status: 200,
+    metadata: { name: user.name },
+  });
 
   return res.json({
     message: 'Connexion réussie.',

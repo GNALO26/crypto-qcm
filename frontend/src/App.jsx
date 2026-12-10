@@ -17,6 +17,7 @@ import Chapter from './pages/Chapter';
 import Quiz from './pages/Quiz';
 import Result from './pages/Result';
 import History from './pages/History';
+import SecurityLog from './pages/SecurityLog';
 import NotFound from './pages/NotFound';
 
 function ScrollManager() {
@@ -98,6 +99,7 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route path="/journal" element={<SecurityLog />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

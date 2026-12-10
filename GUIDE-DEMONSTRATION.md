@@ -42,6 +42,7 @@ démonstration illustre aussi trois mesures préventives du cours :
 2. Se connecter avec le compte de secours, puis se déconnecter.
 3. Ouvrir MongoDB Atlas dans un second onglet, sur la base `test`, collection `users`. Si vous avez
    ajouté `/eneam_crypto` dans la variable Render, ouvrez plutôt `eneam_crypto`.
+4. Ouvrir le tableau de bord Render, service `crypto-qcm`, onglet Logs, dans un autre onglet.
 4. Préparer un email de démonstration, par exemple `demo.cryptoqcm.10@gmail.com`, et un mot de passe
    solide, par exemple `Demonstration2026!`.
 5. Garder le mot de passe correct noté hors de l'écran pour éviter toute confusion pendant la
@@ -208,6 +209,24 @@ Pourquoi ce choix :
 
 Attention : après cette étape, la connexion depuis la même adresse IP est bloquée pendant quinze
 minutes. Gardez cette démonstration pour la fin, ou redémarrez Render ensuite.
+
+#### Preuve dans les logs Render
+
+1. Ouvrez Render, service `crypto-qcm`, onglet Logs.
+2. Filtrez ou recherchez `[audit]`.
+3. Montrez les lignes produites par la démonstration :
+   - `[audit] INFO auth.register.success Compte créé: ...`
+   - `[audit] INFO auth.login.success Connexion réussie: ...`
+   - `[audit] INFO quiz.submit Épreuve 00-A terminée: ...`
+   - les cinq lignes `[audit] WARN auth.login.failure ...`
+   - `[audit] WARN auth.rate_limit Limite de tentatives de connexion atteinte ... status=429`
+   - `[audit] INFO http.request POST /api/auth/login -> 429 ...`
+4. Faites remarquer que les emails sont masqués et que les mots de passe et les jetons ne sont
+   jamais journalisés.
+
+Une page applicative optionnelle existe aussi à l'adresse `/journal`. Elle nécessite la variable
+`ADMIN_LOGS_KEY` sur Render et permet de filtrer, copier et vider le journal. Pour la démonstration,
+l'onglet Logs de Render suffit.
 
 ### Étape 8. Cas réel, LinkedIn 2012, deux minutes
 

@@ -4,11 +4,26 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
 });
 
+const DATE_TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit',
+  month: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+});
+
 export function formatDate(value) {
   if (!value) return 'Date inconnue';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Date inconnue';
   return DATE_FORMATTER.format(date);
+}
+
+export function formatDateTime(value) {
+  if (!value) return 'Date inconnue';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Date inconnue';
+  return DATE_TIME_FORMATTER.format(date);
 }
 
 export function formatDuration(seconds) {

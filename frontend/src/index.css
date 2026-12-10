@@ -2793,6 +2793,245 @@ svg {
   line-height: 1.65;
 }
 
+/* Journal de sécurité */
+.page-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-key-panel {
+  max-width: 540px;
+  margin: 48px auto;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.log-key-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.log-key-panel h1 {
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.log-key-panel > p:not(.eyebrow):not(.form-note) {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.log-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.log-clear {
+  color: var(--red);
+}
+
+.log-clear:hover:not(:disabled) {
+  background: var(--red-soft);
+}
+
+.log-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.log-stat-grid .stat-card {
+  padding: 16px 18px;
+}
+
+.log-stat-grid .stat-value {
+  font-size: 24px;
+}
+
+.log-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.log-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.log-updated {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.log-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.log-toggle input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--blue);
+}
+
+.log-panel {
+  padding: 20px;
+}
+
+.log-table {
+  min-width: 900px;
+}
+
+.log-table th,
+.log-table td {
+  vertical-align: top;
+}
+
+.log-time {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log-badge {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.log-badge.auth {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.log-badge.rate {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.log-badge.quiz {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.log-badge.http {
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.log-badge.error {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.log-badge.server {
+  background: #eef2f6;
+  color: var(--navy);
+}
+
+.log-message {
+  display: block;
+  max-width: 380px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.log-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.log-user,
+.log-ip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.log-user {
+  color: var(--ink-soft);
+}
+
+.log-ip {
+  color: var(--muted);
+}
+
+.log-status {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.log-status.ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.log-status.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.log-status.error {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.log-status.neutral {
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.log-duration {
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.log-muted {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
 /* Responsive */
 @media (max-width: 1080px) {
   .hero-grid {
@@ -2806,6 +3045,10 @@ svg {
 
   .quiz-layout {
     grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .log-stat-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -2991,6 +3234,15 @@ svg {
   }
 
   .correction-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .log-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .log-toolbar {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -3216,6 +3468,14 @@ svg {
   .hero-visual::before {
     inset: 10px 0 -10px 10px;
     transform: none;
+  }
+
+  .log-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .log-key-panel {
+    padding: 24px 20px;
   }
 }
 

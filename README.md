@@ -123,6 +123,7 @@ Ouvrez `http://localhost:5173`. En développement, le frontend utilise automatiq
 | `BCRYPT_ROUNDS` | Facteur de travail de Bcrypt, entre 8 et 14 | `10` |
 | `PORT` | Port d'écoute de l'API | `5000` |
 | `CORS_ORIGIN` | Origines autorisées, séparées par des virgules | `http://localhost:5173` |
+| `ADMIN_LOGS_KEY` | Clé d'accès au journal applicatif optionnel | clé longue et aléatoire |
 | `SEED_FORCE` | Force la synchronisation du contenu au démarrage | `false` |
 
 ### Frontend
@@ -132,7 +133,29 @@ Ouvrez `http://localhost:5173`. En développement, le frontend utilise automatiq
 | `VITE_API_URL` | URL publique de l'API Render | `https://crypto-qcm.onrender.com` |
 
 La variable `VITE_API_URL` est lue au moment de la compilation. Après l'avoir modifiée sur Netlify,
-relancez un déploiement.
+relancez un déploiement. La valeur ne doit pas contenir `/api` : le frontend ajoute lui-même les
+chemins `/api/auth/...` et `/api/quizzes/...`.
+
+### Tableau de contrôle du déploiement
+
+| Plateforme | Variable | Obligatoire | Valeur attendue | Action |
+| --- | --- | --- | --- | --- |
+| Render | `MONGO_URI` | Oui | URI Atlas avec `/test` ou `/eneam_crypto` | Déjà renseignée. Laisser `/test` pour conserver le compte actuel. |
+| Render | `JWT_SECRET` | Oui | Clé longue et aléatoire | Générée par Render. |
+| Render | `CORS_ORIGIN` | Oui | `https://cryptoqcm-eneam.netlify.app` | Déjà correcte. |
+| Render | `ADMIN_LOGS_KEY` | Non | Clé longue de votre choix | Manquante. Nécessaire uniquement pour la page `/journal`. |
+| Render | `JWT_EXPIRES_IN` | Non | `2h` | Optionnelle. |
+| Render | `BCRYPT_ROUNDS` | Non | `10` | Optionnelle. |
+| Render | `SEED_FORCE` | Non | `false` | Optionnelle. |
+| Netlify | `VITE_API_URL` | Oui pour un build Git | `https://crypto-qcm.onrender.com` | La valeur actuelle contient `/api` en trop. À corriger. |
+| Netlify | `NODE_VERSION` | Non | `22` | Déjà défini dans `netlify.toml`. |
+
+Le déploiement Netlify actuel est manuel et contient déjà la bonne URL dans le build. La variable
+`VITE_API_URL` ne devient indispensable que si le site est relié à GitHub et reconstruit par
+Netlify. Dans ce cas, corrigez-la avant de lancer le build.
+
+Ne changez pas `MONGO_URI` de `/test` vers `/eneam_crypto` juste avant la démonstration : le compte
+déjà créé a été copié dans la base `test` utilisée par Render.
 
 ## API
 
@@ -149,6 +172,8 @@ relancez un déploiement.
 | `GET` | `/api/attempts` | Privé | Historique des tentatives |
 | `GET` | `/api/attempts/stats` | Privé | Moyenne, meilleur score, progression |
 | `GET` | `/api/attempts/:id` | Privé | Correction détaillée d'une tentative |
+| `GET` | `/api/admin/logs` | Clé d'administration | Journal d'audit, optionnel |
+| `DELETE` | `/api/admin/logs` | Clé d'administration | Vidage du journal d'audit |
 
 Le score est toujours calculé par le serveur. Les bonnes réponses et les justifications ne sont
 jamais envoyées avant la validation de l'épreuve.
@@ -170,6 +195,30 @@ jamais envoyées avant la validation de l'épreuve.
 - La comparaison avec un condensé factice limite les écarts de temps de réponse lorsque l'adresse
   email est inconnue.
 - Le corps des requêtes est limité à 32 Ko.
+- Les inscriptions, connexions, échecs, blocages 429, soumissions d'épreuves et requêtes API sont
+  journalisés avec un email masqué, une adresse IP et un identifiant de requête.
+
+## Journal et traçabilité
+
+Chaque événement produit une ligne `[audit]` dans la sortie standard du serveur. Sur Render,
+ouvrez le service `crypto-qcm`, onglet Logs, puis filtrez sur `[audit]`.
+
+Exemples de lignes :
+
+```text
+[audit] INFO auth.register.success Compte créé: al***@gmail.com ip=... status=201 ...
+[audit] INFO auth.login.success Connexion réussie: al***@gmail.com ip=... status=200 ...
+[audit] WARN auth.login.failure Connexion refusée: identifiants invalides ip=... status=401 ...
+[audit] WARN auth.rate_limit Limite de tentatives de connexion atteinte ip=... status=429 ...
+[audit] INFO quiz.submit Épreuve 00-A terminée: 17/20 ip=... status=201 ...
+```
+
+Les emails sont masqués. Les mots de passe, les jetons JWT et les clés ne sont jamais journalisés.
+Les événements sont aussi conservés dans la collection `auditlogs` pendant trente jours.
+
+Une page optionnelle `/journal` permet de consulter, filtrer, copier et vider le journal. Elle
+nécessite la variable `ADMIN_LOGS_KEY`. Sans cette variable, la page explique la configuration à
+faire et les logs Render restent disponibles. La page n'est pas liée dans la navigation publique.
 
 ## Contenu pédagogique
 
@@ -305,6 +354,7 @@ Points essentiels :
   `test`. Si vous avez ajouté `/eneam_crypto` dans `MONGO_URI`, ouvrez `eneam_crypto`.
 - Faites remarquer le préfixe `$2b$10$` du mot de passe.
 - Faites cinq tentatives échouées, puis constatez la réponse 429 à la sixième.
+- Ouvrez l'onglet Logs de Render et montrez les lignes `[audit]` correspondantes.
 - Terminez par l'animation NAO DEV :
   `https://cryptoqcm-eneam.netlify.app/nao-dev-animation.html`.
 - Ne lancez jamais de script d'attaque contre le site en production. Une démonstration automatisée

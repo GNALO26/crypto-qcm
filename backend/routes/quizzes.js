@@ -2,7 +2,9 @@ const router = require('express').Router();
 const mongoose = require('mongoose');
 const Quiz = require('../models/Quiz');
 const Attempt = require('../models/Attempt');
+const User = require('../models/User');
 const { requireAuth } = require('../middleware/auth');
+const { logEvent } = require('../services/audit');
 
 function round1(value) {
   return Math.round(value * 10) / 10;
@@ -132,6 +134,27 @@ router.post('/:id/submit', requireAuth, async (req, res) => {
     total,
     percentage,
     durationSeconds,
+  });
+
+  const user = await User.findById(req.userId).select('email name').lean();
+
+  await logEvent({
+    type: 'quiz.submit',
+    level: 'info',
+    message: `Épreuve ${quiz.code} terminée: ${score}/${total}`,
+    req,
+    userId: req.userId,
+    email: user?.email || null,
+    status: 201,
+    metadata: {
+      name: user?.name || null,
+      quizId: quiz._id.toString(),
+      code: quiz.code,
+      score,
+      total,
+      percentage,
+      durationSeconds,
+    },
   });
 
   return res.status(201).json({

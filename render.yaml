@@ -20,5 +20,7 @@ services:
         value: "10"
       - key: CORS_ORIGIN
         value: https://cryptoqcm-eneam.netlify.app
+      - key: ADMIN_LOGS_KEY
+        sync: false
       - key: SEED_FORCE
         value: "false"
